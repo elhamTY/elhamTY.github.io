@@ -2102,6 +2102,15 @@
   },
   {
    "role": {
+    "en": "Peer reviewer (2 manuscripts)",
+    "tr": "Hakem (2 makale)",
+    "ku": "هەڵسەنگێنەری زانستی (٢ توێژینەوە)"
+   },
+   "org": "Gazi Journal of Engineering Sciences",
+   "period": "2026"
+  },
+  {
+   "role": {
     "en": "Peer reviewer (1 manuscript)",
     "tr": "Hakem (1 makale)",
     "ku": "هەڵسەنگێنەری زانستی (١ توێژینەوە)"
@@ -2111,11 +2120,29 @@
   },
   {
    "role": {
-    "en": "Peer reviewer",
-    "tr": "Hakem",
-    "ku": "هەڵسەنگێنەری زانستی"
+    "en": "Peer reviewer (1 manuscript)",
+    "tr": "Hakem (1 makale)",
+    "ku": "هەڵسەنگێنەری زانستی (١ توێژینەوە)"
    },
    "org": "Sakarya University Journal of Computer and Information Sciences",
+   "period": "2026"
+  },
+  {
+   "role": {
+    "en": "Peer reviewer (1 manuscript)",
+    "tr": "Hakem (1 makale)",
+    "ku": "هەڵسەنگێنەری زانستی (١ توێژینەوە)"
+   },
+   "org": "Selçuk Üniversitesi Sosyal ve Teknik Araştırmalar Dergisi",
+   "period": "2026"
+  },
+  {
+   "role": {
+    "en": "Peer reviewer (1 manuscript)",
+    "tr": "Hakem (1 makale)",
+    "ku": "هەڵسەنگێنەری زانستی (١ توێژینەوە)"
+   },
+   "org": "Bilişim Teknolojileri Dergisi",
    "period": "2026"
   },
   {
