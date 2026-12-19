@@ -54,7 +54,8 @@
 
   // ---------------------------------------------------------------- hero
   const ID_ICON = { orcid: "ai ai-orcid", scholar: "ai ai-google-scholar", scopus: "ai ai-scopus", wos: "ai ai-clarivate", researchgate: "ai ai-researchgate",
-    linkedin: "fa-brands fa-linkedin", academia: "ai ai-academia", university: "fa-solid fa-building-columns", yok: "fa-solid fa-graduation-cap", other: "fa-solid fa-link" };
+    linkedin: "fa-brands fa-linkedin", academia: "ai ai-academia", university: "fa-solid fa-building-columns", yok: "fa-solid fa-graduation-cap",
+    pubmed: "ai ai-pubmed", openalex: "fa-solid fa-book-open", trdizin: "fa-solid fa-book", dergipark: "fa-solid fa-newspaper", other: "fa-solid fa-link" };
 
   function renderHero() {
     const p = data.profile;
@@ -69,19 +70,32 @@
     if (p.email) cl.push(`<a href="mailto:${esc(p.email)}"><i class="fa-solid fa-envelope"></i>${esc(p.email)}</a>`);
     if (p.cv && safeUrl(p.cv)) cl.push(`<a href="${esc(p.cv)}" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i>${esc(t("contact.cv"))}</a>`);
     bind("contactLine").innerHTML = cl.join("");
-    bind("ids").innerHTML = (data.ids || []).filter((i) => safeUrl(i.url)).map((i) =>
-      `<a class="id-pill" href="${esc(i.url)}" target="_blank" rel="noopener" title="${esc(i.label)}"><i class="${ID_ICON[i.type] || ID_ICON.other}"></i>${esc(i.label)}${i.value && /orcid|scopus|wos/.test(i.type) ? ` <span class="v">${esc(i.value)}</span>` : ""}</a>`).join("");
+    bind("ids").innerHTML = (data.ids || []).filter((i) => safeUrl(i.url) || i.value).map((i) => {
+      const inner = `<i class="${ID_ICON[i.type] || ID_ICON.other}"></i>${esc(i.label)}${i.value && /orcid|scopus|wos|yok|trdizin|openalex/.test(i.type) ? ` <span class="v">${esc(i.value)}</span>` : ""}`;
+      return safeUrl(i.url) ? `<a class="id-pill" href="${esc(i.url)}" target="_blank" rel="noopener" title="${esc(i.label)}">${inner}</a>` : `<span class="id-pill" title="${esc(i.label)}">${inner}</span>`;
+    }).join("");
 
     const pub = data.publications.filter((x) => x.status !== "review");
     const n = (ty) => pub.filter((x) => x.type === ty).length;
     const stats = [
       [n("article"), t("stats.articles")],
       [n("conference"), t("stats.conference")],
-      [data.metrics && data.metrics.hIndex, t("stats.hindex")],
+      [data.metrics && data.metrics.hIndex, t("stats.hindex") + (data.metrics && data.metrics.hIndexSource ? " · " + data.metrics.hIndexSource : "")],
       [n("chapter") + " / " + n("patent"), t("stats.chapter") + " / " + t("stats.patent")],
       [data.certificates.length, t("stats.certificates")],
     ].filter((s) => s[0] !== "" && s[0] != null);
     bind("stats").innerHTML = stats.map(([v, l]) => `<div class="stat"><b>${esc(kuNum(v))}</b><span>${esc(l)}</span></div>`).join("");
+    const rows = data.citationMetrics || [];
+    const cm = bind("citeMetrics");
+    if (!rows.length) { cm.innerHTML = ""; } else {
+      const H = t("metricsCols");
+      const cell = (v) => (v === "" || v == null ? `<span class="muted">—</span>` : esc(kuNum(v)));
+      cm.innerHTML = `<details class="metrics-box"><summary><i class="fa-solid fa-chart-column"></i> ${esc(t("metricsTitle"))}` +
+        `${data.metrics && data.metrics.asOf ? ` <span class="muted small">(${esc(t("asOf"))} ${fmtDate(data.metrics.asOf)})</span>` : ""}</summary>` +
+        `<div class="table-wrap"><table class="courses mtable"><thead><tr>${H.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>` +
+        rows.map((r) => `<tr>${[`<b>${esc(r.db)}</b>`, cell(r.pubs), cell(r.cites), cell(r.h), cell(r.i10)].map((x, i) => `<td data-label="${esc(H[i])}"><div>${x}</div></td>`).join("")}</tr>`).join("") +
+        `</tbody></table></div></details>`;
+    }
   }
 
   function renderAbout() {

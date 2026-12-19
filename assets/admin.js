@@ -156,8 +156,11 @@
     languages: { title: "Languages", icon: "fa-solid fa-language", label: (x) => [txt(x.name), txt(x.level)],
       fields: [{ k: "name", t: "i18n", l: "Language", req: true }, { k: "level", t: "i18n", l: "Level" }, { k: "cert", t: "text", l: "Certificates / scores" }] },
     ids: { title: "Academic IDs & profiles", icon: "fa-solid fa-id-card", label: (x) => [x.label, x.value],
-      fields: [{ k: "type", t: "select", l: "Type", opts: [["orcid", "ORCID"], ["scholar", "Google Scholar"], ["scopus", "Scopus"], ["wos", "Web of Science"], ["researchgate", "ResearchGate"], ["academia", "Academia.edu"], ["linkedin", "LinkedIn"], ["yok", "YÖK Akademik"], ["university", "University profile"], ["other", "Other"]] },
-        { k: "label", t: "text", l: "Label shown on the site", req: true }, { k: "value", t: "text", l: "ID / username" }, { k: "url", t: "text", l: "Link", req: true }] },
+      fields: [{ k: "type", t: "select", l: "Type", opts: [["orcid", "ORCID"], ["scholar", "Google Scholar"], ["scopus", "Scopus"], ["wos", "Web of Science"], ["researchgate", "ResearchGate"], ["academia", "Academia.edu"], ["linkedin", "LinkedIn"], ["yok", "YÖKSİS / YÖK Akademik"], ["trdizin", "TR Dizin"], ["pubmed", "PubMed"], ["openalex", "OpenAlex"], ["dergipark", "DergiPark"], ["university", "University profile"], ["other", "Other"]] },
+        { k: "label", t: "text", l: "Label shown on the site", req: true }, { k: "value", t: "text", l: "ID / username" }, { k: "url", t: "text", l: "Link (optional)" }] },
+    citationMetrics: { title: "Citation metrics", icon: "fa-solid fa-chart-column", hint: "Numbers per database, shown in the “Citation metrics by database” table. Update the date under Profile when you refresh them.",
+      label: (x) => [x.db, [x.pubs && x.pubs + " publications", x.cites && x.cites + " citations", x.h && "h " + x.h].filter(Boolean).join(" · ")],
+      fields: [{ k: "db", t: "text", l: "Database", req: true }, { k: "pubs", t: "text", l: "Publications" }, { k: "cites", t: "text", l: "Citations" }, { k: "h", t: "text", l: "h-index" }, { k: "i10", t: "text", l: "i10-index" }] },
   };
   const txt = (v) => (v && typeof v === "object" ? (v.en || v.tr || v.ku || "") : (v || ""));
 
@@ -168,7 +171,7 @@
     const mk = (key, title, ic, n) => h("button", { class: current === key ? "on" : "", onclick: () => { current = key; editing = null; filter = ""; render(); } }, icon(ic), title, n != null ? h("span", { class: "n" }, n) : null);
     side.append(mk("news", S.news.title, S.news.icon, data.news.length), mk("certificates", S.certificates.title, S.certificates.icon, data.certificates.length),
       mk("publications", S.publications.title, S.publications.icon, data.publications.length), h("hr"));
-    ["projects", "software", "teaching", "experience", "education", "service", "research", "languages", "ids"].forEach((k) => side.append(mk(k, S[k].title, S[k].icon, (data[k] || []).length)));
+    ["projects", "software", "teaching", "experience", "education", "service", "research", "languages", "ids", "citationMetrics"].forEach((k) => side.append(mk(k, S[k].title, S[k].icon, (data[k] || []).length)));
     side.append(h("hr"), mk("profile", "Profile, photo & contact", "fa-solid fa-user", null), mk("settings", "Connection settings", "fa-solid fa-gear", null));
   }
   function render() { sidebar(); const m = $main(); m.replaceChildren(); if (!data || current === "settings") return renderConnect(m); if (current === "profile") return renderProfile(m); editing ? renderForm(m) : renderList(m); }
@@ -363,6 +366,10 @@
     form.append(h("label", { class: "f" }, h("span", {}, "Research keywords"), kw, h("small", {}, "One per line: English | Türkçe | کوردی")));
     const hi = h("input", { type: "text", value: (data.metrics && data.metrics.hIndex) || "" });
     form.append(h("label", { class: "f" }, h("span", {}, "h-index shown on the home page"), hi));
+    const hs = h("input", { type: "text", value: (data.metrics && data.metrics.hIndexSource) || "" });
+    form.append(h("label", { class: "f" }, h("span", {}, "Source of that h-index"), hs, h("small", {}, "e.g. Google Scholar")));
+    const ao = h("input", { type: "date", value: (data.metrics && data.metrics.asOf) || "" });
+    form.append(h("label", { class: "f" }, h("span", {}, "Citation metrics last checked on"), ao));
     const sk = h("textarea", {}); sk.value = (data.skills || []).join("\n");
     form.append(h("label", { class: "f" }, h("span", {}, "Technical skills (one per line)"), sk));
     editing = prev;
@@ -376,7 +383,7 @@
         if (files.photo) np.photo = await uploadFile(files.photo, "img", "photo-" + today());
         if (files.cv) np.cv = await uploadFile(files.cv, "files/cv", "cv-" + today());
         np.keywords = kw.value.split("\n").map((l) => l.trim()).filter(Boolean).map((l) => { const [en, tr, ku] = l.split("|").map((x) => (x || "").trim()); return { en, tr: tr || en, ku: ku || en }; });
-        data.profile = np; data.metrics = { ...(data.metrics || {}), hIndex: hi.value.trim() };
+        data.profile = np; data.metrics = { ...(data.metrics || {}), hIndex: hi.value.trim(), hIndexSource: hs.value.trim(), asOf: ao.value };
         data.skills = sk.value.split("\n").map((x) => x.trim()).filter(Boolean);
         await saveContent("Update profile");
       }, "Profile saved. The live site updates in about a minute.");

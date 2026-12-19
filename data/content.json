@@ -129,6 +129,36 @@
    "url": "https://www.linkedin.com/in/elham-tahseen/"
   },
   {
+   "type": "yok",
+   "label": "YÖKSİS",
+   "value": "453302",
+   "url": ""
+  },
+  {
+   "type": "trdizin",
+   "label": "TR Dizin",
+   "value": "1067228",
+   "url": "https://search.trdizin.gov.tr/tr/yazar/detay/1067228"
+  },
+  {
+   "type": "pubmed",
+   "label": "PubMed",
+   "value": "0000-0003-3246-6000",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/?term=0000-0003-3246-6000%5Bauid%5D"
+  },
+  {
+   "type": "openalex",
+   "label": "OpenAlex",
+   "value": "A5023379741",
+   "url": "https://openalex.org/authors/A5023379741"
+  },
+  {
+   "type": "dergipark",
+   "label": "DergiPark",
+   "value": "elham_tahsin_yasin",
+   "url": "https://dergipark.org.tr/tr/pub/@elham_tahsin_yasin"
+  },
+  {
    "type": "university",
    "label": "Sinop University profile",
    "value": "iyasin",
@@ -138,7 +168,9 @@
  "metrics": {
   "hIndex": "16",
   "citations": "",
-  "note": ""
+  "note": "",
+  "hIndexSource": "Google Scholar",
+  "asOf": "2026-12-19"
  },
  "news": [
   {
@@ -2188,5 +2220,63 @@
   "Power BI",
   "KoboCollect / ODK",
   "Adobe Photoshop & Illustrator"
+ ],
+ "citationMetrics": [
+  {
+   "db": "Google Scholar",
+   "pubs": "55",
+   "cites": "808",
+   "h": "16",
+   "i10": "29"
+  },
+  {
+   "db": "OpenAlex",
+   "pubs": "49",
+   "cites": "617",
+   "h": "14",
+   "i10": "21"
+  },
+  {
+   "db": "Scopus",
+   "pubs": "27",
+   "cites": "294",
+   "h": "9",
+   "i10": "9"
+  },
+  {
+   "db": "Web of Science",
+   "pubs": "23",
+   "cites": "187",
+   "h": "8",
+   "i10": "7"
+  },
+  {
+   "db": "PubMed",
+   "pubs": "6",
+   "cites": "11",
+   "h": "3",
+   "i10": "0"
+  },
+  {
+   "db": "TR Dizin",
+   "pubs": "4",
+   "cites": "3",
+   "h": "1",
+   "i10": "0"
+  },
+  {
+   "db": "ORCID",
+   "pubs": "49",
+   "cites": "",
+   "h": "",
+   "i10": ""
+  },
+  {
+   "db": "YÖKSİS",
+   "pubs": "49",
+   "cites": "",
+   "h": "",
+   "i10": ""
+  }
  ]
 }

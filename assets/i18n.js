@@ -16,6 +16,7 @@ window.I18N = {
     service: "Service & volunteering", languages: "Languages", skills: "Technical skills",
     certs: { award: "Honours & awards", training: "Professional training", online: "Short online courses", language: "Language certificates", volunteer: "Volunteering & early training", view: "View certificate", showAll: "Show all", showLess: "Show less" },
     contact: { title: "Contact", email: "Email", phone: "Office phone", address: "Address", cv: "Download CV" },
+    metricsTitle: "Citation metrics by database", metricsCols: ["Database", "Publications", "Citations", "h-index", "i10-index"], asOf: "as of",
     updated: "Last updated", top: "Back to top", menu: "Menu"
   },
   tr: {
@@ -34,6 +35,7 @@ window.I18N = {
     service: "Hizmet ve gönüllülük", languages: "Diller", skills: "Teknik beceriler",
     certs: { award: "Onur ve ödüller", training: "Mesleki eğitimler", online: "Kısa çevrim içi kurslar", language: "Dil sertifikaları", volunteer: "Gönüllülük ve erken dönem eğitimler", view: "Sertifikayı gör", showAll: "Tümünü göster", showLess: "Daha az göster" },
     contact: { title: "İletişim", email: "E-posta", phone: "Ofis telefonu", address: "Adres", cv: "Özgeçmişi indir" },
+    metricsTitle: "Veri tabanlarına göre atıf ölçütleri", metricsCols: ["Veri tabanı", "Yayın", "Atıf", "h-indeksi", "i10-indeksi"], asOf: "tarih:",
     updated: "Son güncelleme", top: "Yukarı", menu: "Menü"
   },
   ku: {
@@ -52,6 +54,7 @@ window.I18N = {
     service: "خزمەتگوزاری و خۆبەخشی", languages: "زمانەکان", skills: "تواناکانی تەکنیکی",
     certs: { award: "خەڵات و ڕێزلێنان", training: "ڕاهێنانی پیشەیی", online: "خولە کورتە ئۆنلاینەکان", language: "بڕوانامەی زمان", volunteer: "خۆبەخشی و ڕاهێنانە سەرەتاییەکان", view: "بینینی بڕوانامە", showAll: "پیشاندانی هەمووی", showLess: "کەمتر" },
     contact: { title: "پەیوەندی", email: "ئیمەیڵ", phone: "تەلەفۆنی ئۆفیس", address: "ناونیشان", cv: "داگرتنی CV" },
+    metricsTitle: "پێوەرەکانی ئاماژەپێدان بەپێی بنکەی زانیاری", metricsCols: ["بنکەی زانیاری", "بڵاوکراوە", "ئاماژەپێدان", "h-index", "i10-index"], asOf: "تا",
     updated: "دوایین نوێکردنەوە", top: "بۆ سەرەوە", menu: "لیست"
   }
 };
