@@ -109,7 +109,7 @@
     return p.type === tab && p.status !== "review";
   }
   function highlight(authors) {
-    return esc(authors).replace(/(Elham(?:\s+T\.)?(?:\s+Tahsin)?\s+Yasin|Elham\s+YASIN|Yasin,\s*E(?:\.|lham)[^,;]*)/gi, "<strong>$1</strong>");
+    return esc(authors).replace(/(Elham(?:\s+T\.)?(?:\s+Tahsin)?\s+Yasin)/gi, "<strong>$1</strong>");
   }
   function citation(p) {
     const parts = [];
