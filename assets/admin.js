@@ -108,6 +108,30 @@
     return p;
   }
 
+  // ------------------------------------------------------------------ paper pages (Google Scholar) + sitemap
+  const PAGE_V = "20261220b";
+  const STATIC_PAGES = ["", "?lang=en", "?lang=tr", "?lang=ku", "publications.html", "citations.html", "projects.html", "teaching.html", "experience.html", "certificates.html", "cv.html"];
+  async function putText(p, text, message) {
+    const f = await getFile(p);
+    if (f && f.content && textFromB64(f.content) === text) return false;
+    await putFile(p, b64FromText(text), message, f ? f.sha : undefined);
+    return true;
+  }
+  async function writePaperPage(item) {
+    if (!window.PaperPage || !window.PaperPage.hasPage(item)) return;
+    await putText(window.PaperPage.fileName(item), window.PaperPage.page(item, { version: PAGE_V }), "Update paper page " + item.id);
+  }
+  async function writeSitemap() {
+    if (!window.PaperPage) return;
+    const urls = STATIC_PAGES.concat(data.publications.filter(window.PaperPage.hasPage).map(window.PaperPage.fileName));
+    const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      urls.map((u) => `  <url><loc>https://elhamty.github.io/${u}</loc><lastmod>${today()}</lastmod></url>\n`).join("") + "</urlset>\n";
+    const f = await getFile("sitemap.xml");
+    const strip = (x) => x.replace(/<lastmod>[^<]*<\/lastmod>/g, "");
+    if (f && f.content && strip(textFromB64(f.content)) === strip(xml)) return;
+    await putFile("sitemap.xml", b64FromText(xml), "Update sitemap", f ? f.sha : undefined);
+  }
+
   // ------------------------------------------------------------------ schemas
   const IDX = ["SCI-Expanded Q1", "SCI-Expanded Q2", "SCI-Expanded Q3", "SCI-Expanded Q4", "SCI-Expanded", "SSCI", "ESCI", "Scopus", "TR indexes", "Other indexes"];
   const LIC = ["CC BY 4.0", "CC BY-SA 4.0", "CC BY-NC 4.0", "CC BY-NC-ND 4.0", "Author accepted manuscript (publisher permits posting)"];
@@ -238,7 +262,15 @@
     m.append(h("h2", {}, s.title), s.hint ? h("p", { class: "hint" }, s.hint) : h("p", { class: "hint" }, " "));
     if (pendingMsg) { flash(m, pendingMsg[0], pendingMsg[1]); pendingMsg = null; }
     const search = h("input", { type: "text", placeholder: "Filter…", value: filter, oninput: (e) => { filter = e.target.value; draw(); } });
-    m.append(h("div", { class: "toolbar" }, h("button", { class: "btn primary", onclick: () => { editing = { index: -1, item: {} }; render(); } }, icon("fa-solid fa-plus"), "Add new"), arr.length > 8 ? search : null));
+    const rebuild = current === "publications" && window.PaperPage ? h("button", { class: "btn", title: "Re-creates the page of every publication (used by Google Scholar) and the sitemap", onclick: async () => {
+      const list = data.publications.filter(window.PaperPage.hasPage); let n = 0;
+      const note = flash(m, "info", "Updating paper pages… 0 / " + list.length);
+      try {
+        for (const p of list) { await writePaperPage(p); note.textContent = "Updating paper pages… " + (++n) + " / " + list.length; }
+        await writeSitemap(); note.remove(); flash(m, "ok", "All " + list.length + " paper pages and the sitemap are up to date.");
+      } catch (e) { note.remove(); flash(m, "err", "Stopped: " + e.message); }
+    } }, icon("fa-solid fa-rotate"), "Update paper pages") : null;
+    m.append(h("div", { class: "toolbar" }, h("button", { class: "btn primary", onclick: () => { editing = { index: -1, item: {} }; render(); } }, icon("fa-solid fa-plus"), "Add new"), rebuild, arr.length > 8 ? search : null));
     const ul = h("ul", { class: "items" }); m.append(ul);
     function draw() {
       ul.replaceChildren();
@@ -265,7 +297,11 @@
       const f = item.file || (current === "news" && /^files\//.test(item.link || "") ? item.link : "");
       const delFile = f && confirm("Also delete the attached file (" + f + ") from the website?");
       arr.splice(i, 1);
-      await withBusy(m, async () => { if (delFile) await deleteFile(f, "Delete " + f); await saveContent("Delete item from " + current); }, "Deleted. The live site updates in about a minute.");
+      await withBusy(m, async () => {
+        if (delFile) await deleteFile(f, "Delete " + f);
+        await saveContent("Delete item from " + current);
+        if (current === "publications" && window.PaperPage && item.id) { await deleteFile(window.PaperPage.fileName(item), "Remove paper page " + item.id); await writeSitemap(); }
+      }, "Deleted. The live site updates in about a minute.");
       render();
     }
   }
@@ -356,6 +392,10 @@
         } else arr[editing.index] = item;
         if (announce && announce.checked) data.news.unshift(makeNews(current, item));
         await saveContent((isNew ? "Add to " : "Update ") + current + ": " + (txt(item.title) || txt(item.name) || txt(item.text) || "").slice(0, 60));
+        if (current === "publications") {
+          if (window.PaperPage && !window.PaperPage.hasPage(item) && item.id) await deleteFile(window.PaperPage.fileName(item), "Remove paper page " + item.id);
+          await writePaperPage(item); await writeSitemap();
+        }
       }, "Saved. The live site updates in about a minute (refresh the page to see it).");
       save.disabled = false;
       if (ok) { editing = null; render(); }

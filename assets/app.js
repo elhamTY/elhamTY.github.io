@@ -154,6 +154,7 @@
   }
   function renderPubTabs() {
     if (!bind("pubTabs")) return;
+    set("pubExport", window.PaperPage ? `<span class="muted small">${esc(t("pubs.exportAll"))}:</span> <button class="btn" data-export="bib"><i class="fa-solid fa-file-code"></i>BibTeX (.bib)</button> <button class="btn" data-export="ris"><i class="fa-solid fa-file-export"></i>RIS (.ris)</button>` : "");
     bind("pubTabs").innerHTML = TABS.map((k) => {
       const c = data.publications.filter((p) => pubMatches(p, k)).length;
       if (!c && k !== "all") return "";
@@ -183,9 +184,12 @@
       if (p.file && safeUrl(p.file)) acts.push(`<a class="btn primary" href="${esc(p.file)}" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i>${esc(t("pubs.pdf"))}</a>`);
       if (p.doi) acts.push(`<a class="btn" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener"><i class="ai ai-doi"></i>${esc(t("pubs.doi"))}</a>`);
       if (p.url && safeUrl(p.url)) acts.push(`<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>${esc(t("pubs.link"))}</a>`);
-      if (p.status !== "review") acts.push(`<button class="btn" data-cite="${esc(p.id)}"><i class="fa-solid fa-quote-right"></i>${esc(t("pubs.cite"))}</button>`);
+      if (p.status !== "review") {
+        acts.push(`<button class="btn" data-cite="${esc(p.id)}"><i class="fa-solid fa-quote-right"></i>${esc(t("pubs.cite"))}</button>`);
+        if (window.PaperPage) acts.push(`<span class="dl-group"><button class="btn" data-export="bib" data-id="${esc(p.id)}" title="BibTeX">BibTeX</button><button class="btn" data-export="ris" data-id="${esc(p.id)}" title="RIS: EndNote, Zotero, Mendeley">RIS</button></span>`);
+      }
       return `<article class="pub"><div>
-        <p class="pub-title">${esc(p.title)}</p>
+        <p class="pub-title">${p.status !== "review" && window.PaperPage ? `<a href="${esc(window.PaperPage.fileName(p))}">${esc(p.title)}</a>` : esc(p.title)}</p>
         ${p.authors ? `<p class="pub-authors">${highlight(p.authors)}</p>` : ""}
         <p class="pub-meta"><em>${esc(p.venue)}</em>${p.details ? ", " + esc(p.details) : ""}${p.doi ? ` · doi:${esc(p.doi)}` : ""}</p>
         <div class="badges">${badges.join("")}</div></div>
@@ -373,6 +377,17 @@
     if (lb) { lang = lb.dataset.lang; try { localStorage.setItem("lang", lang); history.replaceState(null, "", "?lang=" + lang + location.hash); } catch (_) {} renderAll(); return; }
     const tab = e.target.closest("[data-tab]");
     if (tab) { state.pubTab = tab.dataset.tab; renderPubTabs(); renderPubs(); return; }
+    const ex = e.target.closest("[data-export]");
+    if (ex && window.PaperPage) {
+      const kind = ex.dataset.export, all = !ex.dataset.id;
+      const list = all ? data.publications.filter((p) => p.status !== "review") : [data.publications.find((x) => x.id === ex.dataset.id)];
+      const txt = list.map((p) => (kind === "bib" ? window.PaperPage.bibtex(p) : window.PaperPage.ris(p))).join(kind === "bib" ? "\n" : "");
+      const blob = new Blob([txt], { type: kind === "bib" ? "application/x-bibtex" : "application/x-research-info-systems" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+      a.download = (all ? "elham-tahsin-yasin-publications" : list[0].id) + "." + kind; document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      return;
+    }
     const cite = e.target.closest("[data-cite]");
     if (cite) {
       const p = data.publications.find((x) => x.id === cite.dataset.cite);
