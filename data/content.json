@@ -2093,6 +2093,24 @@
  "service": [
   {
    "role": {
+    "en": "Peer reviewer (3 manuscripts)",
+    "tr": "Hakem (3 makale)",
+    "ku": "هەڵسەنگێنەری زانستی (٣ توێژینەوە)"
+   },
+   "org": "Impact in Computics",
+   "period": "2026"
+  },
+  {
+   "role": {
+    "en": "Peer reviewer (1 manuscript)",
+    "tr": "Hakem (1 makale)",
+    "ku": "هەڵسەنگێنەری زانستی (١ توێژینەوە)"
+   },
+   "org": "Impact in Agriculture",
+   "period": "2026"
+  },
+  {
+   "role": {
     "en": "Peer reviewer",
     "tr": "Hakem",
     "ku": "هەڵسەنگێنەری زانستی"
