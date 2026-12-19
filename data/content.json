@@ -1,0 +1,2192 @@
+{
+ "meta": {
+  "updated": "2026-12-19",
+  "siteTitle": "Dr. Elham Tahsin Yasin – Academic Profile"
+ },
+ "profile": {
+  "name": "Elham Tahsin Yasin",
+  "nameKu": "ئیلهام تەحسین یاسین",
+  "prefix": {
+   "en": "Dr.",
+   "tr": "Dr. Öğr. Üyesi",
+   "ku": "د."
+  },
+  "title": {
+   "en": "Assistant Professor",
+   "tr": "Doktor Öğretim Üyesi",
+   "ku": "پرۆفیسۆری یاریدەدەر"
+  },
+  "department": {
+   "en": "Department of Computer Engineering",
+   "tr": "Bilgisayar Mühendisliği Bölümü",
+   "ku": "بەشی ئەندازیاری کۆمپیوتەر"
+  },
+  "faculty": {
+   "en": "Faculty of Engineering and Architecture",
+   "tr": "Mühendislik ve Mimarlık Fakültesi",
+   "ku": "کۆلێژی ئەندازیاری و تەلارسازی"
+  },
+  "university": {
+   "en": "Sinop University",
+   "tr": "Sinop Üniversitesi",
+   "ku": "زانکۆی سینۆپ"
+  },
+  "location": {
+   "en": "Sinop, Türkiye",
+   "tr": "Sinop, Türkiye",
+   "ku": "سینۆپ، تورکیا"
+  },
+  "email": "iyasin@sinop.edu.tr",
+  "email2": "ilham.tahsen@gmail.com",
+  "phone": "+90 (368) 271 4151 · ext. 4408",
+  "office": "Sinop Üniversitesi Mühendislik ve Mimarlık Fakültesi, Osmaniye Mahallesi Selanik Caddesi (Kuzey Kampüs) No: 52K, 57000 Sinop, Türkiye",
+  "photo": "img/photo.jpg",
+  "cv": "",
+  "bio": {
+   "en": "Dr. Elham Tahsin Yasin is an Assistant Professor in the Department of Computer Engineering at Sinop University, Türkiye. She received her Ph.D. in Computer Engineering from Selçuk University in 2026 with a thesis on deep learning applications in oral and maxillofacial radiology, where she developed DentSym, a symmetry-aware deep learning architecture for dental image classification. Her research focuses on explainable AI, medical image analysis, computer vision, and machine learning applications in food and agricultural science. She has authored or co-authored more than 40 journal articles, 12 international conference papers, a book chapter, and a patent, and has over eight years of teaching experience in programming, image processing, information security, and machine learning.",
+   "tr": "Dr. Öğr. Üyesi Elham Tahsin Yasin, Sinop Üniversitesi Mühendislik ve Mimarlık Fakültesi Bilgisayar Mühendisliği Bölümü'nde öğretim üyesidir. Doktorasını 2026 yılında Selçuk Üniversitesi Bilgisayar Mühendisliği alanında, ağız, diş ve çene radyolojisinde derin öğrenme uygulamaları üzerine hazırladığı tezle tamamlamış; bu çalışmada diş görüntülerinin sınıflandırılması için simetri farkındalıklı bir derin öğrenme mimarisi olan DentSym'i geliştirmiştir. Araştırmaları açıklanabilir yapay zekâ, tıbbi görüntü analizi, bilgisayarlı görü ve gıda ile tarım bilimlerinde makine öğrenmesi uygulamalarına odaklanmaktadır. 40'tan fazla dergi makalesi, 12 uluslararası bildiri, bir kitap bölümü ve bir patentin yazarı veya ortak yazarıdır; programlama, görüntü işleme, bilgi güvenliği ve makine öğrenmesi alanlarında sekiz yılı aşkın öğretim deneyimine sahiptir.",
+   "ku": "د. ئیلهام تەحسین یاسین پرۆفیسۆری یاریدەدەرە لە بەشی ئەندازیاری کۆمپیوتەر لە زانکۆی سینۆپ، تورکیا. لە ساڵی ٢٠٢٦ بڕوانامەی دکتۆرای لە ئەندازیاری کۆمپیوتەر لە زانکۆی سەلچووق وەرگرتووە، بە نامەیەک دەربارەی بەکارهێنانی فێربوونی قووڵ لە ڕادیۆلۆجیای دەم و ددان و شەویلگە، و لەو کارەدا DentSym ی پەرەپێداوە، کە مۆدێلێکی فێربوونی قووڵی هەستیار بە هاوتاییە بۆ پۆلێنکردنی وێنەی ددان. توێژینەوەکانی تیشک دەخەنە سەر زیرەکی دەستکردی ڕوونکەرەوە، شیکردنەوەی وێنەی پزیشکی، بینینی کۆمپیوتەری و بەکارهێنانی فێربوونی ئامێر لە زانستی خۆراک و کشتوکاڵدا. نووسەر یان هاوبەشی نووسینی زیاتر لە ٤٠ توێژینەوەی گۆڤار، ١٢ توێژینەوەی کۆنفرانسی نێودەوڵەتی، بەشێکی کتێب و پاتێنتێکە، و زیاتر لە هەشت ساڵ ئەزموونی وانەوتنەوەی هەیە لە پرۆگرامسازی، پرۆسێسکردنی وێنە، ئاسایشی زانیاری و فێربوونی ئامێردا."
+  },
+  "keywords": [
+   {
+    "en": "Deep learning",
+    "tr": "Derin öğrenme",
+    "ku": "فێربوونی قووڵ"
+   },
+   {
+    "en": "Computer vision",
+    "tr": "Bilgisayarlı görü",
+    "ku": "بینینی کۆمپیوتەری"
+   },
+   {
+    "en": "Machine learning",
+    "tr": "Makine öğrenmesi",
+    "ku": "فێربوونی ئامێر"
+   },
+   {
+    "en": "Medical imaging",
+    "tr": "Tıbbi görüntüleme",
+    "ku": "وێنەی پزیشکی"
+   },
+   {
+    "en": "Explainable AI",
+    "tr": "Açıklanabilir yapay zekâ",
+    "ku": "زیرەکی دەستکردی ڕوونکەرەوە"
+   },
+   {
+    "en": "Data mining",
+    "tr": "Veri madenciliği",
+    "ku": "کانکاری داتا"
+   },
+   {
+    "en": "Information security",
+    "tr": "Bilgi güvenliği",
+    "ku": "ئاسایشی زانیاری"
+   }
+  ]
+ },
+ "ids": [
+  {
+   "type": "orcid",
+   "label": "ORCID",
+   "value": "0000-0003-3246-6000",
+   "url": "https://orcid.org/0000-0003-3246-6000"
+  },
+  {
+   "type": "scholar",
+   "label": "Google Scholar",
+   "value": "HOkTjSgAAAAJ",
+   "url": "https://scholar.google.com/citations?user=HOkTjSgAAAAJ&hl=en"
+  },
+  {
+   "type": "scopus",
+   "label": "Scopus Author ID",
+   "value": "57216885053",
+   "url": "https://www.scopus.com/authid/detail.uri?authorId=57216885053"
+  },
+  {
+   "type": "wos",
+   "label": "Web of Science ResearcherID",
+   "value": "GZH-1689-2022",
+   "url": "https://www.webofscience.com/wos/author/record/GZH-1689-2022"
+  },
+  {
+   "type": "researchgate",
+   "label": "ResearchGate",
+   "value": "Elham-Yasin",
+   "url": "https://www.researchgate.net/profile/Elham-Yasin"
+  },
+  {
+   "type": "academia",
+   "label": "Academia.edu",
+   "value": "ElhamYasin",
+   "url": "https://selcuk.academia.edu/ElhamYasin"
+  },
+  {
+   "type": "linkedin",
+   "label": "LinkedIn",
+   "value": "elham-tahseen",
+   "url": "https://www.linkedin.com/in/elham-tahseen/"
+  },
+  {
+   "type": "university",
+   "label": "Sinop University profile",
+   "value": "iyasin",
+   "url": "https://unis.sinop.edu.tr/akademisyen-detay/iyasin"
+  }
+ ],
+ "metrics": {
+  "hIndex": "16",
+  "citations": "",
+  "note": ""
+ },
+ "news": [
+  {
+   "date": "2026-12-19",
+   "text": {
+    "en": "Completed the Kaggle Learn course “Python”.",
+    "tr": "Kaggle Learn “Python” kursunu tamamladı.",
+    "ku": "خولی «Python»ی Kaggle Learnی تەواو کرد."
+   },
+   "link": "files/certificates/2026-kaggle-python.jpg"
+  },
+  {
+   "date": "2026-12-12",
+   "text": {
+    "en": "Completed the Elsevier Researcher Academy “Research design” course (7 modules).",
+    "tr": "Elsevier Researcher Academy “Research design” kursunu (7 modül) tamamladı.",
+    "ku": "خولی «دیزاینی توێژینەوە»ی ئەکادیمیای توێژەرانی Elsevier (٧ مۆدیول)ی تەواو کرد."
+   },
+   "link": ""
+  },
+  {
+   "date": "2026-11-10",
+   "text": {
+    "en": "New open-access article published in Engineering Research Express: ablation-based classifier head design for pumpkin leaf disease detection.",
+    "tr": "Engineering Research Express dergisinde açık erişimli yeni makale: balkabağı yaprak hastalığı tespiti için ablasyon tabanlı sınıflandırıcı başlığı tasarımı.",
+    "ku": "توێژینەوەیەکی نوێی دەستگەیشتنی کراوە لە گۆڤاری Engineering Research Express بڵاوکرایەوە: دیزاینی سەری پۆلێنکەر بۆ دۆزینەوەی نەخۆشی گەڵای کولەکە."
+   },
+   "link": "https://doi.org/10.1088/2631-8695/aecbf4"
+  },
+  {
+   "date": "2026-10-12",
+   "text": {
+    "en": "Article published in the Journal of Agricultural Sciences: hybrid deep features for potato leaf disease classification.",
+    "tr": "Journal of Agricultural Sciences dergisinde makale yayımlandı: patates yaprak hastalığı sınıflandırması için hibrit derin öznitelikler.",
+    "ku": "توێژینەوەیەک لە گۆڤاری Journal of Agricultural Sciences بڵاوکرایەوە: پۆلێنکردنی نەخۆشی گەڵای پەتاتە."
+   },
+   "link": "https://doi.org/10.15832/ankutbd.1837896"
+  },
+  {
+   "date": "2026-09-07",
+   "text": {
+    "en": "Article accepted in Neural Computing and Applications: explainability-aware benchmarking for breast cancer classification in mammograms.",
+    "tr": "Neural Computing and Applications dergisinde makale kabul edildi: mamografide meme kanseri sınıflandırması için açıklanabilirlik odaklı karşılaştırma.",
+    "ku": "توێژینەوەیەک لە گۆڤاری Neural Computing and Applications وەرگیرا: پۆلێنکردنی شێرپەنجەی مەمک لە وێنەی ماموگرافیدا."
+   },
+   "link": "https://doi.org/10.1007/s00521-026-12513-1"
+  },
+  {
+   "date": "2026-08-31",
+   "text": {
+    "en": "Article accepted in Scientific Reports: classification of dental implant categories on panoramic radiographs with YOLOv8 and YOLO11.",
+    "tr": "Scientific Reports dergisinde makale kabul edildi: YOLOv8 ve YOLO11 ile panoramik radyografilerde dental implant sınıflandırması.",
+    "ku": "توێژینەوەیەک لە گۆڤاری Scientific Reports وەرگیرا: پۆلێنکردنی جۆرەکانی چاندنی ددان لە وێنەی پانۆرامیدا بە YOLOv8 و YOLO11."
+   },
+   "link": "https://doi.org/10.1038/s41598-026-69776-w"
+  },
+  {
+   "date": "2026-05-21",
+   "text": {
+    "en": "Successfully defended her Ph.D. thesis “Deep Learning Applications in Oral and Maxillofacial Radiology” at Selçuk University (unanimous vote).",
+    "tr": "Selçuk Üniversitesi'nde “Deep Learning Applications in Oral and Maxillofacial Radiology” başlıklı doktora tezini oy birliğiyle başarıyla savundu.",
+    "ku": "نامەی دکتۆراکەی «Deep Learning Applications in Oral and Maxillofacial Radiology» لە زانکۆی سەلچووق بە سەرکەوتوویی و بە کۆدەنگی بەرگری لێ کرد."
+   },
+   "link": ""
+  }
+ ],
+ "research": [
+  {
+   "title": {
+    "en": "Medical & dental image analysis",
+    "tr": "Tıbbi ve dental görüntü analizi",
+    "ku": "شیکردنەوەی وێنەی پزیشکی و ددان"
+   },
+   "desc": {
+    "en": "Detection and classification on panoramic radiographs, CBCT, mammograms, CT and histopathology slides, including third-molar risk assessment and dental implant recognition.",
+    "tr": "Panoramik radyografi, KIBT, mamografi, BT ve histopatoloji görüntülerinde tespit ve sınıflandırma; üçüncü molar risk değerlendirmesi ve dental implant tanıma.",
+    "ku": "دۆزینەوە و پۆلێنکردن لە وێنەی پانۆرامی، CBCT، ماموگرافی، CT و سلایدی هیستۆپاتۆلۆجی، لەوانە هەڵسەنگاندنی مەترسی ددانی عەقڵ و ناسینەوەی چاندنی ددان."
+   }
+  },
+  {
+   "title": {
+    "en": "Explainable & trustworthy AI",
+    "tr": "Açıklanabilir ve güvenilir yapay zekâ",
+    "ku": "زیرەکی دەستکردی ڕوونکەرەوە و متمانەپێکراو"
+   },
+   "desc": {
+    "en": "Grad-CAM and other attribution methods, evaluation of explanations, and data-leakage control for reliable clinical decision support.",
+    "tr": "Grad-CAM ve diğer açıklama yöntemleri, açıklamaların değerlendirilmesi ve güvenilir klinik karar desteği için veri sızıntısı kontrolü.",
+    "ku": "Grad-CAM و ڕێگاکانی تری ڕوونکردنەوە، هەڵسەنگاندنی ڕوونکردنەوەکان و کۆنترۆڵکردنی دزەکردنی داتا بۆ پشتگیری بڕیاری کلینیکی متمانەپێکراو."
+   }
+  },
+  {
+   "title": {
+    "en": "AI for food & agriculture",
+    "tr": "Gıda ve tarımda yapay zekâ",
+    "ku": "زیرەکی دەستکرد بۆ خۆراک و کشتوکاڵ"
+   },
+   "desc": {
+    "en": "Quality assessment, variety recognition and plant disease detection for fruits, seeds, leaves and food products, plus nutrition estimation from food images.",
+    "tr": "Meyve, tohum, yaprak ve gıda ürünlerinde kalite değerlendirme, çeşit tanıma ve bitki hastalığı tespiti; gıda görüntülerinden besin değeri tahmini.",
+    "ku": "هەڵسەنگاندنی کوالیتی، ناسینەوەی جۆر و دۆزینەوەی نەخۆشی ڕووەک بۆ میوە، تۆو، گەڵا و بەرهەمی خۆراک، لەگەڵ خەمڵاندنی بەهای خۆراکی لە وێنەی خواردن."
+   }
+  },
+  {
+   "title": {
+    "en": "Deep learning & optimization",
+    "tr": "Derin öğrenme ve optimizasyon",
+    "ku": "فێربوونی قووڵ و باشترکردن"
+   },
+   "desc": {
+    "en": "CNNs, vision transformers and YOLO detectors, ensemble learning, metaheuristic feature selection and surveys of optimization algorithms.",
+    "tr": "CNN'ler, görü dönüştürücüleri ve YOLO dedektörleri, topluluk öğrenmesi, metasezgisel öznitelik seçimi ve optimizasyon algoritmaları üzerine derlemeler.",
+    "ku": "CNN، Vision Transformer و YOLO، فێربوونی کۆمەڵەیی، هەڵبژاردنی تایبەتمەندی بە ئەلگۆریتمی میتاهیوریستیک و پێداچوونەوەی ئەلگۆریتمەکانی باشترکردن."
+   }
+  }
+ ],
+ "experience": [
+  {
+   "start": "2026",
+   "end": "present",
+   "role": {
+    "en": "Assistant Professor",
+    "tr": "Doktor Öğretim Üyesi",
+    "ku": "پرۆفیسۆری یاریدەدەر"
+   },
+   "org": "Sinop University",
+   "place": "Sinop, Türkiye",
+   "desc": {
+    "en": "Department of Computer Engineering, Faculty of Engineering and Architecture. Teaching digital image processing, machine learning and computer hardware courses; research in medical imaging and applied AI.",
+    "tr": "Mühendislik ve Mimarlık Fakültesi, Bilgisayar Mühendisliği Bölümü. Dijital görüntü işleme, makine öğrenmesi ve bilgisayar donanımı dersleri; tıbbi görüntüleme ve uygulamalı yapay zekâ araştırmaları.",
+    "ku": "بەشی ئەندازیاری کۆمپیوتەر، کۆلێژی ئەندازیاری و تەلارسازی. وانەوتنەوەی پرۆسێسکردنی وێنەی دیجیتاڵ، فێربوونی ئامێر و ڕەقەکاڵای کۆمپیوتەر؛ توێژینەوە لە وێنەی پزیشکی و زیرەکی دەستکردی پراکتیکیدا."
+   }
+  },
+  {
+   "start": "2025",
+   "end": "2026",
+   "role": {
+    "en": "Erasmus+ exchange participant",
+    "tr": "Erasmus+ değişim katılımcısı",
+    "ku": "بەشداربووی ئاڵوگۆڕی Erasmus+"
+   },
+   "org": "University Politehnica of Bucharest",
+   "place": "Bucharest, Romania",
+   "desc": {
+    "en": "International academic and research mobility within the Erasmus+ programme.",
+    "tr": "Erasmus+ programı kapsamında uluslararası akademik ve araştırma hareketliliği.",
+    "ku": "گەشتی ئەکادیمی و توێژینەوەیی نێودەوڵەتی لە چوارچێوەی بەرنامەی Erasmus+."
+   }
+  },
+  {
+   "start": "2024",
+   "end": "2026",
+   "role": {
+    "en": "Research Scholar (BAP Project Researcher)",
+    "tr": "Araştırmacı (BAP Proje Bursiyeri)",
+    "ku": "توێژەر (بورسیەری پرۆژەی BAP)"
+   },
+   "org": "Selçuk University",
+   "place": "Konya, Türkiye",
+   "desc": {
+    "en": "Researcher and scholarship holder on BAP project 24211005, “Deep Learning Applications in Oral, Dental, and Maxillofacial Radiology”.",
+    "tr": "24211005 numaralı “Deep Learning Applications in Oral, Dental, and Maxillofacial Radiology” BAP projesinde araştırmacı ve bursiyer.",
+    "ku": "توێژەر و بورسیەر لە پرۆژەی BAP ژمارە 24211005، «بەکارهێنانی فێربوونی قووڵ لە ڕادیۆلۆجیای دەم و ددان و شەویلگە»."
+   }
+  },
+  {
+   "start": "2020",
+   "end": "2022",
+   "role": {
+    "en": "Assistant Lecturer",
+    "tr": "Öğretim Görevlisi",
+    "ku": "مامۆستای یاریدەدەر"
+   },
+   "org": "Noble Private Institute",
+   "place": "Erbil, Iraq",
+   "desc": {
+    "en": "Taught programming languages, web development, information security and image processing; prepared lab sheets and supervised student projects.",
+    "tr": "Programlama dilleri, web geliştirme, bilgi güvenliği ve görüntü işleme dersleri verdi; laboratuvar föyleri hazırladı ve öğrenci projelerini yönetti.",
+    "ku": "وانەی زمانەکانی پرۆگرامسازی، پەرەپێدانی وێب، ئاسایشی زانیاری و پرۆسێسکردنی وێنەی وتووەتەوە؛ ئامادەکردنی پەڕەی تاقیگە و سەرپەرشتیکردنی پرۆژەی قوتابیان."
+   }
+  },
+  {
+   "start": "2020",
+   "end": "2021",
+   "role": {
+    "en": "Translator",
+    "tr": "Çevirmen",
+    "ku": "وەرگێڕ"
+   },
+   "org": "KUBAK",
+   "place": "",
+   "desc": {
+    "en": "Translated the KUBAK online taxi application from Persian into Kurdish, English, Arabic and Turkish.",
+    "tr": "KUBAK çevrim içi taksi uygulamasını Farsçadan Kürtçe, İngilizce, Arapça ve Türkçeye çevirdi.",
+    "ku": "وەرگێڕانی ئەپی تەکسی ئۆنلاینی KUBAK لە فارسییەوە بۆ کوردی، ئینگلیزی، عەرەبی و تورکی."
+   }
+  },
+  {
+   "start": "2019",
+   "end": "2020",
+   "role": {
+    "en": "Assistant Lecturer & Pedagogy Course Assistant (ICT module)",
+    "tr": "Öğretim Görevlisi ve Pedagoji Kursu Asistanı (BİT modülü)",
+    "ku": "مامۆستای یاریدەدەر و یاریدەدەری خولی پەروەردە (مۆدیولی ICT)"
+   },
+   "org": "Lebanese French University",
+   "place": "Erbil, Iraq",
+   "desc": {
+    "en": "Quality assurance and academic data management; supported teacher training in remote-teaching tools (Moodle, Zoom, Socrative, Kahoot and others).",
+    "tr": "Kalite güvencesi ve akademik veri yönetimi; uzaktan öğretim araçları (Moodle, Zoom, Socrative, Kahoot vb.) konusunda öğretmen eğitimine destek.",
+    "ku": "دڵنیایی جۆری و بەڕێوەبردنی داتای ئەکادیمی؛ پشتگیری ڕاهێنانی مامۆستایان لەسەر ئامرازەکانی فێرکردنی دوور (Moodle، Zoom، Socrative، Kahoot و هتد)."
+   }
+  },
+  {
+   "start": "2018",
+   "end": "2019",
+   "role": {
+    "en": "Assistant Lecturer",
+    "tr": "Öğretim Görevlisi",
+    "ku": "مامۆستای یاریدەدەر"
+   },
+   "org": "Twana Private Institute",
+   "place": "",
+   "desc": {
+    "en": "Taught server maintenance and supervised student projects.",
+    "tr": "Sunucu bakımı dersi verdi ve öğrenci projelerini yönetti.",
+    "ku": "وانەی چاککردنەوەی سێرڤەری وتووەتەوە و سەرپەرشتی پرۆژەی قوتابیانی کردووە."
+   }
+  },
+  {
+   "start": "2017",
+   "end": "2019",
+   "role": {
+    "en": "Computer Science Teacher",
+    "tr": "Bilgisayar Bilimi Öğretmeni",
+    "ku": "مامۆستای زانستی کۆمپیوتەر"
+   },
+   "org": "Lara Private School",
+   "place": "",
+   "desc": {
+    "en": "Taught computer science for grades 1–9 and organised school events and competitions.",
+    "tr": "1–9. sınıflara bilgisayar bilimi dersi verdi; okul etkinlikleri ve yarışmalar düzenledi.",
+    "ku": "وانەی زانستی کۆمپیوتەری بۆ پۆلەکانی ١–٩ وتووەتەوە و چالاکی و پێشبڕکێی قوتابخانەی ڕێکخستووە."
+   }
+  },
+  {
+   "start": "2017",
+   "end": "2017",
+   "role": {
+    "en": "Software Programmer",
+    "tr": "Yazılım Geliştirici",
+    "ku": "پرۆگرامساز"
+   },
+   "org": "Makbil Bilgi İletişim",
+   "place": "",
+   "desc": {
+    "en": "Set up, installed and maintained biometric system software and hardware.",
+    "tr": "Biyometrik sistem yazılım ve donanımının kurulumu, montajı ve bakımı.",
+    "ku": "دامەزراندن و چاککردنەوەی سیستەمی بایۆمەتری (نەرمەکاڵا و ڕەقەکاڵا)."
+   }
+  }
+ ],
+ "education": [
+  {
+   "year": "2026",
+   "degree": {
+    "en": "Ph.D., Computer Engineering",
+    "tr": "Doktora, Bilgisayar Mühendisliği",
+    "ku": "دکتۆرا، ئەندازیاری کۆمپیوتەر"
+   },
+   "org": "Selçuk University",
+   "place": "Konya, Türkiye",
+   "details": {
+    "en": "2022–2026 · Grade 98.57/100 · Thesis: “Deep Learning Applications in Oral and Maxillofacial Radiology” (supervisor: Assoc. Prof. Dr. Murat Köklü)",
+    "tr": "2022–2026 · Not ortalaması 98,57/100 · Tez: “Deep Learning Applications in Oral and Maxillofacial Radiology” (danışman: Doç. Dr. Murat Köklü)",
+    "ku": "٢٠٢٢–٢٠٢٦ · نمرە 98.57/100 · نامە: «Deep Learning Applications in Oral and Maxillofacial Radiology» (سەرپەرشتیار: پ.ی.د. موراد کۆکلو)"
+   }
+  },
+  {
+   "year": "2017",
+   "degree": {
+    "en": "M.Sc., Electrical and Electronics Engineering",
+    "tr": "Yüksek Lisans, Elektrik ve Elektronik Mühendisliği",
+    "ku": "ماستەر، ئەندازیاری کارەبا و ئەلیکترۆنیک"
+   },
+   "org": "Van Yüzüncü Yıl University",
+   "place": "Van, Türkiye",
+   "details": {
+    "en": "Grade 88.29/100 · Thesis: “Image Encryption Based on Haar Wavelet Transformation and RC4 Algorithm” (supervisor: Assoc. Prof. Dr. Rıdvan Saraçoğlu)",
+    "tr": "Not ortalaması 88,29/100 · Tez: “Image Encryption Based on Haar Wavelet Transformation and RC4 Algorithm” (danışman: Doç. Dr. Rıdvan Saraçoğlu)",
+    "ku": "نمرە 88.29/100 · نامە: «Image Encryption Based on Haar Wavelet Transformation and RC4 Algorithm» (سەرپەرشتیار: پ.ی.د. ڕدوان سەراچئۆغلو)"
+   }
+  },
+  {
+   "year": "2015",
+   "degree": {
+    "en": "B.Sc., Computer Science / IT",
+    "tr": "Lisans, Bilgisayar Bilimi / BT",
+    "ku": "بەکالۆریۆس، زانستی کۆمپیوتەر / تەکنەلۆجیای زانیاری"
+   },
+   "org": "Salahaddin University",
+   "place": "Erbil, Iraq",
+   "details": {
+    "en": "Ranked 3rd in the IT department · Final project: mobile application mapping Erbil pharmacies and their available medicines",
+    "tr": "BT bölümü üçüncüsü · Bitirme projesi: Erbil eczanelerini ve mevcut ilaçlarını gösteren mobil uygulama",
+    "ku": "پلەی سێیەم لە بەشی IT · پرۆژەی دەرچوون: ئەپی مۆبایل بۆ نەخشەی دەرمانخانەکانی هەولێر و دەرمانە بەردەستەکانیان"
+   }
+  }
+ ],
+ "teaching": [
+  {
+   "code": "BLM331",
+   "name": {
+    "en": "Digital Image Processing",
+    "tr": "Dijital Görüntü İşleme",
+    "ku": "پرۆسێسکردنی وێنەی دیجیتاڵ"
+   },
+   "nameOrig": "Dijital Görüntü İşleme",
+   "semester": {
+    "en": "2025–2026 Fall (Sep–Jan)",
+    "tr": "2025–2026 Güz (Eylül–Ocak)",
+    "ku": "پایزی ٢٠٢٥–٢٠٢٦ (ئەیلوول–کانوونی دووەم)"
+   },
+   "language": {
+    "en": "Turkish",
+    "tr": "Türkçe",
+    "ku": "تورکی"
+   },
+   "department": {
+    "en": "Computer Engineering",
+    "tr": "Bilgisayar Mühendisliği",
+    "ku": "ئەندازیاری کۆمپیوتەر"
+   },
+   "year": {
+    "en": "3rd year",
+    "tr": "3. sınıf",
+    "ku": "قۆناغی ٣"
+   },
+   "org": {
+    "en": "Sinop University",
+    "tr": "Sinop Üniversitesi",
+    "ku": "زانکۆی سینۆپ"
+   }
+  },
+  {
+   "code": "",
+   "name": {
+    "en": "Machine Learning",
+    "tr": "Makine Öğrenmesi",
+    "ku": "فێربوونی ئامێر"
+   },
+   "nameOrig": "Makine Öğrenmesi",
+   "semester": {
+    "en": "2025–2026 Fall (Sep–Jan)",
+    "tr": "2025–2026 Güz (Eylül–Ocak)",
+    "ku": "پایزی ٢٠٢٥–٢٠٢٦ (ئەیلوول–کانوونی دووەم)"
+   },
+   "language": {
+    "en": "Turkish",
+    "tr": "Türkçe",
+    "ku": "تورکی"
+   },
+   "department": {
+    "en": "Computer Engineering",
+    "tr": "Bilgisayar Mühendisliği",
+    "ku": "ئەندازیاری کۆمپیوتەر"
+   },
+   "year": {
+    "en": "3rd year",
+    "tr": "3. sınıf",
+    "ku": "قۆناغی ٣"
+   },
+   "org": {
+    "en": "Sinop University",
+    "tr": "Sinop Üniversitesi",
+    "ku": "زانکۆی سینۆپ"
+   }
+  },
+  {
+   "code": "",
+   "name": {
+    "en": "Software and Hardware",
+    "tr": "Yazılım ve Donanım",
+    "ku": "نەرمەکاڵا و ڕەقەکاڵا"
+   },
+   "nameOrig": "Yazılım ve Donanım",
+   "semester": {
+    "en": "2025–2026 Fall (Sep–Jan)",
+    "tr": "2025–2026 Güz (Eylül–Ocak)",
+    "ku": "پایزی ٢٠٢٥–٢٠٢٦ (ئەیلوول–کانوونی دووەم)"
+   },
+   "language": {
+    "en": "Turkish",
+    "tr": "Türkçe",
+    "ku": "تورکی"
+   },
+   "department": {
+    "en": "Mechanical Engineering",
+    "tr": "Makine Mühendisliği",
+    "ku": "ئەندازیاری میکانیک"
+   },
+   "year": {
+    "en": "3rd year",
+    "tr": "3. sınıf",
+    "ku": "قۆناغی ٣"
+   },
+   "org": {
+    "en": "Sinop University",
+    "tr": "Sinop Üniversitesi",
+    "ku": "زانکۆی سینۆپ"
+   }
+  },
+  {
+   "code": "",
+   "name": {
+    "en": "Computer Hardware",
+    "tr": "Bilgisayar Donanımı",
+    "ku": "ڕەقەکاڵای کۆمپیوتەر"
+   },
+   "nameOrig": "Bilgisayar Donanımı",
+   "semester": {
+    "en": "2025–2026 Fall (Sep–Jan)",
+    "tr": "2025–2026 Güz (Eylül–Ocak)",
+    "ku": "پایزی ٢٠٢٥–٢٠٢٦ (ئەیلوول–کانوونی دووەم)"
+   },
+   "language": {
+    "en": "Turkish",
+    "tr": "Türkçe",
+    "ku": "تورکی"
+   },
+   "department": {
+    "en": "Computer Engineering",
+    "tr": "Bilgisayar Mühendisliği",
+    "ku": "ئەندازیاری کۆمپیوتەر"
+   },
+   "year": {
+    "en": "2nd year",
+    "tr": "2. sınıf",
+    "ku": "قۆناغی ٢"
+   },
+   "org": {
+    "en": "Sinop University",
+    "tr": "Sinop Üniversitesi",
+    "ku": "زانکۆی سینۆپ"
+   }
+  }
+ ],
+ "projects": [
+  {
+   "title": {
+    "en": "Deep Learning Applications in Oral, Dental, and Maxillofacial Radiology",
+    "tr": "Ağız, Diş ve Çene Radyolojisinde Derin Öğrenme Uygulamaları",
+    "ku": "بەکارهێنانی فێربوونی قووڵ لە ڕادیۆلۆجیای دەم و ددان و شەویلگەدا"
+   },
+   "funder": "Selçuk University Scientific Research Projects (BAP)",
+   "number": "24211005",
+   "period": "04.04.2024 – 03.04.2026",
+   "role": {
+    "en": "Researcher (scholarship holder)",
+    "tr": "Araştırmacı (bursiyer)",
+    "ku": "توێژەر (بورسیەر)"
+   },
+   "status": "completed",
+   "desc": {
+    "en": "Explainable CNN/YOLO models to detect mandibular third molars, classify Winter’s angulation and Pell & Gregory classes, and assess the third molar–mandibular canal relationship on panoramic radiographs and CBCT. Supervisor: Assoc. Prof. Dr. Murat Köklü.",
+    "tr": "Panoramik radyografi ve KIBT görüntülerinde mandibular üçüncü molarların tespiti, Winter açılanması ile Pell & Gregory sınıflandırması ve üçüncü molar–mandibular kanal ilişkisinin değerlendirilmesi için açıklanabilir CNN/YOLO modelleri. Yürütücü: Doç. Dr. Murat Köklü.",
+    "ku": "مۆدێلی ڕوونکەرەوەی CNN/YOLO بۆ دۆزینەوەی ددانی عەقڵی شەویلگەی خوارەوە، پۆلێنکردنی گۆشەی Winter و پۆلەکانی Pell & Gregory، و هەڵسەنگاندنی پەیوەندی ددانی عەقڵ لەگەڵ کەناڵی شەویلگە لە وێنەی پانۆرامی و CBCT. سەرپەرشتیار: پ.ی.د. موراد کۆکلو."
+   }
+  }
+ ],
+ "software": [
+  {
+   "name": {
+    "en": "DentSym",
+    "tr": "DentSym",
+    "ku": "DentSym"
+   },
+   "desc": {
+    "en": "Symmetry-aware deep learning architecture for medical and dental image classification, combining explainable-AI principles with improved diagnostic performance.",
+    "tr": "Tıbbi ve dental görüntü sınıflandırması için simetri farkındalıklı, açıklanabilir yapay zekâ ilkelerini içeren derin öğrenme mimarisi.",
+    "ku": "مۆدێلێکی فێربوونی قووڵی هەستیار بە هاوتایی بۆ پۆلێنکردنی وێنەی پزیشکی و ددان، لەگەڵ بنەماکانی زیرەکی دەستکردی ڕوونکەرەوە."
+   },
+   "link": ""
+  },
+  {
+   "name": {
+    "en": "Dental implant classification GUI",
+    "tr": "Dental implant sınıflandırma arayüzü",
+    "ku": "ڕووکاری پۆلێنکردنی چاندنی ددان"
+   },
+   "desc": {
+    "en": "Desktop interface for YOLOv8/YOLO11 inference on panoramic radiographs with Grad-CAM visualisation and automatic report generation.",
+    "tr": "Panoramik radyografilerde YOLOv8/YOLO11 çıkarımı, Grad-CAM görselleştirmesi ve otomatik rapor üretimi sunan masaüstü arayüz.",
+    "ku": "ڕووکارێکی دێسکتۆپ بۆ کارپێکردنی YOLOv8/YOLO11 لەسەر وێنەی پانۆرامی، لەگەڵ نیشاندانی Grad-CAM و دروستکردنی ڕاپۆرتی خۆکار."
+   },
+   "link": "https://doi.org/10.1038/s41598-026-69776-w"
+  },
+  {
+   "name": {
+    "en": "Intraoral view classifier (mobile proof-of-concept)",
+    "tr": "Ağız içi görüntü sınıflandırıcı (mobil kavram kanıtı)",
+    "ku": "پۆلێنکەری وێنەی ناو دەم (نموونەی مۆبایل)"
+   },
+   "desc": {
+    "en": "Mobile prototype that classifies maxillary and mandibular views on intraoral photographs.",
+    "tr": "Ağız içi fotoğraflarda maksiller ve mandibular görünümleri sınıflandıran mobil prototip.",
+    "ku": "نموونەیەکی مۆبایل کە دیمەنی شەویلگەی سەرەوە و خوارەوە لە وێنەی ناو دەمدا پۆلێن دەکات."
+   },
+   "link": "https://doi.org/10.1186/s12903-026-09089-6"
+  },
+  {
+   "name": {
+    "en": "Fish freshness mobile app",
+    "tr": "Balık tazeliği mobil uygulaması",
+    "ku": "ئەپی مۆبایلی تازەیی ماسی"
+   },
+   "desc": {
+    "en": "Mobile application that estimates fish freshness from eye images using deep learning.",
+    "tr": "Göz görüntülerinden derin öğrenmeyle balık tazeliğini tahmin eden mobil uygulama.",
+    "ku": "ئەپێکی مۆبایل کە بە فێربوونی قووڵ تازەیی ماسی لە وێنەی چاوەکەیەوە دەخەمڵێنێت."
+   },
+   "link": "https://doi.org/10.1007/s00217-024-04493-0"
+  },
+  {
+   "name": {
+    "en": "Hazelnut variety recognition app",
+    "tr": "Fındık çeşidi tanıma uygulaması",
+    "ku": "ئەپی ناسینەوەی جۆری فندق"
+   },
+   "desc": {
+    "en": "Mobile application built on CNN data-fusion models for recognising hazelnut varieties.",
+    "tr": "Fındık çeşitlerini tanımak için CNN veri füzyonu modellerine dayalı mobil uygulama.",
+    "ku": "ئەپی مۆبایل لەسەر بنەمای مۆدێلی CNN بۆ ناسینەوەی جۆرەکانی فندق."
+   },
+   "link": "https://doi.org/10.1007/s00217-023-04369-9"
+  },
+  {
+   "name": {
+    "en": "Erbil pharmacy finder",
+    "tr": "Erbil eczane bulucu",
+    "ku": "دۆزەرەوەی دەرمانخانەکانی هەولێر"
+   },
+   "desc": {
+    "en": "Mobile application that maps Erbil pharmacies and the medicines available in each (B.Sc. project).",
+    "tr": "Erbil eczanelerini ve her birindeki ilaçları haritalayan mobil uygulama (lisans projesi).",
+    "ku": "ئەپی مۆبایل بۆ نەخشەی دەرمانخانەکانی هەولێر و دەرمانەکانی هەر یەکێکیان (پرۆژەی بەکالۆریۆس)."
+   },
+   "link": ""
+  }
+ ],
+ "publications": [
+  {
+   "id": "p1",
+   "type": "article",
+   "status": "published",
+   "year": 2026,
+   "title": "Ablation-based classifier head design for deep learning-driven pumpkin leaf disease detection",
+   "authors": "Yavuz Ünal, Elham Tahsin Yasin, Murat Köklü",
+   "venue": "Engineering Research Express",
+   "details": "8, 245009",
+   "doi": "10.1088/2631-8695/aecbf4",
+   "url": "",
+   "index": "",
+   "file": "files/papers/2026-erx-pumpkin-leaf-disease.pdf",
+   "license": "CC BY 4.0"
+  },
+  {
+   "id": "p2",
+   "type": "article",
+   "status": "published",
+   "year": 2026,
+   "title": "Explainability-aware benchmarking of pre-trained deep learning models for breast cancer classification in mammographic images",
+   "authors": "Elham Tahsin Yasin, Ilkay Cinar, Murat Koklu",
+   "venue": "Neural Computing and Applications",
+   "details": "38, 795",
+   "doi": "10.1007/s00521-026-12513-1",
+   "url": "",
+   "index": "SCI-Expanded",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p3",
+   "type": "article",
+   "status": "published",
+   "year": 2026,
+   "title": "Automated classification of dental implant categories on panoramic radiographs using YOLOv8 and YOLO11 models",
+   "authors": "Elham Tahsin Yasin, Seyed Salar Sefati, Razvan Craciunescu, Murat Koklu",
+   "venue": "Scientific Reports",
+   "details": "Article in press",
+   "doi": "10.1038/s41598-026-69776-w",
+   "url": "",
+   "index": "SCI-Expanded Q1",
+   "file": "",
+   "license": "CC BY-NC-ND 4.0"
+  },
+  {
+   "id": "p4",
+   "type": "article",
+   "status": "published",
+   "year": 2026,
+   "title": "Hybrid Deep Feature Extraction and Ensemble Machine Learning for Potato Leaf Disease Classification in Uncontrolled Field Conditions",
+   "authors": "Cihan Ünal, Cengizhan Tümer, Elham Tahsin Yasin, Ilkay Cinar, Murat Koklu",
+   "venue": "Journal of Agricultural Sciences (Tarım Bilimleri Dergisi)",
+   "details": "32(4), 928–952",
+   "doi": "10.15832/ankutbd.1837896",
+   "url": "",
+   "index": "",
+   "file": "files/papers/2026-jas-potato-leaf-disease.pdf",
+   "license": "CC BY 4.0"
+  },
+  {
+   "id": "p5",
+   "type": "article",
+   "status": "published",
+   "year": 2026,
+   "title": "Explainability and Feature Fusion for Colon CT Image Classification",
+   "authors": "Elham Tahsin Yasin",
+   "venue": "Impact in Computics",
+   "details": "",
+   "doi": "10.65500/computics-2026-007",
+   "url": "",
+   "index": "",
+   "file": "files/papers/2026-computics-colon-ct-explainability.pdf",
+   "license": "CC BY 4.0"
+  },
+  {
+   "id": "p6",
+   "type": "article",
+   "status": "published",
+   "year": 2026,
+   "title": "A Comparative Benchmark of Deep Learning Architectures for Guava Disease Classification Using Fruit and Leaf Images",
+   "authors": "Amani Tahsin Yasin, Sabat Abdhulhameed Ali, Elham Tahsin Yasin",
+   "venue": "Impact in Agriculture",
+   "details": "",
+   "doi": "10.65500/agriculture-2026-003",
+   "url": "",
+   "index": "",
+   "file": "files/papers/2026-agriculture-guava-disease.pdf",
+   "license": "CC BY 4.0"
+  },
+  {
+   "id": "p7",
+   "type": "article",
+   "status": "published",
+   "year": 2026,
+   "title": "Automated classification of maxillary and mandibular dental views on intraoral photographs: a comparative benchmark study and mobile proof-of-concept",
+   "authors": "Elham Tahsin Yasin, Murat Koklu, Mohannad Alkanan, Yonis Gulzar",
+   "venue": "BMC Oral Health",
+   "details": "26, 2019",
+   "doi": "10.1186/s12903-026-09089-6",
+   "url": "",
+   "index": "SCI-Expanded Q1",
+   "file": "files/papers/2026-bmc-oral-health-dental-views.pdf",
+   "license": "CC BY 4.0"
+  },
+  {
+   "id": "p8",
+   "type": "article",
+   "status": "published",
+   "year": 2026,
+   "title": "Polygon-Aware Deep Learning Framework for Meal-Level Nutrition Estimation From Food Images",
+   "authors": "Amani Tahsin Yasin, Elham Tahsin Yasin, Murat Koklu",
+   "venue": "Journal of Food Science",
+   "details": "",
+   "doi": "10.1111/1750-3841.71236",
+   "url": "",
+   "index": "SCI-Expanded Q2",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p9",
+   "type": "article",
+   "status": "published",
+   "year": 2026,
+   "title": "Automated classification of export-grade bananas using CNNs and the cheetah optimization algorithm",
+   "authors": "Elham Tahsin Yasin, Murat Eser, Metin Bilgin, Murat Koklu",
+   "venue": "Journal of Food Measurement and Characterization",
+   "details": "20, 11470–11482",
+   "doi": "10.1007/s11694-026-04396-6",
+   "url": "",
+   "index": "SCI-Expanded Q2",
+   "file": "files/papers/2026-jfmc-banana-classification.pdf",
+   "license": "CC BY 4.0"
+  },
+  {
+   "id": "p10",
+   "type": "article",
+   "status": "published",
+   "year": 2026,
+   "title": "Detecting Driver Fatigue Using Artificial Intelligence on a Realistic Driving Images",
+   "authors": "Elham Tahsin Yasin, Talha Alperen Cengel, Serkan Gerz, Selime Sinem Bahar, Bunyamin Gencturk, Ahmet Goktas, Murat Koklu",
+   "venue": "Journal of Future Artificial Intelligence and Technologies",
+   "details": "2(4), 648–660",
+   "doi": "10.62411/faith.3048-3719-299",
+   "url": "",
+   "index": "Other indexes",
+   "file": "files/papers/2026-faith-driver-fatigue.pdf",
+   "license": "CC BY 4.0"
+  },
+  {
+   "id": "p11",
+   "type": "article",
+   "status": "published",
+   "year": 2026,
+   "title": "Classification of Turkish hazelnut (Corylus colurna L.) varieties: a comparative study of YOLOv8 and fine-tuned vision transformer",
+   "authors": "Yavuz Unal, Elham Tahsin Yasin, Talha Alperen Cengel, Murat Koklu",
+   "venue": "Journal of Food Measurement and Characterization",
+   "details": "1–15",
+   "doi": "10.1007/s11694-025-03936-w",
+   "url": "",
+   "index": "SCI-Expanded Q2",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p12",
+   "type": "article",
+   "status": "published",
+   "year": 2025,
+   "title": "A Comprehensive Review of Archimedes Optimization Algorithm with its Theory, Variants, Hybridization, and Applications",
+   "authors": "Yassine Meraihi, Sylia Makhmoukh Taleb, Bikram Pratim Bhuyan, Galina Ivanova, Abdelbaki Benayad, Musa Dogan, Elham Tahsin Yasin, Murat Koklu, Seyedali Mirjalili, Amar Ramdane-Cherif",
+   "venue": "Archives of Computational Methods in Engineering",
+   "details": "1–45",
+   "doi": "10.1007/s11831-025-10451-0",
+   "url": "",
+   "index": "SCI-Expanded Q2",
+   "file": "files/papers/2025-acme-archimedes-review.pdf",
+   "license": "CC BY 4.0"
+  },
+  {
+   "id": "p13",
+   "type": "article",
+   "status": "published",
+   "year": 2025,
+   "title": "Trends and Research Directions in Electricity Load Forecasting: A Bibliometric Analysis",
+   "authors": "Oya Kilci, Abdulkadir Ozturk, Muslume Beyza Yildiz, Sude Nur Atik, Elham Tahsin Yasin, Zeki Berk Tonguc, Murat Koklu",
+   "venue": "International Journal of Applied Methods in Electronics and Computers",
+   "details": "13(3), 65–74",
+   "doi": "10.58190/ijamec.2025.130",
+   "url": "",
+   "index": "Other indexes",
+   "file": "files/papers/2025-ijamec-electricity-load-forecasting.pdf",
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "id": "p14",
+   "type": "article",
+   "status": "published",
+   "year": 2025,
+   "title": "A Comprehensive Survey of Henry Gas Solubility Optimization Algorithm with its Theory, Variants, and Applications",
+   "authors": "Amylia Ait Saadi, Sylia Mekhmoukh Taleb, Selma Yahia, Musa Dogan, Elham Tahsin Yasin, Yassine Meraihi, Murat Koklu, Seyedali Mirjalili, Amar Ramdane-Cherif",
+   "venue": "Archives of Computational Methods in Engineering",
+   "details": "1–58",
+   "doi": "10.1007/s11831-025-10304-w",
+   "url": "",
+   "index": "SCI-Expanded Q1",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p15",
+   "type": "article",
+   "status": "published",
+   "year": 2025,
+   "title": "Optimized Feature Selection Using Gray Wolf and Particle Swarm Algorithms for Corn Seed Image Classification",
+   "authors": "Elham Tahsin Yasin, Ewa Ropelewska, Ramazan Kursun, Ilkay Cinar, Yavuz Selim Taspinar, Ali Yasar, Seyedali Mirjalili, Murat Koklu",
+   "venue": "Journal of Food Composition and Analysis",
+   "details": "145, 107738",
+   "doi": "10.1016/j.jfca.2025.107738",
+   "url": "",
+   "index": "SCI-Expanded Q1",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p16",
+   "type": "article",
+   "status": "published",
+   "year": 2025,
+   "title": "A Comprehensive Survey of Aquila Optimizer: Theory, Variants, Hybridization, and Applications",
+   "authors": "Sylia Mekhmoukh Taleb, Elham Tahsin Yasin, Amylia Ait Saadi, Musa Dogan, Selma Yahia, Yassine Meraihi, Murat Koklu, Seyedali Mirjalili, Amar Ramdane-Cherif",
+   "venue": "Archives of Computational Methods in Engineering",
+   "details": "1–47",
+   "doi": "10.1007/s11831-025-10281-0",
+   "url": "",
+   "index": "SCI-Expanded Q1",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p17",
+   "type": "article",
+   "status": "published",
+   "year": 2025,
+   "title": "Automatic mandibular third molar and mandibular canal relationship determination based on deep learning models for preoperative risk reduction",
+   "authors": "Elham Tahsin Yasin, Mediha Erturk, Melek Tassoker, Murat Koklu",
+   "venue": "Clinical Oral Investigations",
+   "details": "29(4), 1–17",
+   "doi": "10.1007/s00784-025-06285-6",
+   "url": "",
+   "index": "SCI-Expanded Q1",
+   "file": "files/papers/2025-cloi-third-molar-canal.pdf",
+   "license": "CC BY 4.0"
+  },
+  {
+   "id": "p18",
+   "type": "article",
+   "status": "published",
+   "year": 2025,
+   "title": "Using Pretrained Models in Ensemble Learning for Date Fruits Multiclass Classification",
+   "authors": "Murat Eser, Metin Bilgin, Elham Tahsin Yasin, Murat Koklu",
+   "venue": "Journal of Food Science",
+   "details": "90(3), e70136",
+   "doi": "10.1111/1750-3841.70136",
+   "url": "",
+   "index": "SCI-Expanded Q2",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p19",
+   "type": "article",
+   "status": "published",
+   "year": 2025,
+   "title": "Deep Learning Applications in Dentistry: A Bibliometric Review Analysis and Mapping (2014–2024)",
+   "authors": "Elham Tahsin Yasin, Mediha Erturk, Melek Tassoker, Murat Koklu",
+   "venue": "Iran Journal of Computer Science",
+   "details": "1–8",
+   "doi": "10.1007/s42044-024-00226-4",
+   "url": "",
+   "index": "Scopus",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p20",
+   "type": "article",
+   "status": "published",
+   "year": 2025,
+   "title": "Automating egg damage detection for improved quality control in the food industry using deep learning",
+   "authors": "Talha Alperen Cengel, Bunyamin Gencturk, Elham Tahsin Yasin, Muslume Beyza Yildiz, Ilkay Cinar, Murat Koklu",
+   "venue": "Journal of Food Science",
+   "details": "90(1), e17553",
+   "doi": "10.1111/1750-3841.17553",
+   "url": "",
+   "index": "SCI-Expanded Q2",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p21",
+   "type": "article",
+   "status": "published",
+   "year": 2024,
+   "title": "Bibliometric Analysis of Logistics and Artificial Intelligence Research Trends in the Last 10 Years",
+   "authors": "Selime Sinem Bahar, Muslume Beyza Yildiz, Serkan Gerz, Elham Tahsin Yasin, Ahmet Goktas, Murat Koklu",
+   "venue": "International Journal of Applied Methods in Electronics and Computers",
+   "details": "12(4), 119–128",
+   "doi": "10.58190/ijamec.2024.112",
+   "url": "",
+   "index": "Other indexes",
+   "file": "files/papers/2024-ijamec-logistics-ai-bibliometric.pdf",
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "id": "p22",
+   "type": "article",
+   "status": "published",
+   "year": 2024,
+   "title": "A Comparative Analysis of Machine Learning Algorithms for Waste Classification: Inceptionv3 and Chi-Square Features",
+   "authors": "Elham Tahsin Yasin, Murat Koklu",
+   "venue": "International Journal of Environmental Science and Technology",
+   "details": "",
+   "doi": "10.1007/s13762-024-06233-z",
+   "url": "",
+   "index": "SCI-Expanded Q3",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p23",
+   "type": "article",
+   "status": "published",
+   "year": 2024,
+   "title": "Classification of Orange Features for Quality Assessment Using Machine Learning Methods",
+   "authors": "Talha Alperen Cengel, Bunyamin Gencturk, Elham Tahsin Yasin, Muslume Beyza Yildiz, Ilkay Cinar, Osman Ozbek, Murat Koklu",
+   "venue": "Selcuk Journal of Agriculture and Food Sciences",
+   "details": "38(3), 403–413",
+   "doi": "10.15316/SJAFS.2024.036",
+   "url": "",
+   "index": "TR indexes",
+   "file": "files/papers/2024-sjafs-orange-quality.pdf",
+   "license": "CC BY-NC 4.0"
+  },
+  {
+   "id": "p24",
+   "type": "article",
+   "status": "published",
+   "year": 2024,
+   "title": "Apple (Malus domestica) Quality Evaluation Based on Analysis of Features Using Machine Learning Techniques",
+   "authors": "Talha Alperen Cengel, Bunyamin Gencturk, Elham Tahsin Yasin, Muslume Beyza Yildiz, Ilkay Cinar, Murat Koklu",
+   "venue": "Applied Fruit Science",
+   "details": "66, 2123–2133",
+   "doi": "10.1007/s10341-024-01196-4",
+   "url": "",
+   "index": "SCI-Expanded Q3",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p25",
+   "type": "article",
+   "status": "published",
+   "year": 2024,
+   "title": "Automated classification of hand-woven and machine-woven carpets based on morphological features using machine learning algorithms",
+   "authors": "Melike Isik, Burcu Ozulku, Ramazan Kursun, Yavuz Selim Taspinar, Ilkay Cinar, Elham Tahsin Yasin, Murat Koklu",
+   "venue": "The Journal of The Textile Institute",
+   "details": "1–10",
+   "doi": "10.1080/00405000.2024.2309694",
+   "url": "",
+   "index": "SCI-Expanded Q2",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p26",
+   "type": "article",
+   "status": "published",
+   "year": 2024,
+   "title": "Bibliometric Analysis of Deep Learning Applications in Dentistry",
+   "authors": "Elham Tahsin Yasin, Mediha Erturk, Melek Tassoker Bulut, Murat Koklu",
+   "venue": "International Dental Journal",
+   "details": "74, S216 (congress abstract)",
+   "doi": "10.1016/j.identj.2024.07.044",
+   "url": "",
+   "index": "SCI-Expanded Q1",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p27",
+   "type": "article",
+   "status": "published",
+   "year": 2024,
+   "title": "Fisheye freshness detection using common deep learning algorithms and machine learning methods with a developed mobile application",
+   "authors": "Muslume Beyza Yildiz, Elham Tahsin Yasin, Murat Koklu",
+   "venue": "European Food Research and Technology",
+   "details": "250, 1919–1932",
+   "doi": "10.1007/s00217-024-04493-0",
+   "url": "",
+   "index": "SCI-Expanded Q2",
+   "file": "files/papers/2024-efrt-fisheye-freshness.pdf",
+   "license": "CC BY 4.0"
+  },
+  {
+   "id": "p28",
+   "type": "article",
+   "status": "published",
+   "year": 2024,
+   "title": "Classification of Industrial and Commercial Facilities Using Machine Learning Techniques",
+   "authors": "Serkan Gerz, Talha Alperen Cengel, Turan Ozturk, Bunyamin Gencturk, Ender Boz, Elham Yasin, Murat Koklu",
+   "venue": "Intelligent Methods in Engineering Sciences",
+   "details": "3(2), 46–53",
+   "doi": "10.58190/imiens.2024.98",
+   "url": "",
+   "index": "Other indexes",
+   "file": "files/papers/2024-imiens-industrial-facilities.pdf",
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "id": "p29",
+   "type": "article",
+   "status": "published",
+   "year": 2024,
+   "title": "Deep Learning-Based Classification of Skin Lesion Dermoscopic Images for Melanoma Diagnosis",
+   "authors": "Humar Kahramanli Ornek, Burak Yilmaz, Elham Yasin, Murat Koklu",
+   "venue": "Intelligent Methods in Engineering Sciences",
+   "details": "3(2), 70–81",
+   "doi": "10.58190/imiens.2024.101",
+   "url": "",
+   "index": "Other indexes",
+   "file": "files/papers/2024-imiens-skin-lesion-melanoma.pdf",
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "id": "p30",
+   "type": "article",
+   "status": "published",
+   "year": 2024,
+   "title": "Maize seeds forecasting with hybrid directional and bi-directional long short-term memory models",
+   "authors": "Hakan Isik, Sakir Tasdemir, Yavuz Selim Taspinar, Ramazan Kursun, Ilkay Cinar, Ali Yasar, Elham Tahsin Yasin, Murat Koklu",
+   "venue": "Food Science & Nutrition",
+   "details": "12(2), 786–803",
+   "doi": "10.1002/fsn3.3783",
+   "url": "",
+   "index": "SCI-Expanded Q2",
+   "file": "files/papers/2024-fsn-maize-seeds-lstm.pdf",
+   "license": "CC BY 4.0"
+  },
+  {
+   "id": "p31",
+   "type": "article",
+   "status": "published",
+   "year": 2024,
+   "title": "Classification Of Heart Diseases with Ensemble Learning Algorithms",
+   "authors": "Kenan Erdem, Elham Tahsin Yasin, Muslume Beyza Yildiz, Murat Koklu",
+   "venue": "Sinop University Journal of Natural Sciences",
+   "details": "9(2), 369–387",
+   "doi": "10.33484/sinopfbd.1458580",
+   "url": "",
+   "index": "TR indexes",
+   "file": "files/papers/2024-sinopfbd-heart-disease.pdf",
+   "license": "CC BY 4.0"
+  },
+  {
+   "id": "p32",
+   "type": "article",
+   "status": "published",
+   "year": 2024,
+   "title": "Identification of Leaf Diseases from Figs Using Deep Learning Methods",
+   "authors": "Yilmaz Karatas, Elham Tahsin Yasin, Talha Alperen Cengel, Bunyamin Gencturk, Muslume Beyza Yildiz, Yavuz Selim Taspinar, Osman Ozbek, Murat Koklu",
+   "venue": "Selcuk Journal of Agriculture and Food Sciences",
+   "details": "38(3), 414–426",
+   "doi": "10.15316/SJAFS.2024.037",
+   "url": "",
+   "index": "TR indexes",
+   "file": "files/papers/2024-sjafs-fig-leaf-diseases.pdf",
+   "license": "CC BY-NC 4.0"
+  },
+  {
+   "id": "p33",
+   "type": "article",
+   "status": "published",
+   "year": 2024,
+   "title": "Detection of hazelnut varieties and development of mobile application with CNN data fusion feature reduction-based models",
+   "authors": "Bunyamin Gencturk, Sadiye Arsoy, Yavuz Selim Taspinar, Ilkay Cinar, Ramazan Kursun, Elham Tahsin Yasin, Murat Koklu",
+   "venue": "European Food Research and Technology",
+   "details": "250(1), 97–110",
+   "doi": "10.1007/s00217-023-04369-9",
+   "url": "",
+   "index": "SCI-Expanded Q2",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p34",
+   "type": "article",
+   "status": "published",
+   "year": 2023,
+   "title": "A Detailed Analysis of Detecting Heart Diseases Using Artificial Intelligence Methods",
+   "authors": "Kenan Erdem, Muslume Beyza Yildiz, Elham Tahsin Yasin, Murat Koklu",
+   "venue": "Intelligent Methods in Engineering Sciences",
+   "details": "2(4), 115–124",
+   "doi": "10.58190/imiens.2023.71",
+   "url": "",
+   "index": "Other indexes",
+   "file": "files/papers/2023-imiens-heart-disease-ai.pdf",
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "id": "p35",
+   "type": "article",
+   "status": "published",
+   "year": 2023,
+   "title": "Detection of fish freshness using artificial intelligence methods",
+   "authors": "Elham Tahsin Yasin, Ilker Ali Ozkan, Murat Koklu",
+   "venue": "European Food Research and Technology",
+   "details": "249(8), 1979–1990",
+   "doi": "10.1007/s00217-023-04271-4",
+   "url": "",
+   "index": "SCI-Expanded Q2",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p36",
+   "type": "article",
+   "status": "published",
+   "year": 2022,
+   "title": "Melanoma classification using enhanced fuzzy clustering and DCNN on dermoscopy images",
+   "authors": "Ganesh Babu Loganathan, Nawroz Ibrahim Hamadamen, Elham Tahsin Yasin, Amani Tahsin Yasin, Alaa Amer Mohammad, Israa Nabeel Adil, Sidra Bahjat Ismail, Dlanpar Dzhwar Fathullah, Saya Ameer Arsalan Hadi, Shaymaa Faruq Hamadameen",
+   "venue": "NeuroQuantology",
+   "details": "20(12), 196–213",
+   "doi": "10.14704/nq.2022.20.12.NQ77017",
+   "url": "",
+   "index": "Other indexes",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p37",
+   "type": "article",
+   "status": "published",
+   "year": 2022,
+   "title": "IoT Enabled Cloud-Based Healthcare System Using Fog Computing: A Case Study",
+   "authors": "J. Prakash, M.S. Arunkumar, D. Satheesh Kumar, C. Thaventhiran, Elham Tahsin Yasin, D. Vijayanandh, Ganeshh Babu Loganathan, Manikandan Ganesan, Idris Haddi Salih, Nawroz Ibrahim Hamadame",
+   "venue": "Journal of Critical Reviews",
+   "details": "7(6)",
+   "doi": "",
+   "url": "",
+   "index": "Other indexes",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p38",
+   "type": "article",
+   "status": "published",
+   "year": 2021,
+   "title": "Recent Scope for AI in the Food Production Industry Leading to the Fourth Industrial Revolution",
+   "authors": "Elham Tahsin Yasin, Nawroz I. Hamadamen, Ganesh Babu Loganathan, Manikandan Ganesan",
+   "venue": "Webology",
+   "details": "18(2)",
+   "doi": "10.14704/WEB/V18I2/WEB18375",
+   "url": "",
+   "index": "Other indexes",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p39",
+   "type": "article",
+   "status": "published",
+   "year": 2021,
+   "title": "An Analysis on Garbage Removal Process by WSN through Global System for Mobile Communication Media",
+   "authors": "Ganesh Babu Loganathan, Mohammad M. Othman, Elham Tahsin Yasin",
+   "venue": "Revista GEINTEC – Gestão, Inovação e Tecnologias",
+   "details": "11(3), 493–505",
+   "doi": "",
+   "url": "",
+   "index": "Other indexes",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p40",
+   "type": "article",
+   "status": "published",
+   "year": 2021,
+   "title": "An Empirical Study on Covid-19 For Social Contact Tracing on Classification Perspective",
+   "authors": "Mohammad Gouse Galety, Elham Tahsin Yasin, Abdellah Behri Awol, Lubab Talib",
+   "venue": "International Journal of Computer Applications in Technology",
+   "details": "66(3–4), 303–308",
+   "doi": "10.1504/IJCAT.2021.120455",
+   "url": "",
+   "index": "Other indexes",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p41",
+   "type": "article",
+   "status": "published",
+   "year": 2020,
+   "title": "Haar Wavelet Transformation and RC4 Algorithm Based Image Encryption",
+   "authors": "Elham Tahsin Yasin, Rıdvan Saraçoğlu",
+   "venue": "International Journal of Applied Mathematics Electronics and Computers",
+   "details": "8(3), 45–49",
+   "doi": "10.18100/ijamec.763283",
+   "url": "",
+   "index": "Other indexes",
+   "file": "files/papers/2020-ijamec-image-encryption.pdf",
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "id": "p42",
+   "type": "conference",
+   "status": "published",
+   "year": 2024,
+   "title": "Machine Learning-Based Classification of Mulberry Leaf Diseases",
+   "authors": "Elham Tahsin Yasin, Ramazan Kursun, Murat Koklu",
+   "venue": "Proceedings of the International Conference on Intelligent Systems and New Applications (ICISNA)",
+   "details": "2, 58–63",
+   "doi": "10.58190/icisna.2024.91",
+   "url": "",
+   "index": "",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p43",
+   "type": "conference",
+   "status": "published",
+   "year": 2024,
+   "title": "Classification of Sugarcane Leaf Disease with AlexNet Model",
+   "authors": "Ramazan Kursun, Elham Tahsin Yasin, Murat Koklu",
+   "venue": "Proceedings of the International Conference on Intelligent Systems and New Applications (ICISNA)",
+   "details": "2, 32–37",
+   "doi": "10.58190/icisna.2024.86",
+   "url": "",
+   "index": "",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p44",
+   "type": "conference",
+   "status": "published",
+   "year": 2024,
+   "title": "Classification of Okra (Abelmoschus esculentus) Maturity Using Thermal Images and Machine Learning",
+   "authors": "Elham Tahsin Yasin, Kemal Tutuncu, Murat Koklu",
+   "venue": "Proceedings of International Conference, Dubai",
+   "details": "48–58 (24–25 December)",
+   "doi": "",
+   "url": "",
+   "index": "",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p45",
+   "type": "conference",
+   "status": "published",
+   "year": 2024,
+   "title": "Deep Learning Model Based Classification of Pomegranate Fruit (Punica granatum) Diseases",
+   "authors": "Elham Tahsin Yasin, Murat Koklu",
+   "venue": "Proceedings of International Conference, Dubai",
+   "details": "59–69 (24–25 December)",
+   "doi": "",
+   "url": "",
+   "index": "",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p46",
+   "type": "conference",
+   "status": "published",
+   "year": 2023,
+   "title": "Utilizing Random Forests for the Classification of Pudina Leaves through Feature Extraction with InceptionV3 and VGG19",
+   "authors": "Elham Tahsin Yasin, Murat Koklu",
+   "venue": "International Conference on New Trends in Applied Sciences (ICONTAS'23), Konya, Türkiye",
+   "details": "1–8",
+   "doi": "10.58190/icontas.2023.48",
+   "url": "",
+   "index": "",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p47",
+   "type": "conference",
+   "status": "published",
+   "year": 2023,
+   "title": "Machine Learning-Based Classification of Infected Date Palm Leaves Caused by Dubas Insects: A Comparative Analysis of Feature Extraction Methods and Classification Algorithms",
+   "authors": "Ramazan Kursun, Elham Tahsin Yasin, Murat Koklu",
+   "venue": "Innovations in Intelligent Systems and Applications Conference (ASYU), Sivas, Türkiye, IEEE",
+   "details": "1–6",
+   "doi": "10.1109/ASYU58738.2023.10296641",
+   "url": "",
+   "index": "",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p48",
+   "type": "conference",
+   "status": "published",
+   "year": 2023,
+   "title": "Detection of Defects in Soybean Seeds by Extracting Deep Features with SqueezeNet",
+   "authors": "Murat Koklu, Ramazan Kursun, Elham Tahsin Yasin, Yavuz Selim Taspinar",
+   "venue": "IEEE 12th International Conference on Intelligent Data Acquisition and Advanced Computing Systems (IDAACS), Dortmund, Germany",
+   "details": "713–717",
+   "doi": "10.1109/IDAACS58523.2023.10348939",
+   "url": "",
+   "index": "",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p49",
+   "type": "conference",
+   "status": "published",
+   "year": 2023,
+   "title": "Enhancing Quality Control: Defect State Classification of Taralli Biscuits with MobileNet-v2 and DenseNet-201",
+   "authors": "Kemal Tutuncu, Elham Tahsin Yasin, Murat Koklu",
+   "venue": "IEEE 12th International Conference on Intelligent Data Acquisition and Advanced Computing Systems (IDAACS), Dortmund, Germany",
+   "details": "718–723",
+   "doi": "10.1109/IDAACS58523.2023.10348851",
+   "url": "",
+   "index": "",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p50",
+   "type": "conference",
+   "status": "published",
+   "year": 2023,
+   "title": "Deep Learning-Based Classification of Black Gram Plant Leaf Diseases: A Comparative Study",
+   "authors": "Elham Tahsin Yasin, Ramazan Kursun, Murat Koklu",
+   "venue": "11th International Conference on Advanced Technologies (ICAT'23), Istanbul, Türkiye",
+   "details": "",
+   "doi": "10.58190/icat.2023.9",
+   "url": "",
+   "index": "",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p51",
+   "type": "conference",
+   "status": "published",
+   "year": 2023,
+   "title": "The Effectiveness of Deep Learning Methods on Groundnut Disease Detection",
+   "authors": "Ramazan Kursun, Elham Tahsin Yasin, Murat Koklu",
+   "venue": "11th International Conference on Advanced Technologies (ICAT'23), Istanbul, Türkiye",
+   "details": "",
+   "doi": "10.58190/icat.2023.11",
+   "url": "",
+   "index": "",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p52",
+   "type": "conference",
+   "status": "published",
+   "year": 2023,
+   "title": "Classification of Organic and Recyclable Waste based on Feature Extraction and Machine Learning Algorithms",
+   "authors": "Elham Tahsin Yasin, Murat Koklu",
+   "venue": "International Conference on Intelligent Systems and New Applications (ICISNA'23), Liverpool, United Kingdom",
+   "details": "59–65",
+   "doi": "",
+   "url": "",
+   "index": "",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p53",
+   "type": "conference",
+   "status": "published",
+   "year": 2022,
+   "title": "To develop multi-object detection and recognition using improved GP-FRCNN method",
+   "authors": "Ganesh Babu Loganathan, Tooraj Hassan Fatah, Elham Tahsin Yasin, Nawroz Ibrahim Hamadamen",
+   "venue": "8th International Conference on Smart Structures and Systems (ICSSS), IEEE",
+   "details": "1–7",
+   "doi": "10.1109/ICSSS54381.2022.9782296",
+   "url": "",
+   "index": "",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p54",
+   "type": "chapter",
+   "status": "published",
+   "year": 2024,
+   "title": "Maturity Classification of Dragon Fruits Using Deep Learning Methods",
+   "authors": "Bunyamin Gencturk, Elham Tahsin Yasin, Murat Koklu",
+   "venue": "AGRI-INTELLIGENCE (book)",
+   "details": "182–202",
+   "doi": "",
+   "url": "",
+   "index": "",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p55",
+   "type": "thesis",
+   "status": "published",
+   "year": 2026,
+   "title": "Deep Learning Applications in Oral and Maxillofacial Radiology",
+   "authors": "Elham Tahsin Yasin",
+   "venue": "Ph.D. Thesis, Graduate School of Natural and Applied Sciences, Selçuk University, Konya",
+   "details": "Supervisor: Assoc. Prof. Dr. Murat Köklü",
+   "doi": "",
+   "url": "",
+   "index": "",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p56",
+   "type": "thesis",
+   "status": "published",
+   "year": 2017,
+   "title": "Image Encryption Based on Haar Wavelet Transformation and RC4 Algorithm",
+   "authors": "Elham Tahsin Yasin",
+   "venue": "M.Sc. Thesis, Institute of Natural and Applied Sciences, Van Yüzüncü Yıl University, Van",
+   "details": "Supervisor: Assoc. Prof. Dr. Rıdvan Saraçoğlu",
+   "doi": "",
+   "url": "https://tez.yok.gov.tr/UlusalTezMerkezi/TezGoster?key=RrI-Krk3A-RkF4YfHofuk9u4Ua49nu60MgTOg5eskolwf_4tcgDoze_b2-GjWT9b",
+   "index": "",
+   "file": "files/thesis/2017-msc-thesis-image-encryption.pdf",
+   "license": ""
+  },
+  {
+   "id": "p57",
+   "type": "patent",
+   "status": "published",
+   "year": 2022,
+   "title": "IoT and AI With Cloud Based Identification of Accident-Prone Sites Using Ad-Hoc Networks and Raspberry Pi",
+   "authors": "",
+   "venue": "Indian Patent Application IN202241010316",
+   "details": "Publication no. 202241010316 · Published 04.03.2022",
+   "doi": "",
+   "url": "https://patentscope.wipo.int/search/en/detail.jsf?docId=IN353348419",
+   "index": "",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p58",
+   "type": "article",
+   "status": "review",
+   "year": 2026,
+   "title": "Artificial Intelligence-Driven Histopathological Analysis for Helicobacter pylori Detection in Giemsa-Stained Slides: Implications for Gastric Cancer Diagnosis",
+   "authors": "Elham Tahsin Yasin, Canan Kebabcioglu, Amani Tahsin Yasin, Murat Koklu",
+   "venue": "Engineering Applications of Artificial Intelligence",
+   "details": "",
+   "doi": "",
+   "url": "",
+   "index": "",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p59",
+   "type": "article",
+   "status": "review",
+   "year": 2026,
+   "title": "A Hybrid Deep Feature and Machine Learning Classifier Approach for Third Molar–Mandibular Canal Relationship Prediction",
+   "authors": "Elham Tahsin Yasin, Azhin Mustafa Goran, Ribaz Tahsin Kakai, Murat Koklu",
+   "venue": "Oral and Maxillofacial Surgery",
+   "details": "",
+   "doi": "",
+   "url": "",
+   "index": "",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p60",
+   "type": "article",
+   "status": "review",
+   "year": 2026,
+   "title": "Enhancing CT-Based Kidney Stone Detection with YOLO11: A Preprocessing-Driven Framework with Performance Stability Across Imaging Variations",
+   "authors": "Elham Tahsin Yasin, Seyed Salar Sefati, Razvan Craciunescu, Murat Koklu",
+   "venue": "Scientific Reports",
+   "details": "",
+   "doi": "",
+   "url": "",
+   "index": "",
+   "file": "",
+   "license": ""
+  },
+  {
+   "id": "p61",
+   "type": "article",
+   "status": "review",
+   "year": 2026,
+   "title": "An Optimized Ensemble Approach for Pumpkin Seed Classification",
+   "authors": "Metin Bilgin, Elham Tahsin Yasin, Murat Eser, Murat Koklu",
+   "venue": "Signal, Image and Video Processing",
+   "details": "",
+   "doi": "",
+   "url": "",
+   "index": "",
+   "file": "",
+   "license": ""
+  }
+ ],
+ "certificates": [
+  {
+   "id": "c1",
+   "category": "award",
+   "date": "2017-05",
+   "title": "Best Presenter – ICAT’17 International Conference on Advanced Technology & Sciences",
+   "issuer": "ICAT’17, Istanbul",
+   "file": "",
+   "note": ""
+  },
+  {
+   "id": "c2",
+   "category": "award",
+   "date": "2015-07",
+   "title": "3rd rank, Department of Information Technology (B.Sc.)",
+   "issuer": "Salahaddin University",
+   "file": "",
+   "note": ""
+  },
+  {
+   "id": "c3",
+   "category": "award",
+   "date": "2022",
+   "title": "Teaching quality assurance evaluation (CAD): Grade A* (2020–21 and 2021–22)",
+   "issuer": "Quality Assurance Evaluation (CAD)",
+   "file": "",
+   "note": ""
+  },
+  {
+   "id": "c4",
+   "category": "award",
+   "date": "",
+   "title": "Appreciation certificate – International Women’s Day organising staff (3 days)",
+   "issuer": "",
+   "file": "",
+   "note": ""
+  },
+  {
+   "id": "c5",
+   "category": "training",
+   "date": "2026-12-19",
+   "title": "Python",
+   "issuer": "Kaggle Learn",
+   "file": "files/certificates/2026-kaggle-python.jpg",
+   "note": ""
+  },
+  {
+   "id": "c6",
+   "category": "training",
+   "date": "2026-12-12",
+   "title": "Research design (all modules, 4 h 50 min)",
+   "issuer": "Elsevier Researcher Academy",
+   "file": "files/certificates/2026-elsevier-research-design.pdf",
+   "note": ""
+  },
+  {
+   "id": "c7",
+   "category": "training",
+   "date": "2026-12-12",
+   "title": "Step-by-step guide to publishing your research",
+   "issuer": "Elsevier Researcher Academy",
+   "file": "files/certificates/2026-elsevier-publishing-your-research.pdf",
+   "note": ""
+  },
+  {
+   "id": "c8",
+   "category": "training",
+   "date": "2026-12-12",
+   "title": "How to identify research gaps",
+   "issuer": "Elsevier Researcher Academy",
+   "file": "files/certificates/2026-elsevier-research-gaps.pdf",
+   "note": ""
+  },
+  {
+   "id": "c9",
+   "category": "training",
+   "date": "2026-12-12",
+   "title": "Using Generative and Agentic AI in the Literature Review",
+   "issuer": "Elsevier Researcher Academy",
+   "file": "files/certificates/2026-elsevier-genai-literature-review.pdf",
+   "note": ""
+  },
+  {
+   "id": "c10",
+   "category": "training",
+   "date": "2026-12-12",
+   "title": "Gen AI use in the research workflow",
+   "issuer": "Elsevier Researcher Academy",
+   "file": "files/certificates/2026-elsevier-genai-research-workflow.pdf",
+   "note": ""
+  },
+  {
+   "id": "c11",
+   "category": "training",
+   "date": "2026-12-12",
+   "title": "Ethical AI in research: Evaluating tools and applying best practices",
+   "issuer": "Elsevier Researcher Academy",
+   "file": "files/certificates/2026-elsevier-ethical-ai.pdf",
+   "note": ""
+  },
+  {
+   "id": "c12",
+   "category": "training",
+   "date": "2026-12-12",
+   "title": "How to enhance your chances of serendipitous research discovery",
+   "issuer": "Elsevier Researcher Academy",
+   "file": "files/certificates/2026-elsevier-serendipitous-discovery.pdf",
+   "note": ""
+  },
+  {
+   "id": "c13",
+   "category": "training",
+   "date": "2026-12-12",
+   "title": "How to integrate sex, gender, and intersectional analysis into research",
+   "issuer": "Elsevier Researcher Academy",
+   "file": "files/certificates/2026-elsevier-sex-gender-analysis.pdf",
+   "note": ""
+  },
+  {
+   "id": "c14",
+   "category": "training",
+   "date": "2026-09-18",
+   "title": "Systematic Review Article Writing Training (Katılım Belgesi)",
+   "issuer": "Sinop University, Research Deanery Coordination Office",
+   "file": "files/certificates/2026-sinop-systematic-review-training.jpg",
+   "note": ""
+  },
+  {
+   "id": "c15",
+   "category": "training",
+   "date": "2026-08-28",
+   "title": "Deep Learning Onramp",
+   "issuer": "MathWorks (MATLAB)",
+   "file": "files/certificates/2026-matlab-deep-learning-onramp.pdf",
+   "note": ""
+  },
+  {
+   "id": "c16",
+   "category": "training",
+   "date": "2026-08-28",
+   "title": "Machine Learning Onramp",
+   "issuer": "MathWorks (MATLAB)",
+   "file": "files/certificates/2026-matlab-machine-learning-onramp.pdf",
+   "note": ""
+  },
+  {
+   "id": "c17",
+   "category": "training",
+   "date": "2026-08-28",
+   "title": "Computer Vision Onramp",
+   "issuer": "MathWorks (MATLAB)",
+   "file": "files/certificates/2026-matlab-computer-vision-onramp.pdf",
+   "note": ""
+  },
+  {
+   "id": "c18",
+   "category": "training",
+   "date": "2026-08-24",
+   "title": "Image Processing Onramp",
+   "issuer": "MathWorks (MATLAB)",
+   "file": "files/certificates/2026-matlab-image-processing-onramp.pdf",
+   "note": ""
+  },
+  {
+   "id": "c19",
+   "category": "training",
+   "date": "2024-06-01",
+   "title": "Erasmus+ Staff Training Week – presenter and mentor (28 May – 1 June 2024)",
+   "issuer": "Selçuk University",
+   "file": "",
+   "note": ""
+  },
+  {
+   "id": "c20",
+   "category": "training",
+   "date": "2021-12-17",
+   "title": "AICTE Training and Learning (ATAL) Academy FDP on “Deep Learning” (13–17 Dec 2021)",
+   "issuer": "Indian Institute of Information Technology Vadodara",
+   "file": "",
+   "note": ""
+  },
+  {
+   "id": "c21",
+   "category": "training",
+   "date": "2021-11-16",
+   "title": "National-level workshop: Role of Deep Learning in the Pandemic Era",
+   "issuer": "IFET College of Engineering, Villupuram",
+   "file": "",
+   "note": ""
+  },
+  {
+   "id": "c22",
+   "category": "training",
+   "date": "2020-12-28",
+   "title": "4th International Nanotechnology Workshop",
+   "issuer": "Tishk International University",
+   "file": "",
+   "note": ""
+  },
+  {
+   "id": "c23",
+   "category": "training",
+   "date": "2020",
+   "title": "Graduate certificate in Pedagogy (pedagogical teaching methods)",
+   "issuer": "Lebanese French University",
+   "file": "",
+   "note": ""
+  },
+  {
+   "id": "c24",
+   "category": "online",
+   "date": "2026-10-12",
+   "title": "AI for Business and Finance",
+   "issuer": "Coursiv",
+   "file": "files/certificates/coursiv/2026-10-ai-for-business-and-finance.pdf",
+   "note": ""
+  },
+  {
+   "id": "c25",
+   "category": "online",
+   "date": "2026-10-09",
+   "title": "AI for Data Analysis and Research Program",
+   "issuer": "Coursiv",
+   "file": "files/certificates/coursiv/2026-10-ai-for-data-analysis-and-research-program.pdf",
+   "note": ""
+  },
+  {
+   "id": "c26",
+   "category": "online",
+   "date": "2026-10-09",
+   "title": "AI for Managers and Leaders Program",
+   "issuer": "Coursiv",
+   "file": "files/certificates/coursiv/2026-10-ai-for-managers-and-leaders-program.pdf",
+   "note": ""
+  },
+  {
+   "id": "c27",
+   "category": "online",
+   "date": "2026-10-09",
+   "title": "Claude-Powered Project Management Program",
+   "issuer": "Coursiv",
+   "file": "files/certificates/coursiv/2026-10-claude-powered-project-management-program.pdf",
+   "note": ""
+  },
+  {
+   "id": "c28",
+   "category": "online",
+   "date": "2026-10-08",
+   "title": "AI Workflow Automation Program",
+   "issuer": "Coursiv",
+   "file": "files/certificates/coursiv/2026-10-ai-workflow-automation-program.pdf",
+   "note": ""
+  },
+  {
+   "id": "c29",
+   "category": "online",
+   "date": "2026-10-01",
+   "title": "Personalized AI Certificate Program",
+   "issuer": "Coursiv",
+   "file": "files/certificates/coursiv/2026-10-personalized-ai-certificate-program.pdf",
+   "note": ""
+  },
+  {
+   "id": "c30",
+   "category": "online",
+   "date": "2026-09-20",
+   "title": "AI Mastery Certificate Program",
+   "issuer": "Coursiv",
+   "file": "files/certificates/coursiv/2026-09-ai-mastery-certificate-program.pdf",
+   "note": ""
+  },
+  {
+   "id": "c31",
+   "category": "online",
+   "date": "2026-09-20",
+   "title": "Master of Midjourney (6 h)",
+   "issuer": "Coursiv",
+   "file": "files/certificates/coursiv/2026-09-master-of-midjourney-6h.pdf",
+   "note": ""
+  },
+  {
+   "id": "c32",
+   "category": "online",
+   "date": "2026-09-19",
+   "title": "Master of Jasper AI (5 h)",
+   "issuer": "Coursiv",
+   "file": "files/certificates/coursiv/2026-09-master-of-jasper-ai-5h.pdf",
+   "note": ""
+  },
+  {
+   "id": "c33",
+   "category": "online",
+   "date": "2026-09-17",
+   "title": "Master of Claude Code (2 h)",
+   "issuer": "Coursiv",
+   "file": "files/certificates/coursiv/2026-09-master-of-claude-code-2h.pdf",
+   "note": ""
+  },
+  {
+   "id": "c34",
+   "category": "online",
+   "date": "2026-09-16",
+   "title": "Master of Perplexity (5 h)",
+   "issuer": "Coursiv",
+   "file": "files/certificates/coursiv/2026-09-master-of-perplexity-5h.pdf",
+   "note": ""
+  },
+  {
+   "id": "c35",
+   "category": "online",
+   "date": "2026-09-14",
+   "title": "Master of Claude (5 h)",
+   "issuer": "Coursiv",
+   "file": "files/certificates/coursiv/2026-09-master-of-claude-5h.pdf",
+   "note": ""
+  },
+  {
+   "id": "c36",
+   "category": "online",
+   "date": "2026-09-13",
+   "title": "Master of ChatGPT (6 h)",
+   "issuer": "Coursiv",
+   "file": "files/certificates/coursiv/2026-09-master-of-chatgpt-6h.pdf",
+   "note": ""
+  },
+  {
+   "id": "c37",
+   "category": "language",
+   "date": "2026",
+   "title": "Turkish Language Proficiency – C1 (score 80)",
+   "issuer": "TÖMER",
+   "file": "",
+   "note": ""
+  },
+  {
+   "id": "c38",
+   "category": "language",
+   "date": "2016",
+   "title": "Turkish Language Proficiency – C1 (score 76)",
+   "issuer": "Van Yüzüncü Yıl University TÖMER",
+   "file": "",
+   "note": ""
+  },
+  {
+   "id": "c39",
+   "category": "language",
+   "date": "",
+   "title": "TOEFL iBT – 80/120 (B2)",
+   "issuer": "ETS",
+   "file": "",
+   "note": ""
+  },
+  {
+   "id": "c40",
+   "category": "language",
+   "date": "",
+   "title": "PTE Academic – 56",
+   "issuer": "Pearson",
+   "file": "",
+   "note": ""
+  },
+  {
+   "id": "c41",
+   "category": "language",
+   "date": "",
+   "title": "IELTS – overall band 5.5 (B2)",
+   "issuer": "",
+   "file": "",
+   "note": ""
+  },
+  {
+   "id": "c42",
+   "category": "volunteer",
+   "date": "2018-07-21",
+   "title": "TEDxNishtiman 2018 – technical team assistant",
+   "issuer": "TEDxNishtiman",
+   "file": "",
+   "note": ""
+  },
+  {
+   "id": "c43",
+   "category": "volunteer",
+   "date": "2017-11-03",
+   "title": "TEDxNishtimanWomen – IT and technical team volunteer",
+   "issuer": "TEDxNishtimanWomen",
+   "file": "",
+   "note": ""
+  },
+  {
+   "id": "c44",
+   "category": "volunteer",
+   "date": "2017",
+   "title": "Volunteer certificate – Nishtiman Youth Network (NYN)",
+   "issuer": "Nishtiman Youth Network",
+   "file": "",
+   "note": ""
+  },
+  {
+   "id": "c45",
+   "category": "volunteer",
+   "date": "2017",
+   "title": "Microsoft Excel volunteer trainer",
+   "issuer": "Techeye Organization / University of Kurdistan Hewlêr",
+   "file": "",
+   "note": ""
+  },
+  {
+   "id": "c46",
+   "category": "volunteer",
+   "date": "2014-11-08",
+   "title": "Training course: Personality of Pioneers",
+   "issuer": "",
+   "file": "",
+   "note": ""
+  },
+  {
+   "id": "c47",
+   "category": "volunteer",
+   "date": "2013-09-01",
+   "title": "Course: Role of students and teachers in building society and solving problems",
+   "issuer": "",
+   "file": "",
+   "note": ""
+  },
+  {
+   "id": "c48",
+   "category": "volunteer",
+   "date": "2013-02-23",
+   "title": "Training course: Speed reading",
+   "issuer": "",
+   "file": "",
+   "note": ""
+  },
+  {
+   "id": "c49",
+   "category": "volunteer",
+   "date": "2012-09-24",
+   "title": "International Academy of Personal Training & Leadership Development: Personal Strategic Planning",
+   "issuer": "",
+   "file": "",
+   "note": ""
+  },
+  {
+   "id": "c50",
+   "category": "volunteer",
+   "date": "2011-06-06",
+   "title": "Training course: Mega Memory",
+   "issuer": "",
+   "file": "",
+   "note": ""
+  }
+ ],
+ "service": [
+  {
+   "role": {
+    "en": "Peer reviewer",
+    "tr": "Hakem",
+    "ku": "هەڵسەنگێنەری زانستی"
+   },
+   "org": "Sakarya University Journal of Computer and Information Sciences",
+   "period": "2026"
+  },
+  {
+   "role": {
+    "en": "Presenter and mentor, Erasmus+ Staff Training Week",
+    "tr": "Sunucu ve mentor, Erasmus+ Personel Eğitim Haftası",
+    "ku": "پێشکەشکار و ڕاوێژکار، هەفتەی ڕاهێنانی ستافی Erasmus+"
+   },
+   "org": "Selçuk University",
+   "period": "28 May – 1 June 2024"
+  },
+  {
+   "role": {
+    "en": "Technical team assistant",
+    "tr": "Teknik ekip asistanı",
+    "ku": "یاریدەدەری تیمی تەکنیکی"
+   },
+   "org": "TEDxNishtiman",
+   "period": "2018"
+  },
+  {
+   "role": {
+    "en": "IT and technical team volunteer",
+    "tr": "BT ve teknik ekip gönüllüsü",
+    "ku": "خۆبەخشی تیمی IT و تەکنیکی"
+   },
+   "org": "TEDxNishtimanWomen",
+   "period": "2017"
+  },
+  {
+   "role": {
+    "en": "Social media volunteer",
+    "tr": "Sosyal medya gönüllüsü",
+    "ku": "خۆبەخشی سۆشیاڵ میدیا"
+   },
+   "org": "CYS Conference",
+   "period": "2017–2019"
+  }
+ ],
+ "languages": [
+  {
+   "name": {
+    "en": "Kurdish",
+    "tr": "Kürtçe",
+    "ku": "کوردی"
+   },
+   "level": {
+    "en": "Native",
+    "tr": "Ana dil",
+    "ku": "زمانی دایک"
+   },
+   "cert": ""
+  },
+  {
+   "name": {
+    "en": "English",
+    "tr": "İngilizce",
+    "ku": "ئینگلیزی"
+   },
+   "level": {
+    "en": "Proficient",
+    "tr": "İleri",
+    "ku": "پێشکەوتوو"
+   },
+   "cert": "TOEFL iBT 80 (B2) · PTE 56 · IELTS 5.5"
+  },
+  {
+   "name": {
+    "en": "Turkish",
+    "tr": "Türkçe",
+    "ku": "تورکی"
+   },
+   "level": {
+    "en": "Proficient",
+    "tr": "İleri",
+    "ku": "پێشکەوتوو"
+   },
+   "cert": "TÖMER C1 (76, 2016; 80, 2026)"
+  },
+  {
+   "name": {
+    "en": "Persian",
+    "tr": "Farsça",
+    "ku": "فارسی"
+   },
+   "level": {
+    "en": "Proficient",
+    "tr": "İleri",
+    "ku": "پێشکەوتوو"
+   },
+   "cert": ""
+  },
+  {
+   "name": {
+    "en": "Arabic",
+    "tr": "Arapça",
+    "ku": "عەرەبی"
+   },
+   "level": {
+    "en": "Intermediate",
+    "tr": "Orta",
+    "ku": "ناوەند"
+   },
+   "cert": ""
+  }
+ ],
+ "skills": [
+  "Python",
+  "PyTorch / TensorFlow",
+  "YOLOv8 / YOLO11",
+  "CNNs & Vision Transformers",
+  "Grad-CAM / XAI",
+  "Scikit-learn",
+  "MATLAB",
+  "SPSS",
+  "Ensemble learning",
+  "Metaheuristic optimization",
+  "C++ / C#",
+  "HTML / CSS / JavaScript",
+  "Power BI",
+  "KoboCollect / ODK",
+  "Adobe Photoshop & Illustrator"
+ ]
+}

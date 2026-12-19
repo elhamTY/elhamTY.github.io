@@ -1,0 +1,264 @@
+/* Renders the academic profile from data/content.json in English, Turkish or Kurdish (Sorani). */
+(function () {
+  "use strict";
+  const LANGS = ["en", "tr", "ku"];
+  let lang = pickLang();
+  let data = null;
+  const state = { pubTab: "all", q: "" };
+
+  function pickLang() {
+    const u = new URLSearchParams(location.search).get("lang");
+    if (LANGS.includes(u)) return u;
+    try { const s = localStorage.getItem("lang"); if (LANGS.includes(s)) return s; } catch (e) {}
+    const n = (navigator.language || "en").toLowerCase();
+    if (n.startsWith("tr")) return "tr";
+    if (n.startsWith("ckb") || n.startsWith("ku")) return "ku";
+    return "en";
+  }
+  const $ = (s, r = document) => r.querySelector(s);
+  const bind = (k) => $(`[data-bind="${k}"]`);
+  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const tr = (v) => (v && typeof v === "object" ? (v[lang] || v.en || "") : (v || ""));
+  const t = (path) => path.split(".").reduce((o, k) => (o ? o[k] : undefined), I18N[lang]) ?? path.split(".").reduce((o, k) => (o ? o[k] : undefined), I18N.en) ?? "";
+  const safeUrl = (u) => { u = String(u || "").trim(); return /^(https?:\/\/|mailto:|tel:)/i.test(u) || /^(files|img)\//.test(u) ? u : ""; };
+  const kuNum = (s) => lang === "ku" ? String(s).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]) : String(s);
+
+  const MONTHS = {
+    en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    tr: ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"],
+    ku: ["کانوونی دووەم", "شوبات", "ئازار", "نیسان", "ئایار", "حوزەیران", "تەممووز", "ئاب", "ئەیلوول", "تشرینی یەکەم", "تشرینی دووەم", "کانوونی یەکەم"],
+  };
+  function fmtDate(d) {
+    if (!d) return "";
+    const m = String(d).match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/);
+    if (!m) return esc(d);
+    const parts = [];
+    if (m[3]) parts.push(String(+m[3]));
+    if (m[2]) parts.push(MONTHS[lang][+m[2] - 1]);
+    parts.push(m[1]);
+    return kuNum(parts.join(" "));
+  }
+
+  // ---------------------------------------------------------------- static text
+  function applyStatic() {
+    document.documentElement.lang = lang === "ku" ? "ckb" : lang;
+    document.documentElement.classList.toggle("lang-ku", lang === "ku");
+    document.documentElement.dir = lang === "ku" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t(el.dataset.t)));
+    document.querySelectorAll(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
+    const nav = $(".nav");
+    nav.innerHTML = ["about", "news", "research", "publications", "projects", "teaching", "experience", "certificates", "contact"]
+      .map((k) => `<a href="#${k}">${esc(t("nav." + k))}</a>`).join("");
+    bind("pubSearch").placeholder = t("pubs.search");
+  }
+
+  // ---------------------------------------------------------------- hero
+  const ID_ICON = { orcid: "ai ai-orcid", scholar: "ai ai-google-scholar", scopus: "ai ai-scopus", wos: "ai ai-clarivate", researchgate: "ai ai-researchgate",
+    linkedin: "fa-brands fa-linkedin", academia: "ai ai-academia", university: "fa-solid fa-building-columns", yok: "fa-solid fa-graduation-cap", other: "fa-solid fa-link" };
+
+  function renderHero() {
+    const p = data.profile;
+    bind("eyebrow").textContent = `${tr(p.title)} · ${tr(p.department)}`;
+    bind("name").textContent = (lang === "ku" ? (p.nameKu || p.name) : p.name);
+    bind("nameAlt").textContent = lang === "ku" ? p.name : "";
+    bind("brand").textContent = (lang === "ku" ? (p.nameKu || p.name) : p.name);
+    bind("affil").textContent = [tr(p.faculty), tr(p.university), tr(p.location)].filter(Boolean).join(" · ");
+    const img = $(".photo");
+    if (p.photo && safeUrl(p.photo)) img.src = p.photo + "?v=" + (data.meta && data.meta.updated || "");
+    const cl = [];
+    if (p.email) cl.push(`<a href="mailto:${esc(p.email)}"><i class="fa-solid fa-envelope"></i>${esc(p.email)}</a>`);
+    if (p.cv && safeUrl(p.cv)) cl.push(`<a href="${esc(p.cv)}" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i>${esc(t("contact.cv"))}</a>`);
+    bind("contactLine").innerHTML = cl.join("");
+    bind("ids").innerHTML = (data.ids || []).filter((i) => safeUrl(i.url)).map((i) =>
+      `<a class="id-pill" href="${esc(i.url)}" target="_blank" rel="noopener" title="${esc(i.label)}"><i class="${ID_ICON[i.type] || ID_ICON.other}"></i>${esc(i.label)}${i.value && /orcid|scopus|wos/.test(i.type) ? ` <span class="v">${esc(i.value)}</span>` : ""}</a>`).join("");
+
+    const pub = data.publications.filter((x) => x.status !== "review");
+    const n = (ty) => pub.filter((x) => x.type === ty).length;
+    const stats = [
+      [n("article"), t("stats.articles")],
+      [n("conference"), t("stats.conference")],
+      [data.metrics && data.metrics.hIndex, t("stats.hindex")],
+      [n("chapter") + " / " + n("patent"), t("stats.chapter") + " / " + t("stats.patent")],
+      [data.certificates.length, t("stats.certificates")],
+    ].filter((s) => s[0] !== "" && s[0] != null);
+    bind("stats").innerHTML = stats.map(([v, l]) => `<div class="stat"><b>${esc(kuNum(v))}</b><span>${esc(l)}</span></div>`).join("");
+  }
+
+  function renderAbout() {
+    bind("bio").textContent = tr(data.profile.bio);
+    bind("keywords").innerHTML = (data.profile.keywords || []).map((k) => `<span class="chip">${esc(tr(k))}</span>`).join("");
+    const news = [...(data.news || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    bind("news").innerHTML = news.map((n) => {
+      const u = safeUrl(n.link);
+      const txt = esc(tr(n.text));
+      return `<li><time>${fmtDate(n.date)}</time>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${txt}</a>` : txt}</li>`;
+    }).join("");
+  }
+
+  const R_ICONS = ["fa-solid fa-tooth", "fa-solid fa-magnifying-glass-chart", "fa-solid fa-seedling", "fa-solid fa-diagram-project", "fa-solid fa-microchip", "fa-solid fa-brain"];
+  function renderResearch() {
+    bind("research").innerHTML = (data.research || []).map((r, i) =>
+      `<div class="r-card"><div class="ic"><i class="${R_ICONS[i % R_ICONS.length]}"></i></div><h3>${esc(tr(r.title))}</h3><p>${esc(tr(r.desc))}</p></div>`).join("");
+  }
+
+  // ---------------------------------------------------------------- publications
+  const TABS = ["all", "article", "conference", "chapter", "thesis", "patent", "review"];
+  function pubMatches(p, tab) {
+    if (tab === "all") return p.status !== "review";
+    if (tab === "review") return p.status === "review";
+    return p.type === tab && p.status !== "review";
+  }
+  function highlight(authors) {
+    return esc(authors).replace(/(Elham(?:\s+T\.)?(?:\s+Tahsin)?\s+Yasin|Elham\s+YASIN|Yasin,\s*E(?:\.|lham)[^,;]*)/gi, "<strong>$1</strong>");
+  }
+  function citation(p) {
+    const parts = [];
+    if (p.authors) parts.push(p.authors + ".");
+    parts.push(`(${p.year}).`);
+    parts.push(p.title + ".");
+    let v = p.venue || "";
+    if (p.details) v += (v ? ", " : "") + p.details;
+    if (v) parts.push(v + ".");
+    if (p.doi) parts.push("https://doi.org/" + p.doi);
+    else if (p.url) parts.push(p.url);
+    return parts.join(" ");
+  }
+  function renderPubTabs() {
+    bind("pubTabs").innerHTML = TABS.map((k) => {
+      const c = data.publications.filter((p) => pubMatches(p, k)).length;
+      if (!c && k !== "all") return "";
+      return `<button class="tab${state.pubTab === k ? " on" : ""}" role="tab" data-tab="${k}">${esc(t("pubs." + k))}<span class="n">${kuNum(c)}</span></button>`;
+    }).join("");
+  }
+  function renderPubs() {
+    const q = state.q.trim().toLowerCase();
+    let list = data.publications.filter((p) => pubMatches(p, state.pubTab));
+    if (q) list = list.filter((p) => [p.title, p.authors, p.venue, p.year, p.doi].join(" ").toLowerCase().includes(q));
+    list.sort((a, b) => (b.year - a.year) || 0);
+    if (!list.length) { bind("pubList").innerHTML = `<div class="empty">${esc(t("pubs.none"))}</div>`; return; }
+    let html = "", year = null;
+    list.forEach((p) => {
+      if (p.year !== year) { year = p.year; html += `<div class="year-h">${esc(kuNum(year))}</div>`; }
+      const badges = [];
+      if (p.status === "review") badges.push(`<span class="badge rev">${esc(t("pubs.underReview"))}</span>`);
+      if (p.index) badges.push(`<span class="badge${/Q1/.test(p.index) ? " q1" : ""}">${esc(p.index)}</span>`);
+      if (p.license || p.file) badges.push(`<span class="badge oa"><i class="fa-solid fa-lock-open"></i> ${esc(t("pubs.openAccess"))}${p.license ? " · " + esc(p.license) : ""}</span>`);
+      const acts = [];
+      if (p.file && safeUrl(p.file)) acts.push(`<a class="btn primary" href="${esc(p.file)}" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i>${esc(t("pubs.pdf"))}</a>`);
+      if (p.doi) acts.push(`<a class="btn" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener"><i class="ai ai-doi"></i>${esc(t("pubs.doi"))}</a>`);
+      if (p.url && safeUrl(p.url)) acts.push(`<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>${esc(t("pubs.link"))}</a>`);
+      if (p.status !== "review") acts.push(`<button class="btn" data-cite="${esc(p.id)}"><i class="fa-solid fa-quote-right"></i>${esc(t("pubs.cite"))}</button>`);
+      html += `<article class="pub"><div>
+        <p class="pub-title">${esc(p.title)}</p>
+        ${p.authors ? `<p class="pub-authors">${highlight(p.authors)}</p>` : ""}
+        <p class="pub-meta"><em>${esc(p.venue)}</em>${p.details ? ", " + esc(p.details) : ""}${p.doi ? ` · doi:${esc(p.doi)}` : ""}</p>
+        <div class="badges">${badges.join("")}</div></div>
+        <div class="pub-actions">${acts.join("")}</div></article>`;
+    });
+    bind("pubList").innerHTML = html;
+  }
+
+  // ---------------------------------------------------------------- projects, teaching, experience
+  function renderProjects() {
+    bind("projects").innerHTML = (data.projects || []).map((p) => `
+      <div class="project"><h3>${esc(tr(p.title))}</h3>
+        <div class="kv">
+          ${p.funder ? `<span><b>${esc(t("funder"))}:</b>${esc(tr(p.funder))}</span>` : ""}
+          ${p.number ? `<span><b>${esc(t("projectNo"))}:</b>${esc(p.number)}</span>` : ""}
+          ${p.role ? `<span><b>${esc(t("role"))}:</b>${esc(tr(p.role))}</span>` : ""}
+          ${p.period ? `<span><i class="fa-regular fa-calendar"></i> ${esc(p.period)}</span>` : ""}
+          ${p.status ? `<span class="badge ${p.status === "completed" ? "oa" : "rev"}">${esc(t(p.status === "completed" ? "completed" : "ongoing"))}</span>` : ""}
+        </div><p class="muted" style="margin:0">${esc(tr(p.desc))}</p>
+        ${p.link && safeUrl(p.link) ? `<p style="margin:8px 0 0"><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(t("pubs.link"))} →</a></p>` : ""}</div>`).join("");
+    bind("software").innerHTML = (data.software || []).map((s) => `
+      <div class="sw"><h3><i class="fa-solid fa-cube"></i>${esc(tr(s.name))}</h3><p>${esc(tr(s.desc))}</p>
+      ${s.link && safeUrl(s.link) ? `<a class="small" href="${esc(s.link)}" target="_blank" rel="noopener">${esc(t("pubs.link"))} →</a>` : ""}</div>`).join("");
+  }
+  function renderTeaching() {
+    const H = t("courseCols");
+    bind("teaching").innerHTML = `<thead><tr>${H.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>` +
+      (data.teaching || []).map((c) => {
+        const nm = tr(c.name), orig = c.nameOrig && c.nameOrig !== nm ? `<div class="muted small">${esc(c.nameOrig)}</div>` : "";
+        const cells = [`<b>${esc(nm)}</b>${orig}`, c.code ? `<span class="code">${esc(c.code)}</span>` : `<span class="muted">—</span>`,
+          esc(tr(c.semester) || c.period || ""), esc(tr(c.language)),
+          `${esc(tr(c.department))}${c.org ? `<div class="muted small">${esc(tr(c.org))}</div>` : ""}`, esc(tr(c.year))];
+        return `<tr>${cells.map((x, i) => `<td data-label="${esc(H[i])}"><div>${x}</div></td>`).join("")}</tr>`;
+      }).join("") + "</tbody>";
+  }
+  function span(a, b) {
+    const end = b === "present" ? t("present") : b;
+    return kuNum(a && end && a !== end ? `${a} – ${end}` : (a || end || ""));
+  }
+  function renderExperience() {
+    bind("experience").innerHTML = (data.experience || []).map((e) => `<li><div class="when">${esc(span(e.start, e.end))}</div>
+      <h3>${esc(tr(e.role))}</h3><div class="org">${esc(tr(e.org))}${e.place ? " · " + esc(tr(e.place)) : ""}</div><p>${esc(tr(e.desc))}</p></li>`).join("");
+    bind("education").innerHTML = (data.education || []).map((e) => `<li><div class="when">${esc(kuNum(e.year))}</div>
+      <h3>${esc(tr(e.degree))}</h3><div class="org">${esc(tr(e.org))}${e.place ? " · " + esc(tr(e.place)) : ""}</div><p>${esc(tr(e.details))}</p></li>`).join("");
+    bind("service").innerHTML = (data.service || []).map((s) => `<li><b>${esc(tr(s.role))}</b> — ${esc(tr(s.org))} <span class="muted">(${esc(kuNum(s.period))})</span></li>`).join("");
+    bind("languages").innerHTML = (data.languages || []).map((l) => `<li><b>${esc(tr(l.name))}</b> — ${esc(tr(l.level))}${l.cert ? ` <span class="muted">· ${esc(l.cert)}</span>` : ""}</li>`).join("");
+    bind("skills").innerHTML = (data.skills || []).map((s) => `<span class="chip">${esc(s)}</span>`).join("");
+  }
+
+  // ---------------------------------------------------------------- certificates
+  const C_GROUPS = [["award", "fa-solid fa-trophy"], ["training", "fa-solid fa-chalkboard-user"], ["language", "fa-solid fa-language"], ["online", "fa-solid fa-laptop"], ["volunteer", "fa-solid fa-hand-holding-heart"]];
+  const openGroups = new Set();
+  function renderCerts() {
+    bind("certificates").innerHTML = C_GROUPS.map(([g, icon]) => {
+      const list = data.certificates.filter((c) => c.category === g).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      if (!list.length) return "";
+      const collapsible = list.length > 6;
+      const collapsed = collapsible && !openGroups.has(g);
+      return `<div class="cert-group${collapsed ? " collapsed" : ""}"><h3><i class="${icon}"></i>${esc(t("certs." + g))}<span class="n">${kuNum(list.length)}</span></h3>
+        <div class="cert-grid">${list.map((c) => `<div class="cert"><div class="ic"><i class="${/\.(jpe?g|png|webp)$/i.test(c.file || "") ? "fa-regular fa-image" : c.file ? "fa-regular fa-file-pdf" : "fa-solid fa-award"}"></i></div>
+          <div><div class="t">${esc(tr(c.title))}</div><div class="s">${esc(tr(c.issuer))}${c.issuer && c.date ? " · " : ""}${fmtDate(c.date)}</div>
+          ${c.note ? `<div class="s">${esc(tr(c.note))}</div>` : ""}
+          ${c.file && safeUrl(c.file) ? `<a class="v" href="${esc(c.file)}" target="_blank" rel="noopener">${esc(t("certs.view"))} →</a>` : ""}</div></div>`).join("")}</div>
+        ${collapsible ? `<button class="btn more" data-group="${g}">${esc(t(collapsed ? "certs.showAll" : "certs.showLess"))}</button>` : ""}</div>`;
+    }).join("");
+  }
+
+  function renderContact() {
+    const p = data.profile, items = [];
+    const emails = [p.email, p.email2].filter(Boolean);
+    if (emails.length) items.push(`<div class="c-item"><div class="lbl">${esc(t("contact.email"))}</div>${emails.map((e) => `<div class="val"><i class="fa-solid fa-envelope"></i><a href="mailto:${esc(e)}">${esc(e)}</a></div>`).join("")}</div>`);
+    if (p.phone) items.push(`<div class="c-item"><div class="lbl">${esc(t("contact.phone"))}</div><div class="val"><i class="fa-solid fa-phone"></i>${esc(p.phone)}</div></div>`);
+    if (p.office) items.push(`<div class="c-item"><div class="lbl">${esc(t("contact.address"))}</div><div class="val"><i class="fa-solid fa-location-dot"></i>${esc(tr(p.office))}</div></div>`);
+    bind("contact").innerHTML = items.join("");
+    bind("year").textContent = new Date().getFullYear();
+    bind("updated").textContent = fmtDate(data.meta && data.meta.updated);
+  }
+
+  function renderAll() {
+    applyStatic(); renderHero(); renderAbout(); renderResearch(); renderPubTabs(); renderPubs();
+    renderProjects(); renderTeaching(); renderExperience(); renderCerts(); renderContact();
+  }
+
+  // ---------------------------------------------------------------- events
+  function toast(msg) { const el = $(".toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 1800); }
+  document.addEventListener("click", (e) => {
+    const lb = e.target.closest(".lang button");
+    if (lb) { lang = lb.dataset.lang; try { localStorage.setItem("lang", lang); } catch (_) {} renderAll(); return; }
+    const tab = e.target.closest("[data-tab]");
+    if (tab) { state.pubTab = tab.dataset.tab; renderPubTabs(); renderPubs(); return; }
+    const cite = e.target.closest("[data-cite]");
+    if (cite) {
+      const p = data.publications.find((x) => x.id === cite.dataset.cite);
+      const txt = citation(p);
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast(t("pubs.copied")), () => window.prompt("", txt));
+      return;
+    }
+    const more = e.target.closest("[data-group]");
+    if (more) { const g = more.dataset.group; openGroups.has(g) ? openGroups.delete(g) : openGroups.add(g); renderCerts(); return; }
+    const mb = e.target.closest(".menu-btn");
+    if (mb) { const n = $(".nav"); n.classList.toggle("open"); mb.setAttribute("aria-expanded", n.classList.contains("open")); return; }
+    if (e.target.closest(".nav a")) $(".nav").classList.remove("open");
+  });
+  let deb;
+  bind("pubSearch").addEventListener("input", (e) => { clearTimeout(deb); deb = setTimeout(() => { state.q = e.target.value; renderPubs(); }, 120); });
+
+  applyStatic();
+  fetch("data/content.json?v=" + Date.now(), { cache: "no-store" })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((d) => { data = d; renderAll(); })
+    .catch((err) => { bind("bio").textContent = "Could not load data/content.json (" + err.message + ")."; });
+})();

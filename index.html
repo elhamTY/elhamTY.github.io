@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Elham Tahsin Yasin – Assistant Professor of Computer Engineering, Sinop University</title>
+<meta name="description" content="Academic profile of Dr. Elham Tahsin Yasin, Assistant Professor of Computer Engineering at Sinop University: publications, research in deep learning, medical imaging and computer vision, teaching, projects and certificates.">
+<meta name="author" content="Elham Tahsin Yasin">
+<meta property="og:title" content="Dr. Elham Tahsin Yasin – Academic Profile">
+<meta property="og:description" content="Assistant Professor of Computer Engineering, Sinop University. Deep learning, medical imaging, explainable AI, computer vision.">
+<meta property="og:image" content="img/photo.jpg">
+<meta property="og:type" content="profile">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/vendor/fonts.css">
+<link rel="stylesheet" href="assets/vendor/academicons/css/academicons.min.css">
+<link rel="stylesheet" href="assets/vendor/fa/css/all.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Elham Tahsin Yasin","honorificPrefix":"Dr.","jobTitle":"Assistant Professor","worksFor":{"@type":"CollegeOrUniversity","name":"Sinop University"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Selçuk University"},{"@type":"CollegeOrUniversity","name":"Van Yüzüncü Yıl University"},{"@type":"CollegeOrUniversity","name":"Salahaddin University"}],"email":"mailto:iyasin@sinop.edu.tr","knowsAbout":["Deep learning","Computer vision","Machine learning","Medical imaging","Explainable AI"],"sameAs":["https://orcid.org/0000-0003-3246-6000","https://scholar.google.com/citations?user=HOkTjSgAAAAJ","https://www.scopus.com/authid/detail.uri?authorId=57216885053","https://www.webofscience.com/wos/author/record/GZH-1689-2022","https://www.researchgate.net/profile/Elham-Yasin","https://www.linkedin.com/in/elham-tahseen/","https://selcuk.academia.edu/ElhamYasin"]}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#about"><span class="brand-mark">EY</span><span class="brand-name" data-bind="brand">Elham Tahsin Yasin</span></a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    <nav class="nav" aria-label="Sections"></nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en">EN</button><button data-lang="tr">TR</button><button data-lang="ku" class="ku-btn">کوردی</button>
+    </div>
+  </div>
+</header>
+
+<main id="app">
+  <section id="about" class="hero">
+    <div class="wrap hero-grid">
+      <div class="photo-wrap"><img class="photo" alt="Elham Tahsin Yasin" src="img/photo.jpg" width="220" height="220"></div>
+      <div class="hero-text">
+        <p class="eyebrow" data-bind="eyebrow"></p>
+        <h1 data-bind="name">Elham Tahsin Yasin</h1>
+        <p class="name-alt" data-bind="nameAlt"></p>
+        <p class="affil" data-bind="affil"></p>
+        <div class="contact-line" data-bind="contactLine"></div>
+        <div class="ids" data-bind="ids"></div>
+      </div>
+    </div>
+    <div class="wrap stats" data-bind="stats"></div>
+  </section>
+
+  <section class="wrap section two-col">
+    <div>
+      <h2 data-t="nav.about"></h2>
+      <p class="bio" data-bind="bio"></p>
+      <h3 class="sub" data-t="keywords"></h3>
+      <div class="chips" data-bind="keywords"></div>
+    </div>
+    <aside id="news" class="card news">
+      <h2 class="card-title"><i class="fa-solid fa-star"></i> <span data-t="latest"></span></h2>
+      <ul class="news-list" data-bind="news"></ul>
+    </aside>
+  </section>
+
+  <section id="research" class="band"><div class="wrap section">
+    <h2 data-t="researchInterests"></h2>
+    <div class="grid-4" data-bind="research"></div>
+  </div></section>
+
+  <section id="publications" class="wrap section">
+    <h2 data-t="nav.publications"></h2>
+    <div class="pub-tools">
+      <div class="tabs" role="tablist" data-bind="pubTabs"></div>
+      <label class="search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" data-bind="pubSearch"></label>
+    </div>
+    <p class="muted small" data-t="pubs.note"></p>
+    <div data-bind="pubList"></div>
+  </section>
+
+  <section id="projects" class="band"><div class="wrap section">
+    <h2 data-t="projects"></h2>
+    <div data-bind="projects"></div>
+    <h2 class="mt" data-t="software"></h2>
+    <div class="grid-3" data-bind="software"></div>
+  </div></section>
+
+  <section id="teaching" class="wrap section">
+    <h2 data-t="teaching"></h2>
+    <div class="table-wrap"><table class="courses" data-bind="teaching"></table></div>
+  </section>
+
+  <section id="experience" class="band"><div class="wrap section two-col even">
+    <div>
+      <h2 data-t="experience"></h2>
+      <ol class="timeline" data-bind="experience"></ol>
+    </div>
+    <div>
+      <h2 data-t="education"></h2>
+      <ol class="timeline" data-bind="education"></ol>
+      <h2 class="mt" data-t="service"></h2>
+      <ul class="plain" data-bind="service"></ul>
+      <h2 class="mt" data-t="languages"></h2>
+      <ul class="plain" data-bind="languages"></ul>
+      <h2 class="mt" data-t="skills"></h2>
+      <div class="chips" data-bind="skills"></div>
+    </div>
+  </div></section>
+
+  <section id="certificates" class="wrap section">
+    <h2 data-t="nav.certificates"></h2>
+    <div data-bind="certificates"></div>
+  </section>
+
+  <section id="contact" class="band dark"><div class="wrap section">
+    <h2 data-t="contact.title"></h2>
+    <div class="contact-grid" data-bind="contact"></div>
+  </div></section>
+</main>
+
+<footer class="footer"><div class="wrap">
+  <span>© <span data-bind="year"></span> Elham Tahsin Yasin</span>
+  <span><span data-t="updated"></span>: <span data-bind="updated"></span></span>
+  <a href="#about"><i class="fa-solid fa-arrow-up"></i> <span data-t="top"></span></a>
+</div></footer>
+
+<div class="toast" role="status" aria-live="polite"></div>
+<noscript><p class="wrap">This page needs JavaScript to show its content. Profiles: <a href="https://orcid.org/0000-0003-3246-6000">ORCID</a> · <a href="https://scholar.google.com/citations?user=HOkTjSgAAAAJ">Google Scholar</a></p></noscript>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

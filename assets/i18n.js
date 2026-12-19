@@ -1,0 +1,57 @@
+/* Interface text in English, Turkish and Kurdish (Sorani). Content text lives in data/content.json. */
+window.I18N = {
+  en: {
+    langName: "English",
+    nav: { about: "About", news: "News", research: "Research", publications: "Publications", projects: "Projects", teaching: "Teaching", experience: "Experience", certificates: "Certificates", contact: "Contact" },
+    stats: { articles: "Journal articles", conference: "Conference papers", hindex: "h-index", patent: "Patent", chapter: "Book chapter", certificates: "Certificates & awards" },
+    profiles: "Academic profiles & IDs",
+    keywords: "Research keywords",
+    latest: "Latest achievements",
+    researchInterests: "Research interests",
+    pubs: { all: "All", article: "Journal articles", conference: "Conference papers", chapter: "Book chapters", thesis: "Theses", patent: "Patents", review: "Under review",
+      search: "Search title, author or journal…", none: "No publications match your search.", pdf: "PDF", doi: "DOI", link: "Link", cite: "Cite", copied: "Citation copied",
+      openAccess: "Open access", underReview: "Under review", note: "Full texts are shared only for open-access papers. Other papers link to the publisher’s page." },
+    projects: "Research projects", software: "Software & applications", funder: "Funder", projectNo: "Project no.", role: "Role", completed: "Completed", ongoing: "Ongoing",
+    teaching: "Courses taught", courseCols: ["Course name", "Course code", "Semester", "Language", "Department", "Class"], experience: "Professional experience", education: "Education", present: "Present",
+    service: "Service & volunteering", languages: "Languages", skills: "Technical skills",
+    certs: { award: "Honours & awards", training: "Professional training", online: "Short online courses", language: "Language certificates", volunteer: "Volunteering & early training", view: "View certificate", showAll: "Show all", showLess: "Show less" },
+    contact: { title: "Contact", email: "Email", phone: "Office phone", address: "Address", cv: "Download CV" },
+    updated: "Last updated", top: "Back to top", menu: "Menu"
+  },
+  tr: {
+    langName: "Türkçe",
+    nav: { about: "Hakkımda", news: "Haberler", research: "Araştırma", publications: "Yayınlar", projects: "Projeler", teaching: "Dersler", experience: "Deneyim", certificates: "Sertifikalar", contact: "İletişim" },
+    stats: { articles: "Dergi makalesi", conference: "Bildiri", hindex: "h-indeksi", patent: "Patent", chapter: "Kitap bölümü", certificates: "Sertifika ve ödül" },
+    profiles: "Akademik profiller ve kimlikler",
+    keywords: "Araştırma anahtar kelimeleri",
+    latest: "Son başarılar",
+    researchInterests: "Araştırma alanları",
+    pubs: { all: "Tümü", article: "Dergi makaleleri", conference: "Bildiriler", chapter: "Kitap bölümleri", thesis: "Tezler", patent: "Patentler", review: "Değerlendirmede",
+      search: "Başlık, yazar veya dergi ara…", none: "Aramanızla eşleşen yayın bulunamadı.", pdf: "PDF", doi: "DOI", link: "Bağlantı", cite: "Atıf", copied: "Atıf kopyalandı",
+      openAccess: "Açık erişim", underReview: "Değerlendirmede", note: "Tam metinler yalnızca açık erişimli makaleler için paylaşılmaktadır. Diğer makaleler yayıncının sayfasına bağlanır." },
+    projects: "Araştırma projeleri", software: "Yazılım ve uygulamalar", funder: "Destekleyen", projectNo: "Proje no", role: "Görev", completed: "Tamamlandı", ongoing: "Devam ediyor",
+    teaching: "Verilen dersler", courseCols: ["Ders adı", "Ders kodu", "Dönem", "Öğretim dili", "Bölüm", "Sınıf"], experience: "Mesleki deneyim", education: "Eğitim", present: "Günümüz",
+    service: "Hizmet ve gönüllülük", languages: "Diller", skills: "Teknik beceriler",
+    certs: { award: "Onur ve ödüller", training: "Mesleki eğitimler", online: "Kısa çevrim içi kurslar", language: "Dil sertifikaları", volunteer: "Gönüllülük ve erken dönem eğitimler", view: "Sertifikayı gör", showAll: "Tümünü göster", showLess: "Daha az göster" },
+    contact: { title: "İletişim", email: "E-posta", phone: "Ofis telefonu", address: "Adres", cv: "Özgeçmişi indir" },
+    updated: "Son güncelleme", top: "Yukarı", menu: "Menü"
+  },
+  ku: {
+    langName: "کوردی",
+    nav: { about: "دەربارە", news: "هەواڵ", research: "توێژینەوە", publications: "بڵاوکراوەکان", projects: "پرۆژەکان", teaching: "وانەوتنەوە", experience: "ئەزموون", certificates: "بڕوانامەکان", contact: "پەیوەندی" },
+    stats: { articles: "توێژینەوەی گۆڤار", conference: "توێژینەوەی کۆنفرانس", hindex: "h-index", patent: "پاتێنت", chapter: "بەشی کتێب", certificates: "بڕوانامە و خەڵات" },
+    profiles: "پرۆفایل و ناسنامە ئەکادیمییەکان",
+    keywords: "وشە سەرەکییەکانی توێژینەوە",
+    latest: "نوێترین دەستکەوتەکان",
+    researchInterests: "بوارەکانی توێژینەوە",
+    pubs: { all: "هەموو", article: "توێژینەوەی گۆڤار", conference: "توێژینەوەی کۆنفرانس", chapter: "بەشی کتێب", thesis: "نامە ئەکادیمییەکان", patent: "پاتێنت", review: "لە هەڵسەنگاندندا",
+      search: "گەڕان بە ناونیشان، نووسەر یان گۆڤار…", none: "هیچ بڵاوکراوەیەک لەگەڵ گەڕانەکەت ناگونجێت.", pdf: "PDF", doi: "DOI", link: "بەستەر", cite: "سەرچاوە", copied: "سەرچاوە لەبەرگیرایەوە",
+      openAccess: "دەستگەیشتنی کراوە", underReview: "لە هەڵسەنگاندندا", note: "تەنها دەقی تەواوی ئەو توێژینەوانە دانراون کە دەستگەیشتنی کراوەیان هەیە. ئەوانی تر بەستراونەتەوە بە پەڕەی بڵاوکەرەوە." },
+    projects: "پرۆژەکانی توێژینەوە", software: "نەرمەکاڵا و ئەپەکان", funder: "پاڵپشتیکەر", projectNo: "ژمارەی پرۆژە", role: "ڕۆڵ", completed: "تەواوبووە", ongoing: "بەردەوامە",
+    teaching: "ئەو وانانەی وتوومەتەوە", courseCols: ["ناوی وانە", "کۆدی وانە", "وەرز", "زمانی وانە", "بەش", "قۆناغ"], experience: "ئەزموونی کار", education: "خوێندن", present: "ئێستا",
+    service: "خزمەتگوزاری و خۆبەخشی", languages: "زمانەکان", skills: "تواناکانی تەکنیکی",
+    certs: { award: "خەڵات و ڕێزلێنان", training: "ڕاهێنانی پیشەیی", online: "خولە کورتە ئۆنلاینەکان", language: "بڕوانامەی زمان", volunteer: "خۆبەخشی و ڕاهێنانە سەرەتاییەکان", view: "بینینی بڕوانامە", showAll: "پیشاندانی هەمووی", showLess: "کەمتر" },
+    contact: { title: "پەیوەندی", email: "ئیمەیڵ", phone: "تەلەفۆنی ئۆفیس", address: "ناونیشان", cv: "داگرتنی CV" },
+    updated: "دوایین نوێکردنەوە", top: "بۆ سەرەوە", menu: "لیست"
+  }
+};
