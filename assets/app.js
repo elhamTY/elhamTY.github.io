@@ -50,7 +50,7 @@
     document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t(el.dataset.t)));
     document.querySelectorAll(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
     const nav = $(".nav");
-    const PAGES = ["publications", "projects", "teaching", "experience", "certificates"];
+    const PAGES = ["publications", "citations", "projects", "teaching", "experience", "certificates"];
     const q = new URLSearchParams(location.search).has("lang") ? "?lang=" + lang : "";
     nav.innerHTML = ["about", "news", "research", ...PAGES, "contact"].map((k) => {
       const href = PAGES.includes(k) ? `${k}.html${q}` : (HOME ? `#${k}` : `index.html${q}#${k}`);
@@ -108,7 +108,7 @@
         `${data.metrics && data.metrics.asOf ? ` <span class="muted small">(${esc(t("asOf"))} ${fmtDate(data.metrics.asOf)})</span>` : ""}</summary>` +
         `<div class="table-wrap"><table class="courses mtable"><thead><tr>${H.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>` +
         rows.map((r) => `<tr>${[`<b>${esc(r.db)}</b>`, cell(r.pubs), cell(r.cites), cell(r.h), cell(r.i10)].map((x, i) => `<td data-label="${esc(H[i])}"><div>${x}</div></td>`).join("")}</tr>`).join("") +
-        `</tbody></table></div></details>`;
+        `</tbody></table></div><p class="small" style="margin:6px 0 12px"><a href="citations.html${new URLSearchParams(location.search).has("lang") ? "?lang=" + lang : ""}"><i class="fa-solid fa-chart-pie"></i> ${esc(t("cit.link"))} →</a></p></details>`;
     }
   }
 
@@ -237,7 +237,7 @@
       cards.push(`<figure class="chart"><figcaption>${esc(t("charts.cites"))}</figcaption>${barChart(cy.map((r) => ({ l: +r.year, v: +r.cites || 0 })), "b2")}` +
         `${src ? `<p class="muted small">${esc(t("charts.source"))}: ${esc(src)}${data.metrics.asOf ? ` · ${esc(t("asOf"))} ${fmtDate(data.metrics.asOf)}` : ""}</p>` : ""}</figure>`);
     }
-    if (box) box.innerHTML = cards.length ? `<div class="charts">${cards.join("")}</div>` : "";
+    if (box) box.innerHTML = cards.length ? `<div class="charts">${cards.join("")}</div><div class="more-row" style="margin:-8px 0 26px">${moreBtn("citations.html", t("cit.link"))}</div>` : "";
   }
 
   // ---------------------------------------------------------------- projects, teaching, experience
@@ -359,9 +359,11 @@
     bind("contact").innerHTML = items.join("");
   }
 
+  window.SITE = { get lang() { return lang; }, get data() { return data; }, t, tr, esc, kuNum, fmtDate, safeUrl, toast: (m) => toast(m) };
   function renderAll() {
     applyStatic(); renderHero(); renderAbout(); renderResearch(); renderCharts(); renderPubTabs(); renderPubs(); renderHomePreviews();
     renderProjects(); renderTeaching(); renderExperience(); renderCerts(); renderContact(); showVisits();
+    document.dispatchEvent(new CustomEvent("site:render"));
   }
 
   // ---------------------------------------------------------------- events

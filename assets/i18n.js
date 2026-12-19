@@ -2,7 +2,7 @@
 window.I18N = {
   en: {
     langName: "English",
-    nav: { about: "About", news: "News", research: "Research", publications: "Publications", projects: "Projects", teaching: "Teaching", experience: "Experience", certificates: "Certificates", contact: "Contact" },
+    nav: { about: "About", news: "News", research: "Research", publications: "Publications", citations: "Citations", projects: "Projects", teaching: "Teaching", experience: "Experience", certificates: "Certificates", contact: "Contact" },
     stats: { articles: "Journal articles", conference: "Conference papers", hindex: "h-index", patent: "Patent", chapter: "Book chapter", certificates: "Certificates & awards" },
     profiles: "Academic profiles & IDs",
     keywords: "Research keywords",
@@ -25,12 +25,19 @@ window.I18N = {
     cv: { print: "Print / Save as PDF", back: "Back to the website", generated: "Generated from", ids: "Researcher IDs", contact: "Contact", awards: "Honours, awards & certificates" },
     home: "Home", recentPubs: "Recent publications", allPubs: "All publications", allProjects: "All projects, software & datasets", allTeaching: "Courses, materials & supervision", allExperience: "Full experience, education & service", recentCerts: "Honours, awards & recent certificates", allCerts: "All certificates & awards",
     datasetsSoon: "Datasets will be shared here once they are published.", visitsLong: "visits to this page",
-    pages: { publications: "Publications", publicationsSub: "Journal articles, conference papers, book chapter, theses and patent", projects: "Projects, software & datasets", projectsSub: "Research projects, applications and open data", teaching: "Teaching", teachingSub: "Courses taught, course materials and student supervision", experience: "Experience & education", experienceSub: "Professional experience, education, academic service, languages and skills", certificates: "Certificates & awards", certificatesSub: "Honours, professional training, language certificates and courses" },
+    pages: { citations: "Citation analysis", citationsSub: "How often my publications are cited, separating self-citations from citations by others", publications: "Publications", publicationsSub: "Journal articles, conference papers, book chapter, theses and patent", projects: "Projects, software & datasets", projectsSub: "Research projects, applications and open data", teaching: "Teaching", teachingSub: "Courses taught, course materials and student supervision", experience: "Experience & education", experienceSub: "Professional experience, education, academic service, languages and skills", certificates: "Certificates & awards", certificatesSub: "Honours, professional training, language certificates and courses" },
+    cit: { total: "Total citations", others: "Citations by others", self: "Self-citations", selfRate: "Self-citation rate", h: "h-index", hOthers: "h-index without self-citations",
+      def: "Self-citation = a citing paper co-authored by Elham Tahsin Yasin. Citations by co-authors in papers without her are counted as citations by others (shown separately in each paper’s list).",
+      source: "Live data from OpenAlex, retrieved", works: "works indexed", citedWorks: "cited at least once", byYear: "Citations per year (others vs self)", share: "Share of citations",
+      perPaper: "Citations per publication", col: { paper: "Publication", year: "Year", total: "Total" }, show: "Citing papers", hide: "Hide", loading: "Loading citation data from OpenAlex…",
+      error: "Citation data could not be loaded right now. Please try again later or view the profile on", citingPapers: "citing papers",
+      kind: { self: "Self-citation", co: "By co-author", ind: "Independent" }, link: "Citation analysis (self vs others)",
+      otherDb: "Other databases (entered manually)", otherDbNote: "Google Scholar does not separate self-citations; Scopus and Web of Science show them in their citation overview. These numbers are updated by hand." },
     visits: "Visits", updated: "Last updated", top: "Back to top", menu: "Menu"
   },
   tr: {
     langName: "Türkçe",
-    nav: { about: "Hakkımda", news: "Haberler", research: "Araştırma", publications: "Yayınlar", projects: "Projeler", teaching: "Dersler", experience: "Deneyim", certificates: "Sertifikalar", contact: "İletişim" },
+    nav: { about: "Hakkımda", news: "Haberler", research: "Araştırma", publications: "Yayınlar", citations: "Atıflar", projects: "Projeler", teaching: "Dersler", experience: "Deneyim", certificates: "Sertifikalar", contact: "İletişim" },
     stats: { articles: "Dergi makalesi", conference: "Bildiri", hindex: "h-indeksi", patent: "Patent", chapter: "Kitap bölümü", certificates: "Sertifika ve ödül" },
     profiles: "Akademik profiller ve kimlikler",
     keywords: "Araştırma anahtar kelimeleri",
@@ -53,12 +60,19 @@ window.I18N = {
     cv: { print: "Yazdır / PDF olarak kaydet", back: "Web sitesine dön", generated: "Kaynak", ids: "Araştırmacı kimlikleri", contact: "İletişim", awards: "Ödüller ve sertifikalar" },
     home: "Ana sayfa", recentPubs: "Son yayınlar", allPubs: "Tüm yayınlar", allProjects: "Tüm projeler, yazılımlar ve veri setleri", allTeaching: "Dersler, materyaller ve danışmanlık", allExperience: "Tüm deneyim, eğitim ve hizmetler", recentCerts: "Ödüller ve son sertifikalar", allCerts: "Tüm sertifika ve ödüller",
     datasetsSoon: "Veri setleri yayımlandıkça burada paylaşılacaktır.", visitsLong: "ziyaret",
-    pages: { publications: "Yayınlar", publicationsSub: "Dergi makaleleri, bildiriler, kitap bölümü, tezler ve patent", projects: "Projeler, yazılımlar ve veri setleri", projectsSub: "Araştırma projeleri, uygulamalar ve açık veri", teaching: "Dersler", teachingSub: "Verilen dersler, ders materyalleri ve öğrenci danışmanlığı", experience: "Deneyim ve eğitim", experienceSub: "Mesleki deneyim, eğitim, akademik hizmetler, diller ve beceriler", certificates: "Sertifikalar ve ödüller", certificatesSub: "Ödüller, mesleki eğitimler, dil sertifikaları ve kurslar" },
+    pages: { citations: "Atıf analizi", citationsSub: "Yayınlarıma yapılan atıflar: kendine atıflar ve başkalarının atıfları ayrı ayrı", publications: "Yayınlar", publicationsSub: "Dergi makaleleri, bildiriler, kitap bölümü, tezler ve patent", projects: "Projeler, yazılımlar ve veri setleri", projectsSub: "Araştırma projeleri, uygulamalar ve açık veri", teaching: "Dersler", teachingSub: "Verilen dersler, ders materyalleri ve öğrenci danışmanlığı", experience: "Deneyim ve eğitim", experienceSub: "Mesleki deneyim, eğitim, akademik hizmetler, diller ve beceriler", certificates: "Sertifikalar ve ödüller", certificatesSub: "Ödüller, mesleki eğitimler, dil sertifikaları ve kurslar" },
+    cit: { total: "Toplam atıf", others: "Başkalarının atıfları", self: "Kendine atıf", selfRate: "Kendine atıf oranı", h: "h-indeksi", hOthers: "Kendine atıflar hariç h-indeksi",
+      def: "Kendine atıf = Elham Tahsin Yasin’in yazarı olduğu bir yayından yapılan atıf. Ortak yazarların, onun yer almadığı yayınlardan yaptığı atıflar başkalarının atıfları olarak sayılır (her yayının listesinde ayrıca gösterilir).",
+      source: "OpenAlex’ten anlık veri, alınma tarihi", works: "yayın dizinlenmiş", citedWorks: "en az bir kez atıf almış", byYear: "Yıllara göre atıflar (başkaları ve kendine)", share: "Atıfların dağılımı",
+      perPaper: "Yayın bazında atıflar", col: { paper: "Yayın", year: "Yıl", total: "Toplam" }, show: "Atıf yapan yayınlar", hide: "Gizle", loading: "Atıf verileri OpenAlex’ten yükleniyor…",
+      error: "Atıf verileri şu anda yüklenemedi. Lütfen daha sonra tekrar deneyin veya profili görüntüleyin:", citingPapers: "atıf yapan yayın",
+      kind: { self: "Kendine atıf", co: "Ortak yazar", ind: "Bağımsız" }, link: "Atıf analizi (kendine atıf / diğer)",
+      otherDb: "Diğer veri tabanları (elle girilen)", otherDbNote: "Google Akademik kendine atıfları ayırmaz; Scopus ve Web of Science bunları atıf özetinde gösterir. Bu sayılar elle güncellenir." },
     visits: "Ziyaret", updated: "Son güncelleme", top: "Yukarı", menu: "Menü"
   },
   ku: {
     langName: "کوردی",
-    nav: { about: "دەربارە", news: "هەواڵ", research: "توێژینەوە", publications: "بڵاوکراوەکان", projects: "پرۆژەکان", teaching: "وانەوتنەوە", experience: "ئەزموون", certificates: "بڕوانامەکان", contact: "پەیوەندی" },
+    nav: { about: "دەربارە", news: "هەواڵ", research: "توێژینەوە", publications: "بڵاوکراوەکان", citations: "ئاماژەپێدان", projects: "پرۆژەکان", teaching: "وانەوتنەوە", experience: "ئەزموون", certificates: "بڕوانامەکان", contact: "پەیوەندی" },
     stats: { articles: "توێژینەوەی گۆڤار", conference: "توێژینەوەی کۆنفرانس", hindex: "h-index", patent: "پاتێنت", chapter: "بەشی کتێب", certificates: "بڕوانامە و خەڵات" },
     profiles: "پرۆفایل و ناسنامە ئەکادیمییەکان",
     keywords: "وشە سەرەکییەکانی توێژینەوە",
@@ -81,7 +95,14 @@ window.I18N = {
     cv: { print: "چاپکردن / پاشەکەوت وەک PDF", back: "گەڕانەوە بۆ ماڵپەڕ", generated: "دروستکراوە لە", ids: "ناسنامەکانی توێژەر", contact: "پەیوەندی", awards: "خەڵات و بڕوانامەکان" },
     home: "سەرەکی", recentPubs: "نوێترین بڵاوکراوەکان", allPubs: "هەموو بڵاوکراوەکان", allProjects: "هەموو پرۆژە، نەرمەکاڵا و داتاسێتەکان", allTeaching: "وانەکان، کەرەستەکان و سەرپەرشتی", allExperience: "هەموو ئەزموون، خوێندن و خزمەتگوزارییەکان", recentCerts: "خەڵات و نوێترین بڕوانامەکان", allCerts: "هەموو بڕوانامە و خەڵاتەکان",
     datasetsSoon: "داتاسێتەکان دوای بڵاوکردنەوەیان لێرە دادەنرێن.", visitsLong: "سەردان",
-    pages: { publications: "بڵاوکراوەکان", publicationsSub: "توێژینەوەی گۆڤار، کۆنفرانس، بەشی کتێب، نامە ئەکادیمییەکان و پاتێنت", projects: "پرۆژە، نەرمەکاڵا و داتاسێت", projectsSub: "پرۆژەکانی توێژینەوە، ئەپەکان و داتای کراوە", teaching: "وانەوتنەوە", teachingSub: "ئەو وانانەی وتوومەتەوە، کەرەستەکانی وانە و سەرپەرشتیکردنی خوێندکاران", experience: "ئەزموون و خوێندن", experienceSub: "ئەزموونی کار، خوێندن، خزمەتگوزاری ئەکادیمی، زمان و توانا", certificates: "بڕوانامە و خەڵاتەکان", certificatesSub: "خەڵات، ڕاهێنانی پیشەیی، بڕوانامەی زمان و خولەکان" },
+    pages: { citations: "شیکاری ئاماژەپێدان", citationsSub: "چەند جار ئاماژە بە بڵاوکراوەکانم دراوە، بە جیاکردنەوەی ئاماژەپێدانی خۆیی لە هی کەسانی تر", publications: "بڵاوکراوەکان", publicationsSub: "توێژینەوەی گۆڤار، کۆنفرانس، بەشی کتێب، نامە ئەکادیمییەکان و پاتێنت", projects: "پرۆژە، نەرمەکاڵا و داتاسێت", projectsSub: "پرۆژەکانی توێژینەوە، ئەپەکان و داتای کراوە", teaching: "وانەوتنەوە", teachingSub: "ئەو وانانەی وتوومەتەوە، کەرەستەکانی وانە و سەرپەرشتیکردنی خوێندکاران", experience: "ئەزموون و خوێندن", experienceSub: "ئەزموونی کار، خوێندن، خزمەتگوزاری ئەکادیمی، زمان و توانا", certificates: "بڕوانامە و خەڵاتەکان", certificatesSub: "خەڵات، ڕاهێنانی پیشەیی، بڕوانامەی زمان و خولەکان" },
+    cit: { total: "کۆی ئاماژەپێدان", others: "ئاماژەپێدانی کەسانی تر", self: "ئاماژەپێدانی خۆیی", selfRate: "ڕێژەی ئاماژەپێدانی خۆیی", h: "h-index", hOthers: "h-index بەبێ ئاماژەپێدانی خۆیی",
+      def: "ئاماژەپێدانی خۆیی = ئاماژەپێدانێک لە توێژینەوەیەکەوە کە ئیلهام تەحسین یاسین یەکێک لە نووسەرەکانی بێت. ئاماژەپێدانی هاوبەشە نووسەران لەو توێژینەوانەی ئەو تێیدا نییە، وەک ئاماژەپێدانی کەسانی تر دەژمێردرێن.",
+      source: "داتای ڕاستەوخۆ لە OpenAlex، وەرگیراوە لە", works: "بڵاوکراوە تۆمارکراوە", citedWorks: "لانیکەم یەک جار ئاماژەی پێدراوە", byYear: "ئاماژەپێدان بەپێی ساڵ (کەسانی تر و خۆیی)", share: "دابەشبوونی ئاماژەپێدانەکان",
+      perPaper: "ئاماژەپێدان بۆ هەر بڵاوکراوەیەک", col: { paper: "بڵاوکراوە", year: "ساڵ", total: "کۆ" }, show: "توێژینەوە ئاماژەپێدەرەکان", hide: "شاردنەوە", loading: "داتای ئاماژەپێدان لە OpenAlex بار دەکرێت…",
+      error: "ئێستا داتای ئاماژەپێدان بار نەکرا. تکایە دواتر هەوڵ بدەرەوە یان پرۆفایلەکە ببینە لە", citingPapers: "توێژینەوەی ئاماژەپێدەر",
+      kind: { self: "خۆیی", co: "هاوبەشە نووسەر", ind: "سەربەخۆ" }, link: "شیکاری ئاماژەپێدان (خۆیی / کەسانی تر)",
+      otherDb: "بنکە زانیارییەکانی تر (بە دەست نووسراون)", otherDbNote: "Google Scholar ئاماژەپێدانی خۆیی جیا ناکاتەوە؛ Scopus و Web of Science لە پوختەی ئاماژەپێدانەکانیاندا پیشانی دەدەن. ئەم ژمارانە بە دەست نوێ دەکرێنەوە." },
     visits: "سەردان", updated: "دوایین نوێکردنەوە", top: "بۆ سەرەوە", menu: "لیست"
   }
 };

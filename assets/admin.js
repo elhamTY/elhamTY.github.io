@@ -181,7 +181,8 @@
       fields: [{ k: "year", t: "number", l: "Year", req: true, def: () => new Date().getFullYear() }, { k: "cites", t: "number", l: "Citations received in that year", req: true }] },
     citationMetrics: { title: "Citation metrics", icon: "fa-solid fa-chart-column", hint: "Numbers per database, shown in the “Citation metrics by database” table. Update the date under Profile when you refresh them.",
       label: (x) => [x.db, [x.pubs && x.pubs + " publications", x.cites && x.cites + " citations", x.h && "h " + x.h].filter(Boolean).join(" · ")],
-      fields: [{ k: "db", t: "text", l: "Database", req: true }, { k: "pubs", t: "text", l: "Publications" }, { k: "cites", t: "text", l: "Citations" }, { k: "h", t: "text", l: "h-index" }, { k: "i10", t: "text", l: "i10-index" }] },
+      fields: [{ k: "db", t: "text", l: "Database", req: true }, { k: "pubs", t: "text", l: "Publications" }, { k: "cites", t: "text", l: "Citations" }, { k: "h", t: "text", l: "h-index" }, { k: "i10", t: "text", l: "i10-index" },
+        { k: "self", t: "text", l: "Self-citations (optional)", help: "Scopus: Citation overview → “Exclude self citations”. Web of Science: Citation report. Shown on the Citations page." }] },
   };
   const courseName = (id) => { const c = (data.teaching || []).find((x) => x.id === id); return c ? (c.code || txt(c.name)) : (id === "other" ? "Other" : ""); };
   const txt = (v) => (v && typeof v === "object" ? (v.en || v.tr || v.ku || "") : (v || ""));
