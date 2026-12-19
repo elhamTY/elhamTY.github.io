@@ -244,7 +244,7 @@
 
   function renderAll() {
     applyStatic(); renderHero(); renderAbout(); renderResearch(); renderPubTabs(); renderPubs();
-    renderProjects(); renderTeaching(); renderExperience(); renderCerts(); renderContact();
+    renderProjects(); renderTeaching(); renderExperience(); renderCerts(); renderContact(); showVisits();
   }
 
   // ---------------------------------------------------------------- events
@@ -269,6 +269,25 @@
   });
   let deb;
   bind("pubSearch").addEventListener("input", (e) => { clearTimeout(deb); deb = setTimeout(() => { state.q = e.target.value; renderPubs(); }, 120); });
+
+  // ---------------------------------------------------------------- visit counter (counts every page open)
+  let visitCount = null;
+  function showVisits() {
+    if (visitCount == null) return;
+    const loc = { en: "en-US", tr: "tr-TR", ku: "ar-IQ" }[lang] || "en-US";
+    bind("visitCount").textContent = Number(visitCount).toLocaleString(loc);
+    bind("visits").hidden = false;
+  }
+  function countVisit() {
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = setTimeout(() => ctrl && ctrl.abort(), 6000);
+    fetch("https://countapi.mileshilliard.com/api/v1/hit/elhamty-github-io-visits", { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((j) => { const v = Number(j && j.value); if (Number.isFinite(v)) { visitCount = v; showVisits(); } })
+      .catch(() => {})
+      .finally(() => clearTimeout(timer));
+  }
+  countVisit();
 
   applyStatic();
   fetch("data/content.json?v=" + Date.now(), { cache: "no-store" })
