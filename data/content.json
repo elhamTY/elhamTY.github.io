@@ -170,7 +170,8 @@
   "citations": "",
   "note": "",
   "hIndexSource": "Google Scholar",
-  "asOf": "2026-12-19"
+  "asOf": "2026-12-19",
+  "chartSource": "OpenAlex"
  },
  "news": [
   {
@@ -513,7 +514,8 @@
     "en": "Sinop University",
     "tr": "Sinop Üniversitesi",
     "ku": "زانکۆی سینۆپ"
-   }
+   },
+   "id": "c-digital-image-processing"
   },
   {
    "code": "",
@@ -547,7 +549,8 @@
     "en": "Sinop University",
     "tr": "Sinop Üniversitesi",
     "ku": "زانکۆی سینۆپ"
-   }
+   },
+   "id": "c-machine-learning"
   },
   {
    "code": "",
@@ -581,7 +584,8 @@
     "en": "Sinop University",
     "tr": "Sinop Üniversitesi",
     "ku": "زانکۆی سینۆپ"
-   }
+   },
+   "id": "c-software-hardware"
   },
   {
    "code": "",
@@ -615,7 +619,8 @@
     "en": "Sinop University",
     "tr": "Sinop Üniversitesi",
     "ku": "زانکۆی سینۆپ"
-   }
+   },
+   "id": "c-computer-hardware"
   }
  ],
  "projects": [
@@ -2307,6 +2312,39 @@
    "cites": "",
    "h": "",
    "i10": ""
+  }
+ ],
+ "materials": [],
+ "datasets": [],
+ "supervision": [],
+ "citationsByYear": [
+  {
+   "year": 2020,
+   "cites": 1
+  },
+  {
+   "year": 2021,
+   "cites": 0
+  },
+  {
+   "year": 2022,
+   "cites": 8
+  },
+  {
+   "year": 2023,
+   "cites": 32
+  },
+  {
+   "year": 2024,
+   "cites": 116
+  },
+  {
+   "year": 2025,
+   "cites": 219
+  },
+  {
+   "year": 2026,
+   "cites": 250
   }
  ]
 }

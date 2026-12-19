@@ -50,12 +50,17 @@
     nav.innerHTML = ["about", "news", "research", "publications", "projects", "teaching", "experience", "certificates", "contact"]
       .map((k) => `<a href="#${k}">${esc(t("nav." + k))}</a>`).join("");
     bind("pubSearch").placeholder = t("pubs.search");
+    const hasLang = new URLSearchParams(location.search).has("lang");
+    const can = document.querySelector('link[rel="canonical"]');
+    if (can) can.href = "https://elhamty.github.io/" + (hasLang ? "?lang=" + lang : "");
   }
 
   // ---------------------------------------------------------------- hero
   const ID_ICON = { orcid: "ai ai-orcid", scholar: "ai ai-google-scholar", scopus: "ai ai-scopus", wos: "ai ai-clarivate", researchgate: "ai ai-researchgate",
     linkedin: "fa-brands fa-linkedin", academia: "ai ai-academia", university: "fa-solid fa-building-columns", yok: "fa-solid fa-graduation-cap",
     pubmed: "ai ai-pubmed", openalex: "fa-solid fa-book-open", trdizin: "fa-solid fa-book", dergipark: "fa-solid fa-newspaper", other: "fa-solid fa-link" };
+
+  const cvHref = () => (data.profile.cv && safeUrl(data.profile.cv) ? data.profile.cv : "cv.html?lang=" + lang);
 
   function renderHero() {
     const p = data.profile;
@@ -68,7 +73,7 @@
     if (p.photo && safeUrl(p.photo)) img.src = p.photo + "?v=" + (data.meta && data.meta.updated || "");
     const cl = [];
     if (p.email) cl.push(`<a href="mailto:${esc(p.email)}"><i class="fa-solid fa-envelope"></i>${esc(p.email)}</a>`);
-    if (p.cv && safeUrl(p.cv)) cl.push(`<a href="${esc(p.cv)}" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i>${esc(t("contact.cv"))}</a>`);
+    cl.push(`<a class="cv-btn" href="${esc(cvHref())}" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i>${esc(t("contact.cv"))}</a>`);
     bind("contactLine").innerHTML = cl.join("");
     bind("ids").innerHTML = (data.ids || []).filter((i) => safeUrl(i.url) || i.value).map((i) => {
       const inner = `<i class="${ID_ICON[i.type] || ID_ICON.other}"></i>${esc(i.label)}${i.value && /orcid|scopus|wos|yok|trdizin|openalex/.test(i.type) ? ` <span class="v">${esc(i.value)}</span>` : ""}`;
@@ -172,6 +177,38 @@
     bind("pubList").innerHTML = html;
   }
 
+  // ---------------------------------------------------------------- charts (inline SVG, no library)
+  function barChart(rows, cls) {
+    const W = 520, H = 230, padL = 8, padR = 8, top = 26, bottom = 30;
+    const max = Math.max(1, ...rows.map((r) => r.v));
+    const slot = (W - padL - padR) / rows.length, bw = Math.min(46, slot * 0.62);
+    const ih = H - top - bottom;
+    const bars = rows.map((r, i) => {
+      const x = padL + i * slot + (slot - bw) / 2, h = Math.round((r.v / max) * ih), y = top + ih - h;
+      return `<g><rect class="bar ${cls}" x="${x.toFixed(1)}" y="${y}" width="${bw.toFixed(1)}" height="${Math.max(h, r.v ? 2 : 0)}" rx="4"><title>${esc(r.l)}: ${esc(r.v)}</title></rect>` +
+        `<text class="val" x="${(x + bw / 2).toFixed(1)}" y="${y - 6}" text-anchor="middle">${esc(kuNum(r.v))}</text>` +
+        `<text class="lab" x="${(x + bw / 2).toFixed(1)}" y="${H - 9}" text-anchor="middle">${esc(kuNum(r.l))}</text></g>`;
+    }).join("");
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" direction="ltr" preserveAspectRatio="xMidYMid meet"><line class="axis" x1="${padL}" x2="${W - padR}" y1="${top + ih}" y2="${top + ih}"/>${bars}</svg>`;
+  }
+  function renderCharts() {
+    const pubs = data.publications.filter((p) => p.status !== "review" && p.type !== "thesis" && +p.year);
+    const box = bind("charts");
+    const cards = [];
+    if (pubs.length) {
+      const ys = pubs.map((p) => +p.year), lo = Math.min(...ys), hi = Math.max(...ys), rows = [];
+      for (let y = lo; y <= hi; y++) rows.push({ l: y, v: pubs.filter((p) => +p.year === y).length });
+      cards.push(`<figure class="chart"><figcaption>${esc(t("charts.pubs"))}</figcaption>${barChart(rows, "b1")}<p class="muted small">${esc(t("charts.note"))}</p></figure>`);
+    }
+    const cy = [...(data.citationsByYear || [])].filter((r) => +r.year).sort((a, b) => a.year - b.year);
+    if (cy.length) {
+      const src = data.metrics && data.metrics.chartSource;
+      cards.push(`<figure class="chart"><figcaption>${esc(t("charts.cites"))}</figcaption>${barChart(cy.map((r) => ({ l: +r.year, v: +r.cites || 0 })), "b2")}` +
+        `${src ? `<p class="muted small">${esc(t("charts.source"))}: ${esc(src)}${data.metrics.asOf ? ` · ${esc(t("asOf"))} ${fmtDate(data.metrics.asOf)}` : ""}</p>` : ""}</figure>`);
+    }
+    box.innerHTML = cards.length ? `<div class="charts">${cards.join("")}</div>` : "";
+  }
+
   // ---------------------------------------------------------------- projects, teaching, experience
   function renderProjects() {
     bind("projects").innerHTML = (data.projects || []).map((p) => `
@@ -187,6 +224,16 @@
     bind("software").innerHTML = (data.software || []).map((s) => `
       <div class="sw"><h3><i class="fa-solid fa-cube"></i>${esc(tr(s.name))}</h3><p>${esc(tr(s.desc))}</p>
       ${s.link && safeUrl(s.link) ? `<a class="small" href="${esc(s.link)}" target="_blank" rel="noopener">${esc(t("pubs.link"))} →</a>` : ""}</div>`).join("");
+    const ds = data.datasets || [];
+    bind("datasets").innerHTML = !ds.length ? "" : `<h2 class="mt">${esc(t("datasets"))}</h2><div class="grid-3">` + ds.map((d) => {
+      const acts = [];
+      if (d.doi) acts.push(`<a class="btn" href="https://doi.org/${esc(d.doi)}" target="_blank" rel="noopener"><i class="ai ai-doi"></i>${esc(t("pubs.doi"))}</a>`);
+      if (d.link && safeUrl(d.link)) acts.push(`<a class="btn" href="${esc(d.link)}" target="_blank" rel="noopener"><i class="fa-solid fa-database"></i>${esc(t("dataset"))}</a>`);
+      return `<div class="sw"><h3><i class="fa-solid fa-database"></i>${esc(tr(d.name))}</h3><p>${esc(tr(d.desc))}</p>
+        ${d.license ? `<p class="small"><b>${esc(t("license"))}:</b> ${esc(d.license)}</p>` : ""}
+        ${d.paper ? `<p class="small"><b>${esc(t("relatedPaper"))}:</b> ${esc(d.paper)}</p>` : ""}
+        ${acts.length ? `<div class="pub-actions">${acts.join("")}</div>` : ""}</div>`;
+    }).join("") + `</div>`;
   }
   function renderTeaching() {
     const H = t("courseCols");
@@ -198,6 +245,32 @@
           `${esc(tr(c.department))}${c.org ? `<div class="muted small">${esc(tr(c.org))}</div>` : ""}`, esc(tr(c.year))];
         return `<tr>${cells.map((x, i) => `<td data-label="${esc(H[i])}"><div>${x}</div></td>`).join("")}</tr>`;
       }).join("") + "</tbody>";
+    renderMaterials(); renderSupervision();
+  }
+  const M_ICON = { slides: "fa-solid fa-person-chalkboard", notes: "fa-solid fa-book-open-reader", assignment: "fa-solid fa-pen-to-square", exam: "fa-solid fa-list-check", lab: "fa-solid fa-flask", other: "fa-solid fa-paperclip" };
+  function renderMaterials() {
+    const mats = data.materials || [];
+    const courses = (data.teaching || []).filter((c) => mats.some((m) => m.course === c.id));
+    const other = mats.filter((m) => !(data.teaching || []).some((c) => c.id === m.course));
+    const item = (m) => {
+      const u = safeUrl(m.file) || safeUrl(m.link), ty = M_ICON[m.type] ? m.type : "other";
+      const body = `<i class="${M_ICON[ty]}"></i><span><span class="mt-t">${esc(tr(m.title))}</span><span class="muted small">${esc(t("materials." + ty))}${m.date ? " · " + fmtDate(m.date) : ""}</span></span>`;
+      return `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${body}</a>` : `<span class="nolink">${body}</span>`}</li>`;
+    };
+    const card = (title, sub, list) => `<div class="mat-card"><h3>${esc(title)}${sub ? ` <span class="code">${esc(sub)}</span>` : ""}</h3><ul class="mat-list">${list.map(item).join("")}</ul></div>`;
+    let html = `<h2 class="mt">${esc(t("materials.title"))}</h2>`;
+    if (!mats.length) html += `<div class="empty soon"><i class="fa-regular fa-folder-open"></i> ${esc(t("materials.soon"))}</div>`;
+    else html += `<div class="grid-2">` + courses.map((c) => card(tr(c.name), c.code, mats.filter((m) => m.course === c.id))).join("") +
+      (other.length ? card(t("materials.other"), "", other) : "") + `</div>`;
+    bind("materials").innerHTML = html;
+  }
+  function renderSupervision() {
+    const sv = data.supervision || [];
+    bind("supervision").innerHTML = !sv.length ? "" : `<h2 class="mt">${esc(t("supervision.title"))}</h2><ul class="plain sup">` + sv.map((x) => {
+      const st = ["evaluation", "ongoing", "completed"].includes(x.status) ? x.status : "";
+      return `<li><b>${esc(tr(x.title))}</b><div class="muted small">${[x.program && esc(x.program), x.role && esc(tr(x.role)), x.student && `${esc(t("supervision.student"))}: ${esc(x.student)}`, x.period && esc(kuNum(x.period))].filter(Boolean).join(" · ")}
+        ${st ? ` <span class="badge ${st === "completed" ? "oa" : "rev"}">${esc(t("supervision." + st))}</span>` : ""}</div></li>`;
+    }).join("") + `</ul>`;
   }
   function span(a, b) {
     const end = b === "present" ? t("present") : b;
@@ -237,13 +310,17 @@
     if (emails.length) items.push(`<div class="c-item"><div class="lbl">${esc(t("contact.email"))}</div>${emails.map((e) => `<div class="val"><i class="fa-solid fa-envelope"></i><a href="mailto:${esc(e)}">${esc(e)}</a></div>`).join("")}</div>`);
     if (p.phone) items.push(`<div class="c-item"><div class="lbl">${esc(t("contact.phone"))}</div><div class="val"><i class="fa-solid fa-phone"></i>${esc(p.phone)}</div></div>`);
     if (p.office) items.push(`<div class="c-item"><div class="lbl">${esc(t("contact.address"))}</div><div class="val"><i class="fa-solid fa-location-dot"></i>${esc(tr(p.office))}</div></div>`);
+    items.push(`<div class="c-item qr"><img src="img/qr.svg" alt="QR code: https://elhamty.github.io" width="132" height="132"><div>
+      <div class="lbl">${esc(t("qr.title"))}</div><div class="small">${esc(t("qr.scan"))}</div>
+      <div class="small qr-dl"><a href="img/qr.png" download="elham-yasin-qr.png">${esc(t("qr.png"))}</a> · <a href="img/qr.svg" download="elham-yasin-qr.svg">${esc(t("qr.svg"))}</a></div>
+      <a class="btn cv-big" href="${esc(cvHref())}" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i>${esc(t("contact.cv"))}</a></div></div>`);
     bind("contact").innerHTML = items.join("");
     bind("year").textContent = new Date().getFullYear();
     bind("updated").textContent = fmtDate(data.meta && data.meta.updated);
   }
 
   function renderAll() {
-    applyStatic(); renderHero(); renderAbout(); renderResearch(); renderPubTabs(); renderPubs();
+    applyStatic(); renderHero(); renderAbout(); renderResearch(); renderCharts(); renderPubTabs(); renderPubs();
     renderProjects(); renderTeaching(); renderExperience(); renderCerts(); renderContact(); showVisits();
   }
 
@@ -251,7 +328,7 @@
   function toast(msg) { const el = $(".toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 1800); }
   document.addEventListener("click", (e) => {
     const lb = e.target.closest(".lang button");
-    if (lb) { lang = lb.dataset.lang; try { localStorage.setItem("lang", lang); } catch (_) {} renderAll(); return; }
+    if (lb) { lang = lb.dataset.lang; try { localStorage.setItem("lang", lang); history.replaceState(null, "", "?lang=" + lang + location.hash); } catch (_) {} renderAll(); return; }
     const tab = e.target.closest("[data-tab]");
     if (tab) { state.pubTab = tab.dataset.tab; renderPubTabs(); renderPubs(); return; }
     const cite = e.target.closest("[data-cite]");

@@ -17,6 +17,12 @@ window.I18N = {
     certs: { award: "Honours & awards", training: "Professional training", online: "Short online courses", language: "Language certificates", volunteer: "Volunteering & early training", view: "View certificate", showAll: "Show all", showLess: "Show less" },
     contact: { title: "Contact", email: "Email", phone: "Office phone", address: "Address", cv: "Download CV" },
     metricsTitle: "Citation metrics by database", metricsCols: ["Database", "Publications", "Citations", "h-index", "i10-index"], asOf: "as of",
+    charts: { pubs: "Publications per year", cites: "Citations per year", source: "Source", note: "Published items on this page (theses and papers under review excluded)." },
+    datasets: "Datasets", license: "Licence", relatedPaper: "Related paper", dataset: "Dataset",
+    materials: { title: "Course materials", soon: "Lecture notes, slides and assignments will be shared here during the semester.", slides: "Slides", notes: "Lecture notes", assignment: "Assignment", exam: "Exam / quiz", lab: "Lab sheet", other: "Material", open: "Open" },
+    supervision: { title: "Student supervision", student: "Student", program: "Programme", evaluation: "Under evaluation", ongoing: "Ongoing", completed: "Completed" },
+    qr: { title: "QR code of this page", scan: "Scan to open this profile on a phone", png: "Download PNG", svg: "Download SVG" },
+    cv: { print: "Print / Save as PDF", back: "Back to the website", generated: "Generated from", ids: "Researcher IDs", contact: "Contact", awards: "Honours, awards & certificates" },
     visits: "Visits", updated: "Last updated", top: "Back to top", menu: "Menu"
   },
   tr: {
@@ -36,6 +42,12 @@ window.I18N = {
     certs: { award: "Onur ve ödüller", training: "Mesleki eğitimler", online: "Kısa çevrim içi kurslar", language: "Dil sertifikaları", volunteer: "Gönüllülük ve erken dönem eğitimler", view: "Sertifikayı gör", showAll: "Tümünü göster", showLess: "Daha az göster" },
     contact: { title: "İletişim", email: "E-posta", phone: "Ofis telefonu", address: "Adres", cv: "Özgeçmişi indir" },
     metricsTitle: "Veri tabanlarına göre atıf ölçütleri", metricsCols: ["Veri tabanı", "Yayın", "Atıf", "h-indeksi", "i10-indeksi"], asOf: "tarih:",
+    charts: { pubs: "Yıllara göre yayın sayısı", cites: "Yıllara göre atıf sayısı", source: "Kaynak", note: "Bu sayfadaki yayımlanmış çalışmalar (tezler ve değerlendirmedeki makaleler hariç)." },
+    datasets: "Veri setleri", license: "Lisans", relatedPaper: "İlgili makale", dataset: "Veri seti",
+    materials: { title: "Ders materyalleri", soon: "Ders notları, sunumlar ve ödevler dönem boyunca burada paylaşılacaktır.", slides: "Sunum", notes: "Ders notu", assignment: "Ödev", exam: "Sınav / quiz", lab: "Laboratuvar föyü", other: "Materyal", open: "Aç" },
+    supervision: { title: "Öğrenci danışmanlığı", student: "Öğrenci", program: "Program", evaluation: "Değerlendirmede", ongoing: "Devam ediyor", completed: "Tamamlandı" },
+    qr: { title: "Bu sayfanın QR kodu", scan: "Profili telefonda açmak için okutun", png: "PNG indir", svg: "SVG indir" },
+    cv: { print: "Yazdır / PDF olarak kaydet", back: "Web sitesine dön", generated: "Kaynak", ids: "Araştırmacı kimlikleri", contact: "İletişim", awards: "Ödüller ve sertifikalar" },
     visits: "Ziyaret", updated: "Son güncelleme", top: "Yukarı", menu: "Menü"
   },
   ku: {
@@ -55,6 +67,12 @@ window.I18N = {
     certs: { award: "خەڵات و ڕێزلێنان", training: "ڕاهێنانی پیشەیی", online: "خولە کورتە ئۆنلاینەکان", language: "بڕوانامەی زمان", volunteer: "خۆبەخشی و ڕاهێنانە سەرەتاییەکان", view: "بینینی بڕوانامە", showAll: "پیشاندانی هەمووی", showLess: "کەمتر" },
     contact: { title: "پەیوەندی", email: "ئیمەیڵ", phone: "تەلەفۆنی ئۆفیس", address: "ناونیشان", cv: "داگرتنی CV" },
     metricsTitle: "پێوەرەکانی ئاماژەپێدان بەپێی بنکەی زانیاری", metricsCols: ["بنکەی زانیاری", "بڵاوکراوە", "ئاماژەپێدان", "h-index", "i10-index"], asOf: "تا",
+    charts: { pubs: "بڵاوکراوە بەپێی ساڵ", cites: "ئاماژەپێدان بەپێی ساڵ", source: "سەرچاوە", note: "ئەو بڵاوکراوانەی لەم پەڕەیەدان (نامە ئەکادیمییەکان و ئەوانەی لە هەڵسەنگاندندان نەژمێردراون)." },
+    datasets: "داتاسێتەکان", license: "مۆڵەت", relatedPaper: "توێژینەوەی پەیوەندیدار", dataset: "داتاسێت",
+    materials: { title: "کەرەستەکانی وانە", soon: "تێبینی وانە، سلاید و ئەرکەکان لە ماوەی وەرزدا لێرە بڵاو دەکرێنەوە.", slides: "سلاید", notes: "تێبینی وانە", assignment: "ئەرک", exam: "تاقیکردنەوە", lab: "پەڕەی تاقیگە", other: "کەرەستە", open: "کردنەوە" },
+    supervision: { title: "سەرپەرشتیکردنی خوێندکاران", student: "خوێندکار", program: "بەرنامە", evaluation: "لە هەڵسەنگاندندا", ongoing: "بەردەوامە", completed: "تەواوبووە" },
+    qr: { title: "کۆدی QR ی ئەم پەڕەیە", scan: "سکانی بکە بۆ کردنەوەی پرۆفایلەکە لە مۆبایل", png: "داگرتنی PNG", svg: "داگرتنی SVG" },
+    cv: { print: "چاپکردن / پاشەکەوت وەک PDF", back: "گەڕانەوە بۆ ماڵپەڕ", generated: "دروستکراوە لە", ids: "ناسنامەکانی توێژەر", contact: "پەیوەندی", awards: "خەڵات و بڕوانامەکان" },
     visits: "سەردان", updated: "دوایین نوێکردنەوە", top: "بۆ سەرەوە", menu: "لیست"
   }
 };

@@ -25,6 +25,15 @@ A personal academic website with publications, projects, teaching, experience an
 
 The token is stored only in your own browser. Don't share it. If it is ever exposed, delete it on GitHub and create a new one.
 
+## Newer features
+
+- **Course materials**: in admin, open *Course materials*, pick the course and upload slides, notes or assignments (or paste a Drive link). They appear under *Courses taught*; files go to `files/materials/<course>/`.
+- **Student supervision** and **Datasets**: these sections show on the site once they have at least one item.
+- **Charts**: *Publications per year* is counted automatically. *Citations per year* uses the values under *Citations per year (chart)*; its source is set under *Profile*.
+- **CV**: the *Download CV* button opens `cv.html`, a printable CV built from the site content in the chosen language (use *Print / Save as PDF*). If you upload a CV PDF under *Profile*, the button links to that file instead.
+- **QR code**: `img/qr.png` and `img/qr.svg` open https://elhamty.github.io/.
+- **Google**: `sitemap.xml` is listed in `robots.txt`. Add the site to Google Search Console to speed up indexing.
+
 ## About the PDFs on this site
 
 - **Journal articles**: only open-access papers (Creative Commons licence) have a PDF here. Subscription papers (Springer “exclusive licence”, Elsevier, Wiley, Taylor & Francis, IEEE) link to the publisher through their DOI only. The admin page asks you to confirm this before it allows a PDF upload.

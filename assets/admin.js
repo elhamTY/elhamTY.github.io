@@ -158,10 +158,32 @@
     ids: { title: "Academic IDs & profiles", icon: "fa-solid fa-id-card", label: (x) => [x.label, x.value],
       fields: [{ k: "type", t: "select", l: "Type", opts: [["orcid", "ORCID"], ["scholar", "Google Scholar"], ["scopus", "Scopus"], ["wos", "Web of Science"], ["researchgate", "ResearchGate"], ["academia", "Academia.edu"], ["linkedin", "LinkedIn"], ["yok", "YÖKSİS / YÖK Akademik"], ["trdizin", "TR Dizin"], ["pubmed", "PubMed"], ["openalex", "OpenAlex"], ["dergipark", "DergiPark"], ["university", "University profile"], ["other", "Other"]] },
         { k: "label", t: "text", l: "Label shown on the site", req: true }, { k: "value", t: "text", l: "ID / username" }, { k: "url", t: "text", l: "Link (optional)" }] },
+    materials: { title: "Course materials", icon: "fa-solid fa-folder-open", folder: "files/materials",
+      hint: "Slides, lecture notes, assignments and lab sheets for your students. Pick the course, then upload a file (PDF, PPTX, DOCX, ZIP…) or paste a link (e.g. Google Drive).",
+      label: (x) => [txt(x.title), [courseName(x.course), x.type, x.date].filter(Boolean).join(" · ")],
+      fields: [{ k: "course", t: "select", l: "Course", opts: () => (data.teaching || []).filter((c) => c.id).map((c) => [c.id, [c.code, txt(c.name)].filter(Boolean).join(" · ")]).concat([["other", "Other / general"]]) },
+        { k: "title", t: "i18n", l: "Title", req: true, help: "e.g. Week 3 – Image filtering | 3. Hafta – Görüntü filtreleme" },
+        { k: "type", t: "select", l: "Type", opts: [["slides", "Slides"], ["notes", "Lecture notes"], ["assignment", "Assignment"], ["exam", "Exam / quiz"], ["lab", "Lab sheet"], ["other", "Other"]] },
+        { k: "date", t: "date", l: "Date", def: today }, { k: "file", t: "file", l: "File", accept: ".pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.zip,.ipynb,.py,.m,image/*" },
+        { k: "link", t: "text", l: "…or a link instead of a file", help: "https://… (Google Drive, GitHub, YouTube…)" }] },
+    supervision: { title: "Student supervision", icon: "fa-solid fa-user-graduate", hint: "Thesis students and student projects you supervise (e.g. TÜBİTAK 2209-A). The section appears on the site once it has an item. Student names are optional — add them only with the student’s consent.",
+      label: (x) => [txt(x.title), [x.program, x.period, x.status].filter(Boolean).join(" · ")],
+      fields: [{ k: "title", t: "i18n", l: "Project / thesis title", req: true }, { k: "program", t: "text", l: "Programme", help: "e.g. TÜBİTAK 2209-A, MSc thesis, Graduation project" },
+        { k: "role", t: "i18n", l: "Your role", help: "e.g. Advisor | Danışman | ڕاوێژکار" }, { k: "student", t: "text", l: "Student (optional)" }, { k: "period", t: "text", l: "Period", help: "e.g. 2026–2027" },
+        { k: "status", t: "select", l: "Status", opts: [["ongoing", "Ongoing"], ["evaluation", "Application under evaluation"], ["completed", "Completed"]] }] },
+    datasets: { title: "Datasets", icon: "fa-solid fa-database", hint: "Public datasets you created (Mendeley Data, Zenodo, Kaggle…). The section appears on the site once it has an item.",
+      label: (x) => [txt(x.name), x.doi || x.link || ""],
+      fields: [{ k: "name", t: "i18n", l: "Dataset name", req: true }, { k: "desc", t: "i18n", area: true, l: "Short description" }, { k: "doi", t: "text", l: "Dataset DOI", help: "e.g. 10.17632/xxxxxxxxxx.1" },
+        { k: "link", t: "text", l: "Link", help: "https://data.mendeley.com/… , https://zenodo.org/… , https://www.kaggle.com/…" }, { k: "license", t: "text", l: "Licence", list: ["CC BY 4.0", "CC BY-NC 4.0", "CC0 1.0"] },
+        { k: "paper", t: "text", l: "Related paper (optional)" }] },
+    citationsByYear: { title: "Citations per year (chart)", icon: "fa-solid fa-chart-simple", hint: "Values for the “Citations per year” chart. Write the source under Profile (e.g. OpenAlex or Google Scholar) and use one source for all years. The “Publications per year” chart is counted automatically.",
+      label: (x) => [String(x.year), (x.cites || 0) + " citations"],
+      fields: [{ k: "year", t: "number", l: "Year", req: true, def: () => new Date().getFullYear() }, { k: "cites", t: "number", l: "Citations received in that year", req: true }] },
     citationMetrics: { title: "Citation metrics", icon: "fa-solid fa-chart-column", hint: "Numbers per database, shown in the “Citation metrics by database” table. Update the date under Profile when you refresh them.",
       label: (x) => [x.db, [x.pubs && x.pubs + " publications", x.cites && x.cites + " citations", x.h && "h " + x.h].filter(Boolean).join(" · ")],
       fields: [{ k: "db", t: "text", l: "Database", req: true }, { k: "pubs", t: "text", l: "Publications" }, { k: "cites", t: "text", l: "Citations" }, { k: "h", t: "text", l: "h-index" }, { k: "i10", t: "text", l: "i10-index" }] },
   };
+  const courseName = (id) => { const c = (data.teaching || []).find((x) => x.id === id); return c ? (c.code || txt(c.name)) : (id === "other" ? "Other" : ""); };
   const txt = (v) => (v && typeof v === "object" ? (v.en || v.tr || v.ku || "") : (v || ""));
 
   // ------------------------------------------------------------------ views
@@ -171,7 +193,7 @@
     const mk = (key, title, ic, n) => h("button", { class: current === key ? "on" : "", onclick: () => { current = key; editing = null; filter = ""; render(); } }, icon(ic), title, n != null ? h("span", { class: "n" }, n) : null);
     side.append(mk("news", S.news.title, S.news.icon, data.news.length), mk("certificates", S.certificates.title, S.certificates.icon, data.certificates.length),
       mk("publications", S.publications.title, S.publications.icon, data.publications.length), h("hr"));
-    ["projects", "software", "teaching", "experience", "education", "service", "research", "languages", "ids", "citationMetrics"].forEach((k) => side.append(mk(k, S[k].title, S[k].icon, (data[k] || []).length)));
+    ["teaching", "materials", "supervision", "projects", "datasets", "software", "experience", "education", "service", "research", "languages", "ids", "citationMetrics", "citationsByYear"].forEach((k) => side.append(mk(k, S[k].title, S[k].icon, (data[k] || []).length)));
     side.append(h("hr"), mk("profile", "Profile, photo & contact", "fa-solid fa-user", null), mk("settings", "Connection settings", "fa-solid fa-gear", null));
   }
   function render() { sidebar(); const m = $main(); m.replaceChildren(); if (!data || current === "settings") return renderConnect(m); if (current === "profile") return renderProfile(m); editing ? renderForm(m) : renderList(m); }
@@ -265,8 +287,9 @@
       return h("div", { class: "i18n" }, mk("en", "English", "ltr"), mk("tr", "Türkçe", "ltr"), mk("ku", "کوردی", "rtl"));
     }
     if (f.t === "select") {
-      const s = h("select", {}, f.opts.map(([v, l]) => h("option", { value: v }, l)));
-      s.value = val || f.opts[0][0]; s.dataset.k = f.k; return s;
+      const opts = typeof f.opts === "function" ? f.opts() : f.opts;
+      const s = h("select", {}, opts.map(([v, l]) => h("option", { value: v }, l)));
+      s.value = val || (opts[0] && opts[0][0]) || ""; s.dataset.k = f.k; return s;
     }
     if (f.t === "file") {
       const cur = item[f.k] && /^(files|img)\//.test(item[f.k]) ? item[f.k] : "";
@@ -321,13 +344,14 @@
           const file = files[f.k]; if (!file) continue;
           if (file.size > 25 * 1024 * 1024) throw new Error("The file is larger than 25 MB. Please compress it first.");
           const base = (item.year || (item.date || today()).slice(0, 4)) + "-" + (txt(item.title) || txt(item.text) || file.name.replace(/\.[^.]+$/, ""));
-          item[f.k] = await uploadFile(file, s.folder || "files/uploads", base);
+          item[f.k] = await uploadFile(file, current === "materials" ? s.folder + "/" + slug(item.course || "general") : (s.folder || "files/uploads"), base);
         }
         if (!item.id && (current === "publications" || current === "certificates")) item.id = (current[0]) + Date.now().toString(36);
+        if (!item.id && current === "teaching") item.id = "c-" + Date.now().toString(36);
         if (current === "certificates" || current === "publications") { if (!item.title) item.title = ""; }
         const arr = data[current];
         if (isNew) {
-          if (["news", "publications", "certificates", "teaching"].includes(current)) arr.unshift(item); else arr.push(item);
+          if (["news", "publications", "certificates", "teaching", "materials", "supervision", "datasets"].includes(current)) arr.unshift(item); else arr.push(item);
         } else arr[editing.index] = item;
         if (announce && announce.checked) data.news.unshift(makeNews(current, item));
         await saveContent((isNew ? "Add to " : "Update ") + current + ": " + (txt(item.title) || txt(item.name) || txt(item.text) || "").slice(0, 60));
@@ -370,6 +394,8 @@
     form.append(h("label", { class: "f" }, h("span", {}, "Source of that h-index"), hs, h("small", {}, "e.g. Google Scholar")));
     const ao = h("input", { type: "date", value: (data.metrics && data.metrics.asOf) || "" });
     form.append(h("label", { class: "f" }, h("span", {}, "Citation metrics last checked on"), ao));
+    const cs = h("input", { type: "text", value: (data.metrics && data.metrics.chartSource) || "" });
+    form.append(h("label", { class: "f" }, h("span", {}, "Source of the “Citations per year” chart"), cs, h("small", {}, "e.g. OpenAlex or Google Scholar")));
     const sk = h("textarea", {}); sk.value = (data.skills || []).join("\n");
     form.append(h("label", { class: "f" }, h("span", {}, "Technical skills (one per line)"), sk));
     editing = prev;
@@ -383,7 +409,7 @@
         if (files.photo) np.photo = await uploadFile(files.photo, "img", "photo-" + today());
         if (files.cv) np.cv = await uploadFile(files.cv, "files/cv", "cv-" + today());
         np.keywords = kw.value.split("\n").map((l) => l.trim()).filter(Boolean).map((l) => { const [en, tr, ku] = l.split("|").map((x) => (x || "").trim()); return { en, tr: tr || en, ku: ku || en }; });
-        data.profile = np; data.metrics = { ...(data.metrics || {}), hIndex: hi.value.trim(), hIndexSource: hs.value.trim(), asOf: ao.value };
+        data.profile = np; data.metrics = { ...(data.metrics || {}), hIndex: hi.value.trim(), hIndexSource: hs.value.trim(), asOf: ao.value, chartSource: cs.value.trim() };
         data.skills = sk.value.split("\n").map((x) => x.trim()).filter(Boolean);
         await saveContent("Update profile");
       }, "Profile saved. The live site updates in about a minute.");
