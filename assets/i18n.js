@@ -20,9 +20,12 @@ window.I18N = {
     charts: { pubs: "Publications per year", cites: "Citations per year", source: "Source", note: "Published items on this page (theses and papers under review excluded)." },
     datasets: "Datasets", license: "Licence", relatedPaper: "Related paper", dataset: "Dataset",
     materials: { title: "Course materials", soon: "Lecture notes, slides and assignments will be shared here during the semester.", slides: "Slides", notes: "Lecture notes", assignment: "Assignment", exam: "Exam / quiz", lab: "Lab sheet", other: "Material", open: "Open" },
-    supervision: { title: "Student supervision", student: "Student", program: "Programme", evaluation: "Under evaluation", ongoing: "Ongoing", completed: "Completed" },
+    supervision: { soon: "Supervised student projects and theses will be listed here.", title: "Student supervision", student: "Student", program: "Programme", evaluation: "Under evaluation", ongoing: "Ongoing", completed: "Completed" },
     qr: { title: "QR code of this page", scan: "Scan to open this profile on a phone", png: "Download PNG", svg: "Download SVG" },
     cv: { print: "Print / Save as PDF", back: "Back to the website", generated: "Generated from", ids: "Researcher IDs", contact: "Contact", awards: "Honours, awards & certificates" },
+    home: "Home", recentPubs: "Recent publications", allPubs: "All publications", allProjects: "All projects, software & datasets", allTeaching: "Courses, materials & supervision", allExperience: "Full experience, education & service", recentCerts: "Honours, awards & recent certificates", allCerts: "All certificates & awards",
+    datasetsSoon: "Datasets will be shared here once they are published.", visitsLong: "visits to this page",
+    pages: { publications: "Publications", publicationsSub: "Journal articles, conference papers, book chapter, theses and patent", projects: "Projects, software & datasets", projectsSub: "Research projects, applications and open data", teaching: "Teaching", teachingSub: "Courses taught, course materials and student supervision", experience: "Experience & education", experienceSub: "Professional experience, education, academic service, languages and skills", certificates: "Certificates & awards", certificatesSub: "Honours, professional training, language certificates and courses" },
     visits: "Visits", updated: "Last updated", top: "Back to top", menu: "Menu"
   },
   tr: {
@@ -45,9 +48,12 @@ window.I18N = {
     charts: { pubs: "Yıllara göre yayın sayısı", cites: "Yıllara göre atıf sayısı", source: "Kaynak", note: "Bu sayfadaki yayımlanmış çalışmalar (tezler ve değerlendirmedeki makaleler hariç)." },
     datasets: "Veri setleri", license: "Lisans", relatedPaper: "İlgili makale", dataset: "Veri seti",
     materials: { title: "Ders materyalleri", soon: "Ders notları, sunumlar ve ödevler dönem boyunca burada paylaşılacaktır.", slides: "Sunum", notes: "Ders notu", assignment: "Ödev", exam: "Sınav / quiz", lab: "Laboratuvar föyü", other: "Materyal", open: "Aç" },
-    supervision: { title: "Öğrenci danışmanlığı", student: "Öğrenci", program: "Program", evaluation: "Değerlendirmede", ongoing: "Devam ediyor", completed: "Tamamlandı" },
+    supervision: { soon: "Danışmanlığını yaptığım öğrenci projeleri ve tezler burada listelenecektir.", title: "Öğrenci danışmanlığı", student: "Öğrenci", program: "Program", evaluation: "Değerlendirmede", ongoing: "Devam ediyor", completed: "Tamamlandı" },
     qr: { title: "Bu sayfanın QR kodu", scan: "Profili telefonda açmak için okutun", png: "PNG indir", svg: "SVG indir" },
     cv: { print: "Yazdır / PDF olarak kaydet", back: "Web sitesine dön", generated: "Kaynak", ids: "Araştırmacı kimlikleri", contact: "İletişim", awards: "Ödüller ve sertifikalar" },
+    home: "Ana sayfa", recentPubs: "Son yayınlar", allPubs: "Tüm yayınlar", allProjects: "Tüm projeler, yazılımlar ve veri setleri", allTeaching: "Dersler, materyaller ve danışmanlık", allExperience: "Tüm deneyim, eğitim ve hizmetler", recentCerts: "Ödüller ve son sertifikalar", allCerts: "Tüm sertifika ve ödüller",
+    datasetsSoon: "Veri setleri yayımlandıkça burada paylaşılacaktır.", visitsLong: "ziyaret",
+    pages: { publications: "Yayınlar", publicationsSub: "Dergi makaleleri, bildiriler, kitap bölümü, tezler ve patent", projects: "Projeler, yazılımlar ve veri setleri", projectsSub: "Araştırma projeleri, uygulamalar ve açık veri", teaching: "Dersler", teachingSub: "Verilen dersler, ders materyalleri ve öğrenci danışmanlığı", experience: "Deneyim ve eğitim", experienceSub: "Mesleki deneyim, eğitim, akademik hizmetler, diller ve beceriler", certificates: "Sertifikalar ve ödüller", certificatesSub: "Ödüller, mesleki eğitimler, dil sertifikaları ve kurslar" },
     visits: "Ziyaret", updated: "Son güncelleme", top: "Yukarı", menu: "Menü"
   },
   ku: {
@@ -70,9 +76,12 @@ window.I18N = {
     charts: { pubs: "بڵاوکراوە بەپێی ساڵ", cites: "ئاماژەپێدان بەپێی ساڵ", source: "سەرچاوە", note: "ئەو بڵاوکراوانەی لەم پەڕەیەدان (نامە ئەکادیمییەکان و ئەوانەی لە هەڵسەنگاندندان نەژمێردراون)." },
     datasets: "داتاسێتەکان", license: "مۆڵەت", relatedPaper: "توێژینەوەی پەیوەندیدار", dataset: "داتاسێت",
     materials: { title: "کەرەستەکانی وانە", soon: "تێبینی وانە، سلاید و ئەرکەکان لە ماوەی وەرزدا لێرە بڵاو دەکرێنەوە.", slides: "سلاید", notes: "تێبینی وانە", assignment: "ئەرک", exam: "تاقیکردنەوە", lab: "پەڕەی تاقیگە", other: "کەرەستە", open: "کردنەوە" },
-    supervision: { title: "سەرپەرشتیکردنی خوێندکاران", student: "خوێندکار", program: "بەرنامە", evaluation: "لە هەڵسەنگاندندا", ongoing: "بەردەوامە", completed: "تەواوبووە" },
+    supervision: { soon: "پرۆژە و نامەی ئەو خوێندکارانەی سەرپەرشتیان دەکەم لێرە دادەنرێن.", title: "سەرپەرشتیکردنی خوێندکاران", student: "خوێندکار", program: "بەرنامە", evaluation: "لە هەڵسەنگاندندا", ongoing: "بەردەوامە", completed: "تەواوبووە" },
     qr: { title: "کۆدی QR ی ئەم پەڕەیە", scan: "سکانی بکە بۆ کردنەوەی پرۆفایلەکە لە مۆبایل", png: "داگرتنی PNG", svg: "داگرتنی SVG" },
     cv: { print: "چاپکردن / پاشەکەوت وەک PDF", back: "گەڕانەوە بۆ ماڵپەڕ", generated: "دروستکراوە لە", ids: "ناسنامەکانی توێژەر", contact: "پەیوەندی", awards: "خەڵات و بڕوانامەکان" },
+    home: "سەرەکی", recentPubs: "نوێترین بڵاوکراوەکان", allPubs: "هەموو بڵاوکراوەکان", allProjects: "هەموو پرۆژە، نەرمەکاڵا و داتاسێتەکان", allTeaching: "وانەکان، کەرەستەکان و سەرپەرشتی", allExperience: "هەموو ئەزموون، خوێندن و خزمەتگوزارییەکان", recentCerts: "خەڵات و نوێترین بڕوانامەکان", allCerts: "هەموو بڕوانامە و خەڵاتەکان",
+    datasetsSoon: "داتاسێتەکان دوای بڵاوکردنەوەیان لێرە دادەنرێن.", visitsLong: "سەردان",
+    pages: { publications: "بڵاوکراوەکان", publicationsSub: "توێژینەوەی گۆڤار، کۆنفرانس، بەشی کتێب، نامە ئەکادیمییەکان و پاتێنت", projects: "پرۆژە، نەرمەکاڵا و داتاسێت", projectsSub: "پرۆژەکانی توێژینەوە، ئەپەکان و داتای کراوە", teaching: "وانەوتنەوە", teachingSub: "ئەو وانانەی وتوومەتەوە، کەرەستەکانی وانە و سەرپەرشتیکردنی خوێندکاران", experience: "ئەزموون و خوێندن", experienceSub: "ئەزموونی کار، خوێندن، خزمەتگوزاری ئەکادیمی، زمان و توانا", certificates: "بڕوانامە و خەڵاتەکان", certificatesSub: "خەڵات، ڕاهێنانی پیشەیی، بڕوانامەی زمان و خولەکان" },
     visits: "سەردان", updated: "دوایین نوێکردنەوە", top: "بۆ سەرەوە", menu: "لیست"
   }
 };

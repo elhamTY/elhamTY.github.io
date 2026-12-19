@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>https://elhamty.github.io/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://elhamty.github.io/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://elhamty.github.io/?lang=tr"/>
-    <xhtml:link rel="alternate" hreflang="ckb" href="https://elhamty.github.io/?lang=ku"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://elhamty.github.io/"/>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://elhamty.github.io/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://elhamty.github.io/?lang=en</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://elhamty.github.io/?lang=tr</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://elhamty.github.io/?lang=ku</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://elhamty.github.io/publications.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://elhamty.github.io/projects.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://elhamty.github.io/teaching.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://elhamty.github.io/experience.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://elhamty.github.io/certificates.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://elhamty.github.io/cv.html</loc><lastmod>2026-12-19</lastmod></url>
 </urlset>

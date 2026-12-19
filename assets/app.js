@@ -17,6 +17,9 @@
   }
   const $ = (s, r = document) => r.querySelector(s);
   const bind = (k) => $(`[data-bind="${k}"]`);
+  const set = (k, html) => { const el = bind(k); if (el) el.innerHTML = html; return el; };
+  const PAGE = document.body.dataset.page || "home";
+  const HOME = PAGE === "home";
   const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const tr = (v) => (v && typeof v === "object" ? (v[lang] || v.en || "") : (v || ""));
   const t = (path) => path.split(".").reduce((o, k) => (o ? o[k] : undefined), I18N[lang]) ?? path.split(".").reduce((o, k) => (o ? o[k] : undefined), I18N.en) ?? "";
@@ -47,12 +50,17 @@
     document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t(el.dataset.t)));
     document.querySelectorAll(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
     const nav = $(".nav");
-    nav.innerHTML = ["about", "news", "research", "publications", "projects", "teaching", "experience", "certificates", "contact"]
-      .map((k) => `<a href="#${k}">${esc(t("nav." + k))}</a>`).join("");
-    bind("pubSearch").placeholder = t("pubs.search");
+    const PAGES = ["publications", "projects", "teaching", "experience", "certificates"];
+    const q = new URLSearchParams(location.search).has("lang") ? "?lang=" + lang : "";
+    nav.innerHTML = ["about", "news", "research", ...PAGES, "contact"].map((k) => {
+      const href = PAGES.includes(k) ? `${k}.html${q}` : (HOME ? `#${k}` : `index.html${q}#${k}`);
+      return `<a href="${href}"${k === PAGE ? ' class="active" aria-current="page"' : ""}>${esc(t("nav." + k))}</a>`;
+    }).join("");
+    if (bind("pubSearch")) bind("pubSearch").placeholder = t("pubs.search");
+    if (!HOME) document.title = `${t("pages." + PAGE)} – ${(data && data.profile.name) || "Elham Tahsin Yasin"}`;
     const hasLang = new URLSearchParams(location.search).has("lang");
     const can = document.querySelector('link[rel="canonical"]');
-    if (can) can.href = "https://elhamty.github.io/" + (hasLang ? "?lang=" + lang : "");
+    if (can) can.href = "https://elhamty.github.io/" + (HOME ? "" : PAGE + ".html") + (hasLang ? "?lang=" + lang : "");
   }
 
   // ---------------------------------------------------------------- hero
@@ -64,10 +72,11 @@
 
   function renderHero() {
     const p = data.profile;
+    bind("brand").textContent = (lang === "ku" ? (p.nameKu || p.name) : p.name);
+    if (!bind("eyebrow")) return;
     bind("eyebrow").textContent = `${tr(p.title)} · ${tr(p.department)}`;
     bind("name").textContent = (lang === "ku" ? (p.nameKu || p.name) : p.name);
     bind("nameAlt").textContent = lang === "ku" ? p.name : "";
-    bind("brand").textContent = (lang === "ku" ? (p.nameKu || p.name) : p.name);
     bind("affil").textContent = [tr(p.faculty), tr(p.university), tr(p.location)].filter(Boolean).join(" · ");
     const img = $(".photo");
     if (p.photo && safeUrl(p.photo)) img.src = p.photo + "?v=" + (data.meta && data.meta.updated || "");
@@ -104,6 +113,7 @@
   }
 
   function renderAbout() {
+    if (!bind("bio")) return;
     bind("bio").textContent = tr(data.profile.bio);
     bind("keywords").innerHTML = (data.profile.keywords || []).map((k) => `<span class="chip">${esc(tr(k))}</span>`).join("");
     const news = [...(data.news || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)));
@@ -116,8 +126,8 @@
 
   const R_ICONS = ["fa-solid fa-tooth", "fa-solid fa-magnifying-glass-chart", "fa-solid fa-seedling", "fa-solid fa-diagram-project", "fa-solid fa-microchip", "fa-solid fa-brain"];
   function renderResearch() {
-    bind("research").innerHTML = (data.research || []).map((r, i) =>
-      `<div class="r-card"><div class="ic"><i class="${R_ICONS[i % R_ICONS.length]}"></i></div><h3>${esc(tr(r.title))}</h3><p>${esc(tr(r.desc))}</p></div>`).join("");
+    set("research", (data.research || []).map((r, i) =>
+      `<div class="r-card"><div class="ic"><i class="${R_ICONS[i % R_ICONS.length]}"></i></div><h3>${esc(tr(r.title))}</h3><p>${esc(tr(r.desc))}</p></div>`).join(""));
   }
 
   // ---------------------------------------------------------------- publications
@@ -143,6 +153,7 @@
     return parts.join(" ");
   }
   function renderPubTabs() {
+    if (!bind("pubTabs")) return;
     bind("pubTabs").innerHTML = TABS.map((k) => {
       const c = data.publications.filter((p) => pubMatches(p, k)).length;
       if (!c && k !== "all") return "";
@@ -150,6 +161,7 @@
     }).join("");
   }
   function renderPubs() {
+    if (!bind("pubList")) return;
     const q = state.q.trim().toLowerCase();
     let list = data.publications.filter((p) => pubMatches(p, state.pubTab));
     if (q) list = list.filter((p) => [p.title, p.authors, p.venue, p.year, p.doi].join(" ").toLowerCase().includes(q));
@@ -158,6 +170,11 @@
     let html = "", year = null;
     list.forEach((p) => {
       if (p.year !== year) { year = p.year; html += `<div class="year-h">${esc(kuNum(year))}</div>`; }
+      html += pubItem(p);
+    });
+    bind("pubList").innerHTML = html;
+  }
+  function pubItem(p) {
       const badges = [];
       if (p.status === "review") badges.push(`<span class="badge rev">${esc(t("pubs.underReview"))}</span>`);
       if (p.index) badges.push(`<span class="badge${/Q1/.test(p.index) ? " q1" : ""}">${esc(p.index)}</span>`);
@@ -167,14 +184,28 @@
       if (p.doi) acts.push(`<a class="btn" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener"><i class="ai ai-doi"></i>${esc(t("pubs.doi"))}</a>`);
       if (p.url && safeUrl(p.url)) acts.push(`<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>${esc(t("pubs.link"))}</a>`);
       if (p.status !== "review") acts.push(`<button class="btn" data-cite="${esc(p.id)}"><i class="fa-solid fa-quote-right"></i>${esc(t("pubs.cite"))}</button>`);
-      html += `<article class="pub"><div>
+      return `<article class="pub"><div>
         <p class="pub-title">${esc(p.title)}</p>
         ${p.authors ? `<p class="pub-authors">${highlight(p.authors)}</p>` : ""}
         <p class="pub-meta"><em>${esc(p.venue)}</em>${p.details ? ", " + esc(p.details) : ""}${p.doi ? ` · doi:${esc(p.doi)}` : ""}</p>
         <div class="badges">${badges.join("")}</div></div>
         <div class="pub-actions">${acts.join("")}</div></article>`;
-    });
-    bind("pubList").innerHTML = html;
+  }
+  const moreBtn = (href, label, n) => `<a class="btn primary more-link" href="${href}${new URLSearchParams(location.search).has("lang") ? "?lang=" + lang : ""}">${esc(label)}${n != null ? ` <span class="n">${esc(kuNum(n))}</span>` : ""} <i class="fa-solid fa-arrow-right flip"></i></a>`;
+  function renderHomePreviews() {
+    if (!HOME) return;
+    const pubs = data.publications.map((p, i) => [p, i]).filter(([p]) => p.status !== "review" && p.type !== "thesis")
+      .sort((a, b) => (b[0].year - a[0].year) || (a[1] - b[1])).slice(0, 3).map(([p]) => p);
+    set("recentPubs", pubs.map(pubItem).join(""));
+    set("morePubs", moreBtn("publications.html", t("allPubs"), data.publications.filter((p) => p.status !== "review").length));
+    set("softwarePreview", (data.software || []).slice(0, 3).map(swCard).join(""));
+    set("moreProjects", moreBtn("projects.html", t("allProjects")));
+    set("moreTeaching", moreBtn("teaching.html", t("allTeaching")));
+    set("experiencePreview", (data.experience || []).slice(0, 3).map(expItem).join(""));
+    set("moreExperience", moreBtn("experience.html", t("allExperience")));
+    const certs = [...data.certificates].sort((a, b) => (a.category === "award" ? 0 : 1) - (b.category === "award" ? 0 : 1) || String(b.date).localeCompare(String(a.date))).slice(0, 6);
+    set("certPreview", certs.map(certCard).join(""));
+    set("moreCerts", moreBtn("certificates.html", t("allCerts"), data.certificates.length));
   }
 
   // ---------------------------------------------------------------- charts (inline SVG, no library)
@@ -206,12 +237,15 @@
       cards.push(`<figure class="chart"><figcaption>${esc(t("charts.cites"))}</figcaption>${barChart(cy.map((r) => ({ l: +r.year, v: +r.cites || 0 })), "b2")}` +
         `${src ? `<p class="muted small">${esc(t("charts.source"))}: ${esc(src)}${data.metrics.asOf ? ` · ${esc(t("asOf"))} ${fmtDate(data.metrics.asOf)}` : ""}</p>` : ""}</figure>`);
     }
-    box.innerHTML = cards.length ? `<div class="charts">${cards.join("")}</div>` : "";
+    if (box) box.innerHTML = cards.length ? `<div class="charts">${cards.join("")}</div>` : "";
   }
 
   // ---------------------------------------------------------------- projects, teaching, experience
+  const swCard = (s) => `
+      <div class="sw"><h3><i class="fa-solid fa-cube"></i>${esc(tr(s.name))}</h3><p>${esc(tr(s.desc))}</p>
+      ${s.link && safeUrl(s.link) ? `<a class="small" href="${esc(s.link)}" target="_blank" rel="noopener">${esc(t("pubs.link"))} →</a>` : ""}</div>`;
   function renderProjects() {
-    bind("projects").innerHTML = (data.projects || []).map((p) => `
+    set("projects", (data.projects || []).map((p) => `
       <div class="project"><h3>${esc(tr(p.title))}</h3>
         <div class="kv">
           ${p.funder ? `<span><b>${esc(t("funder"))}:</b>${esc(tr(p.funder))}</span>` : ""}
@@ -220,12 +254,11 @@
           ${p.period ? `<span><i class="fa-regular fa-calendar"></i> ${esc(p.period)}</span>` : ""}
           ${p.status ? `<span class="badge ${p.status === "completed" ? "oa" : "rev"}">${esc(t(p.status === "completed" ? "completed" : "ongoing"))}</span>` : ""}
         </div><p class="muted" style="margin:0">${esc(tr(p.desc))}</p>
-        ${p.link && safeUrl(p.link) ? `<p style="margin:8px 0 0"><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(t("pubs.link"))} →</a></p>` : ""}</div>`).join("");
-    bind("software").innerHTML = (data.software || []).map((s) => `
-      <div class="sw"><h3><i class="fa-solid fa-cube"></i>${esc(tr(s.name))}</h3><p>${esc(tr(s.desc))}</p>
-      ${s.link && safeUrl(s.link) ? `<a class="small" href="${esc(s.link)}" target="_blank" rel="noopener">${esc(t("pubs.link"))} →</a>` : ""}</div>`).join("");
+        ${p.link && safeUrl(p.link) ? `<p style="margin:8px 0 0"><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(t("pubs.link"))} →</a></p>` : ""}</div>`).join(""));
+    set("software", (data.software || []).map(swCard).join(""));
+    if (!bind("datasets")) return;
     const ds = data.datasets || [];
-    bind("datasets").innerHTML = !ds.length ? "" : `<h2 class="mt">${esc(t("datasets"))}</h2><div class="grid-3">` + ds.map((d) => {
+    bind("datasets").innerHTML = `<h2 class="mt">${esc(t("datasets"))}</h2>` + (!ds.length ? `<div class="empty soon"><i class="fa-solid fa-database"></i> ${esc(t("datasetsSoon"))}</div>` : `<div class="grid-3">` + ds.map((d) => {
       const acts = [];
       if (d.doi) acts.push(`<a class="btn" href="https://doi.org/${esc(d.doi)}" target="_blank" rel="noopener"><i class="ai ai-doi"></i>${esc(t("pubs.doi"))}</a>`);
       if (d.link && safeUrl(d.link)) acts.push(`<a class="btn" href="${esc(d.link)}" target="_blank" rel="noopener"><i class="fa-solid fa-database"></i>${esc(t("dataset"))}</a>`);
@@ -233,10 +266,11 @@
         ${d.license ? `<p class="small"><b>${esc(t("license"))}:</b> ${esc(d.license)}</p>` : ""}
         ${d.paper ? `<p class="small"><b>${esc(t("relatedPaper"))}:</b> ${esc(d.paper)}</p>` : ""}
         ${acts.length ? `<div class="pub-actions">${acts.join("")}</div>` : ""}</div>`;
-    }).join("") + `</div>`;
+    }).join("") + `</div>`);
   }
   function renderTeaching() {
     const H = t("courseCols");
+    if (!bind("teaching")) return;
     bind("teaching").innerHTML = `<thead><tr>${H.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>` +
       (data.teaching || []).map((c) => {
         const nm = tr(c.name), orig = c.nameOrig && c.nameOrig !== nm ? `<div class="muted small">${esc(c.nameOrig)}</div>` : "";
@@ -249,6 +283,7 @@
   }
   const M_ICON = { slides: "fa-solid fa-person-chalkboard", notes: "fa-solid fa-book-open-reader", assignment: "fa-solid fa-pen-to-square", exam: "fa-solid fa-list-check", lab: "fa-solid fa-flask", other: "fa-solid fa-paperclip" };
   function renderMaterials() {
+    if (!bind("materials")) return;
     const mats = data.materials || [];
     const courses = (data.teaching || []).filter((c) => mats.some((m) => m.course === c.id));
     const other = mats.filter((m) => !(data.teaching || []).some((c) => c.id === m.course));
@@ -265,46 +300,53 @@
     bind("materials").innerHTML = html;
   }
   function renderSupervision() {
+    if (!bind("supervision")) return;
     const sv = data.supervision || [];
-    bind("supervision").innerHTML = !sv.length ? "" : `<h2 class="mt">${esc(t("supervision.title"))}</h2><ul class="plain sup">` + sv.map((x) => {
+    bind("supervision").innerHTML = `<h2 class="mt">${esc(t("supervision.title"))}</h2>` + (!sv.length ? `<div class="empty soon"><i class="fa-solid fa-user-graduate"></i> ${esc(t("supervision.soon"))}</div>` : `<ul class="plain sup">` + sv.map((x) => {
       const st = ["evaluation", "ongoing", "completed"].includes(x.status) ? x.status : "";
       return `<li><b>${esc(tr(x.title))}</b><div class="muted small">${[x.program && esc(x.program), x.role && esc(tr(x.role)), x.student && `${esc(t("supervision.student"))}: ${esc(x.student)}`, x.period && esc(kuNum(x.period))].filter(Boolean).join(" · ")}
         ${st ? ` <span class="badge ${st === "completed" ? "oa" : "rev"}">${esc(t("supervision." + st))}</span>` : ""}</div></li>`;
-    }).join("") + `</ul>`;
+    }).join("") + `</ul>`);
   }
   function span(a, b) {
     const end = b === "present" ? t("present") : b;
     return kuNum(a && end && a !== end ? `${a} – ${end}` : (a || end || ""));
   }
+  const expItem = (e) => `<li><div class="when">${esc(span(e.start, e.end))}</div>
+      <h3>${esc(tr(e.role))}</h3><div class="org">${esc(tr(e.org))}${e.place ? " · " + esc(tr(e.place)) : ""}</div><p>${esc(tr(e.desc))}</p></li>`;
   function renderExperience() {
-    bind("experience").innerHTML = (data.experience || []).map((e) => `<li><div class="when">${esc(span(e.start, e.end))}</div>
-      <h3>${esc(tr(e.role))}</h3><div class="org">${esc(tr(e.org))}${e.place ? " · " + esc(tr(e.place)) : ""}</div><p>${esc(tr(e.desc))}</p></li>`).join("");
-    bind("education").innerHTML = (data.education || []).map((e) => `<li><div class="when">${esc(kuNum(e.year))}</div>
-      <h3>${esc(tr(e.degree))}</h3><div class="org">${esc(tr(e.org))}${e.place ? " · " + esc(tr(e.place)) : ""}</div><p>${esc(tr(e.details))}</p></li>`).join("");
-    bind("service").innerHTML = (data.service || []).map((s) => `<li><b>${esc(tr(s.role))}</b> — ${esc(tr(s.org))} <span class="muted">(${esc(kuNum(s.period))})</span></li>`).join("");
-    bind("languages").innerHTML = (data.languages || []).map((l) => `<li><b>${esc(tr(l.name))}</b> — ${esc(tr(l.level))}${l.cert ? ` <span class="muted">· ${esc(l.cert)}</span>` : ""}</li>`).join("");
-    bind("skills").innerHTML = (data.skills || []).map((s) => `<span class="chip">${esc(s)}</span>`).join("");
+    set("experience", (data.experience || []).map(expItem).join(""));
+    set("education", (data.education || []).map((e) => `<li><div class="when">${esc(kuNum(e.year))}</div>
+      <h3>${esc(tr(e.degree))}</h3><div class="org">${esc(tr(e.org))}${e.place ? " · " + esc(tr(e.place)) : ""}</div><p>${esc(tr(e.details))}</p></li>`).join(""));
+    set("service", (data.service || []).map((s) => `<li><b>${esc(tr(s.role))}</b> — ${esc(tr(s.org))} <span class="muted">(${esc(kuNum(s.period))})</span></li>`).join(""));
+    set("languages", (data.languages || []).map((l) => `<li><b>${esc(tr(l.name))}</b> — ${esc(tr(l.level))}${l.cert ? ` <span class="muted">· ${esc(l.cert)}</span>` : ""}</li>`).join(""));
+    set("skills", (data.skills || []).map((s) => `<span class="chip">${esc(s)}</span>`).join(""));
   }
 
   // ---------------------------------------------------------------- certificates
   const C_GROUPS = [["award", "fa-solid fa-trophy"], ["training", "fa-solid fa-chalkboard-user"], ["language", "fa-solid fa-language"], ["online", "fa-solid fa-laptop"], ["volunteer", "fa-solid fa-hand-holding-heart"]];
   const openGroups = new Set();
+  const certCard = (c) => `<div class="cert"><div class="ic"><i class="${/\.(jpe?g|png|webp)$/i.test(c.file || "") ? "fa-regular fa-image" : c.file ? "fa-regular fa-file-pdf" : "fa-solid fa-award"}"></i></div>
+          <div><div class="t">${esc(tr(c.title))}</div><div class="s">${esc(tr(c.issuer))}${c.issuer && c.date ? " · " : ""}${fmtDate(c.date)}</div>
+          ${c.note ? `<div class="s">${esc(tr(c.note))}</div>` : ""}
+          ${c.file && safeUrl(c.file) ? `<a class="v" href="${esc(c.file)}" target="_blank" rel="noopener">${esc(t("certs.view"))} →</a>` : ""}</div></div>`;
   function renderCerts() {
+    if (!bind("certificates")) return;
     bind("certificates").innerHTML = C_GROUPS.map(([g, icon]) => {
       const list = data.certificates.filter((c) => c.category === g).sort((a, b) => String(b.date).localeCompare(String(a.date)));
       if (!list.length) return "";
-      const collapsible = list.length > 6;
+      const collapsible = list.length > 12;
       const collapsed = collapsible && !openGroups.has(g);
       return `<div class="cert-group${collapsed ? " collapsed" : ""}"><h3><i class="${icon}"></i>${esc(t("certs." + g))}<span class="n">${kuNum(list.length)}</span></h3>
-        <div class="cert-grid">${list.map((c) => `<div class="cert"><div class="ic"><i class="${/\.(jpe?g|png|webp)$/i.test(c.file || "") ? "fa-regular fa-image" : c.file ? "fa-regular fa-file-pdf" : "fa-solid fa-award"}"></i></div>
-          <div><div class="t">${esc(tr(c.title))}</div><div class="s">${esc(tr(c.issuer))}${c.issuer && c.date ? " · " : ""}${fmtDate(c.date)}</div>
-          ${c.note ? `<div class="s">${esc(tr(c.note))}</div>` : ""}
-          ${c.file && safeUrl(c.file) ? `<a class="v" href="${esc(c.file)}" target="_blank" rel="noopener">${esc(t("certs.view"))} →</a>` : ""}</div></div>`).join("")}</div>
+        <div class="cert-grid">${list.map(certCard).join("")}</div>
         ${collapsible ? `<button class="btn more" data-group="${g}">${esc(t(collapsed ? "certs.showAll" : "certs.showLess"))}</button>` : ""}</div>`;
     }).join("");
   }
 
   function renderContact() {
+    bind("year").textContent = new Date().getFullYear();
+    bind("updated").textContent = fmtDate(data.meta && data.meta.updated);
+    if (!bind("contact")) return;
     const p = data.profile, items = [];
     const emails = [p.email, p.email2].filter(Boolean);
     if (emails.length) items.push(`<div class="c-item"><div class="lbl">${esc(t("contact.email"))}</div>${emails.map((e) => `<div class="val"><i class="fa-solid fa-envelope"></i><a href="mailto:${esc(e)}">${esc(e)}</a></div>`).join("")}</div>`);
@@ -315,12 +357,10 @@
       <div class="small qr-dl"><a href="img/qr.png" download="elham-yasin-qr.png">${esc(t("qr.png"))}</a> · <a href="img/qr.svg" download="elham-yasin-qr.svg">${esc(t("qr.svg"))}</a></div>
       <a class="btn cv-big" href="${esc(cvHref())}" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i>${esc(t("contact.cv"))}</a></div></div>`);
     bind("contact").innerHTML = items.join("");
-    bind("year").textContent = new Date().getFullYear();
-    bind("updated").textContent = fmtDate(data.meta && data.meta.updated);
   }
 
   function renderAll() {
-    applyStatic(); renderHero(); renderAbout(); renderResearch(); renderCharts(); renderPubTabs(); renderPubs();
+    applyStatic(); renderHero(); renderAbout(); renderResearch(); renderCharts(); renderPubTabs(); renderPubs(); renderHomePreviews();
     renderProjects(); renderTeaching(); renderExperience(); renderCerts(); renderContact(); showVisits();
   }
 
@@ -345,24 +385,38 @@
     if (e.target.closest(".nav a")) $(".nav").classList.remove("open");
   });
   let deb;
-  bind("pubSearch").addEventListener("input", (e) => { clearTimeout(deb); deb = setTimeout(() => { state.q = e.target.value; renderPubs(); }, 120); });
+  if (bind("pubSearch")) bind("pubSearch").addEventListener("input", (e) => { clearTimeout(deb); deb = setTimeout(() => { state.q = e.target.value; renderPubs(); }, 120); });
 
-  // ---------------------------------------------------------------- visit counter (counts every page open)
+  // ---------------------------------------------------------------- visit counter
+  // Counts one visit per browser session (opening the site again later counts again);
+  // moving between pages of the site in the same session only reads the number.
   let visitCount = null;
   function showVisits() {
     if (visitCount == null) return;
     const loc = { en: "en-US", tr: "tr-TR", ku: "ar-IQ" }[lang] || "en-US";
-    bind("visitCount").textContent = Number(visitCount).toLocaleString(loc);
+    const n = Number(visitCount).toLocaleString(loc);
+    bind("visitCount").textContent = n;
     bind("visits").hidden = false;
+    const hv = bind("visitsHero");
+    if (hv) { hv.innerHTML = `<i class="fa-regular fa-eye"></i> <b>${esc(n)}</b> ${esc(t("visitsLong"))}`; hv.hidden = false; }
   }
-  function countVisit() {
+  function getJSON(url) {
     const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
     const timer = setTimeout(() => ctrl && ctrl.abort(), 6000);
-    fetch("https://countapi.mileshilliard.com/api/v1/hit/elhamty-github-io-visits", { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
+    return fetch(url, { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((j) => { const v = Number(j && j.value); if (Number.isFinite(v)) { visitCount = v; showVisits(); } })
-      .catch(() => {})
+      .then((j) => { const v = Number(j && j.value); if (!Number.isFinite(v)) throw new Error("bad value"); return v; })
       .finally(() => clearTimeout(timer));
+  }
+  function countVisit() {
+    let counted = false;
+    try { counted = sessionStorage.getItem("visitCounted") === "1"; } catch (e) {}
+    const op = counted ? "get" : "hit";
+    const primary = `https://abacus.jasoncameron.dev/${op}/elhamty-github-io/visits`;
+    const backup = `https://countapi.mileshilliard.com/api/v1/${op}/elhamty-github-io-visits`;
+    getJSON(primary).catch(() => getJSON(backup))
+      .then((v) => { visitCount = v; try { sessionStorage.setItem("visitCounted", "1"); } catch (e) {} showVisits(); })
+      .catch(() => {});
   }
   countVisit();
 
@@ -370,5 +424,5 @@
   fetch("data/content.json?v=" + Date.now(), { cache: "no-store" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((d) => { data = d; renderAll(); })
-    .catch((err) => { bind("bio").textContent = "Could not load data/content.json (" + err.message + ")."; });
+    .catch((err) => { const el = $("main"); if (el) el.insertAdjacentHTML("afterbegin", `<p class="wrap empty">Could not load data/content.json (${esc(err.message)}).</p>`); });
 })();
