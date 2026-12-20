@@ -100,7 +100,23 @@
       } else throw e;
     }
   }
+  // Large photos (e.g. a book cover taken with a phone) are scaled down before upload.
+  function shrinkImage(file, maxSide) {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size < 350 * 1024) return Promise.resolve(file);
+    return new Promise((resolve) => {
+      const img = new Image(), url = URL.createObjectURL(file);
+      img.onload = () => {
+        const k = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        c.toBlob((b) => resolve(b && b.size < file.size ? new File([b], file.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" }) : file), "image/jpeg", 0.85);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+      img.src = url;
+    });
+  }
   async function uploadFile(file, folder, baseName) {
+    if (folder === "img/books") file = await shrinkImage(file, 900);
     const ext = (file.name.match(/\.[a-z0-9]+$/i) || [".bin"])[0].toLowerCase();
     let name = slug(baseName) + ext, p = folder + "/" + name, n = 2;
     while (await getFile(p)) { name = slug(baseName) + "-" + n++ + ext; p = folder + "/" + name; }
@@ -110,7 +126,7 @@
 
   // ------------------------------------------------------------------ paper pages (Google Scholar) + sitemap
   const PAGE_V = "20261220b";
-  const STATIC_PAGES = ["", "?lang=en", "?lang=tr", "?lang=ku", "publications.html", "citations.html", "projects.html", "teaching.html", "experience.html", "certificates.html", "cv.html"];
+  const STATIC_PAGES = ["", "?lang=en", "?lang=tr", "?lang=ku", "publications.html", "citations.html", "projects.html", "teaching.html", "experience.html", "certificates.html", "books.html", "cv.html"];
   async function putText(p, text, message) {
     const f = await getFile(p);
     if (f && f.content && textFromB64(f.content) === text) return false;
@@ -182,6 +198,17 @@
     ids: { title: "Academic IDs & profiles", icon: "fa-solid fa-id-card", label: (x) => [x.label, x.value],
       fields: [{ k: "type", t: "select", l: "Type", opts: [["orcid", "ORCID"], ["scholar", "Google Scholar"], ["scopus", "Scopus"], ["wos", "Web of Science"], ["researchgate", "ResearchGate"], ["academia", "Academia.edu"], ["linkedin", "LinkedIn"], ["yok", "YÖKSİS / YÖK Akademik"], ["trdizin", "TR Dizin"], ["pubmed", "PubMed"], ["openalex", "OpenAlex"], ["dergipark", "DergiPark"], ["university", "University profile"], ["other", "Other"]] },
         { k: "label", t: "text", l: "Label shown on the site", req: true }, { k: "value", t: "text", l: "ID / username" }, { k: "url", t: "text", l: "Link (optional)" }] },
+    books: { title: "My library (books)", icon: "fa-solid fa-book", folder: "img/books",
+      hint: "Books you have read. Each one appears as a spine on the wooden bookcase of the Library page; visitors click it to see the details and the cover. The spine colour follows the category unless you pick one.",
+      label: (x) => [x.title || "", [x.author, x.language, x.readYear].filter(Boolean).join(" · ")],
+      fields: [{ k: "title", t: "text", l: "Book title (as written on the book)", req: true }, { k: "subtitle", t: "text", l: "Subtitle (optional)" }, { k: "author", t: "text", l: "Author" },
+        { k: "language", t: "select", l: "Language you read it in", opts: [["en", "English"], ["tr", "Turkish"], ["ku", "Kurdish"], ["ar", "Arabic"], ["fa", "Persian"], ["other", "Other"]] },
+        { k: "category", t: "select", l: "Category", opts: [["novel", "Novel"], ["classics", "Classics"], ["poetry", "Poetry"], ["history", "History"], ["philosophy", "Philosophy"], ["psychology", "Psychology"], ["selfdev", "Self-development"], ["science", "Science"], ["tech", "Technology & AI"], ["biography", "Biography & memoir"], ["religion", "Religion & spirituality"], ["children", "Children & youth"], ["academic", "Academic"], ["other", "Other"]] },
+        { k: "cover", t: "file", l: "Cover image", accept: "image/*", help: "A photo or picture of the front cover (JPG/PNG). Without one, a vintage cover is drawn." },
+        { k: "readYear", t: "text", l: "Year you read it", help: "e.g. 2024" }, { k: "pages", t: "number", l: "Pages (optional)" },
+        { k: "rating", t: "select", l: "Your rating", opts: [["", "—"], ["5", "★★★★★"], ["4", "★★★★"], ["3", "★★★"], ["2", "★★"], ["1", "★"]] },
+        { k: "note", t: "i18n", area: true, l: "Your notes / what you liked (optional)" }, { k: "link", t: "text", l: "Link about the book (optional)", help: "Goodreads, publisher, Wikipedia…" },
+        { k: "color", t: "select", l: "Spine colour", opts: [["", "Automatic (by category)"], ["burgundy", "Burgundy"], ["forest", "Forest green"], ["navy", "Navy"], ["mustard", "Mustard"], ["teal", "Teal"], ["walnut", "Walnut brown"], ["plum", "Plum"], ["rust", "Rust"], ["olive", "Olive"], ["slate", "Slate"], ["cream", "Cream"], ["rose", "Rose"]] }] },
     materials: { title: "Course materials", icon: "fa-solid fa-folder-open", folder: "files/materials",
       hint: "Slides, lecture notes, assignments and lab sheets for your students. Pick the course, then upload a file (PDF, PPTX, DOCX, ZIP…) or paste a link (e.g. Google Drive).",
       label: (x) => [txt(x.title), [courseName(x.course), x.type, x.date].filter(Boolean).join(" · ")],
@@ -218,7 +245,7 @@
     const mk = (key, title, ic, n) => h("button", { class: current === key ? "on" : "", onclick: () => { current = key; editing = null; filter = ""; render(); } }, icon(ic), title, n != null ? h("span", { class: "n" }, n) : null);
     side.append(mk("news", S.news.title, S.news.icon, data.news.length), mk("certificates", S.certificates.title, S.certificates.icon, data.certificates.length),
       mk("publications", S.publications.title, S.publications.icon, data.publications.length), h("hr"));
-    ["teaching", "materials", "supervision", "projects", "datasets", "software", "experience", "education", "service", "research", "languages", "ids", "citationMetrics", "citationsByYear"].forEach((k) => side.append(mk(k, S[k].title, S[k].icon, (data[k] || []).length)));
+    ["books", "teaching", "materials", "supervision", "projects", "datasets", "software", "experience", "education", "service", "research", "languages", "ids", "citationMetrics", "citationsByYear"].forEach((k) => side.append(mk(k, S[k].title, S[k].icon, (data[k] || []).length)));
     side.append(h("hr"), mk("profile", "Profile, photo & contact", "fa-solid fa-user", null), mk("settings", "Connection settings", "fa-solid fa-gear", null));
   }
   function render() { sidebar(); const m = $main(); m.replaceChildren(); if (!data || current === "settings") return renderConnect(m); if (current === "profile") return renderProfile(m); editing ? renderForm(m) : renderList(m); }
@@ -388,7 +415,7 @@
         if (current === "certificates" || current === "publications") { if (!item.title) item.title = ""; }
         const arr = data[current];
         if (isNew) {
-          if (["news", "publications", "certificates", "teaching", "materials", "supervision", "datasets"].includes(current)) arr.unshift(item); else arr.push(item);
+          if (["news", "publications", "certificates", "teaching", "materials", "supervision", "datasets", "books"].includes(current)) arr.unshift(item); else arr.push(item);
         } else arr[editing.index] = item;
         if (announce && announce.checked) data.news.unshift(makeNews(current, item));
         await saveContent((isNew ? "Add to " : "Update ") + current + ": " + (txt(item.title) || txt(item.name) || txt(item.text) || "").slice(0, 60));

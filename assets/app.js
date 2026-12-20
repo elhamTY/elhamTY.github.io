@@ -50,7 +50,7 @@
     document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t(el.dataset.t)));
     document.querySelectorAll(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
     const nav = $(".nav");
-    const PAGES = ["publications", "citations", "projects", "teaching", "experience", "certificates"];
+    const PAGES = ["publications", "citations", "projects", "teaching", "experience", "certificates", "books"];
     const q = new URLSearchParams(location.search).has("lang") ? "?lang=" + lang : "";
     nav.innerHTML = ["about", "news", "research", ...PAGES, "contact"].map((k) => {
       const href = PAGES.includes(k) ? `${k}.html${q}` : (HOME ? `#${k}` : `index.html${q}#${k}`);
