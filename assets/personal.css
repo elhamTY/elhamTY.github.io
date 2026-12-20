@@ -209,6 +209,9 @@ html.lang-ku .cartouche,html.lang-ku .cartouche span{font-family:Calibri,Carlito
 .map-legend .route{display:inline-block;width:22px;height:0;border-top:2.5px dotted #7a4a24;margin-inline-end:6px;vertical-align:3px}
 .pin span{--c:#8e2f2a;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.25),transparent 55%),var(--c);box-shadow:0 3px 6px rgba(40,20,5,.45);border:2px solid #f4e8ce}
 .pin i{transform:rotate(45deg);color:#f4e8ce;font-size:.78rem}
+.pin-dot span{--c:#8e2f2a;display:block;width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid #f4e8ce;box-shadow:0 1px 4px rgba(40,20,5,.55);box-sizing:border-box;transition:transform .15s}
+.pin-dot.lived span{width:16px;height:16px;margin:-1px;border-width:3px}
+.pin-dot:hover span{transform:scale(1.4)}
 .leaflet-container{font-family:Cambria,Caladea,"Times New Roman",serif}
 #travel-map .leaflet-popup-content-wrapper,#travel-map .leaflet-popup-tip{background:#f8efd9;color:#3a2413;box-shadow:0 6px 18px rgba(60,35,10,.35);border:1px solid #c9b07f}
 #travel-map .leaflet-popup-content-wrapper{border-radius:4px}

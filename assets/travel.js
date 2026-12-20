@@ -72,13 +72,19 @@
     all.forEach((p, i) => {
       if (!places.includes(p)) return;
       const c = TYPES[p.type] || TYPES.visited;
-      const icon = L.divIcon({ className: "pin", html: `<span style="--c:${c}"><i class="fa-solid ${p.type === "lived" ? "fa-house" : p.type === "conference" ? "fa-microphone" : "fa-star"}"></i></span>`, iconSize: [30, 38], iconAnchor: [15, 36], popupAnchor: [0, -32] });
-      markers[i] = L.marker([+p.lat, +p.lng], { icon, title: p.city, alt: p.city }).bindPopup(popup(p, S)).addTo(layer);
+      const big = L.divIcon({ className: "pin", html: `<span style="--c:${c}"><i class="fa-solid ${p.type === "lived" ? "fa-house" : p.type === "conference" ? "fa-microphone" : "fa-star"}"></i></span>`, iconSize: [30, 38], iconAnchor: [15, 36], popupAnchor: [0, -32] });
+      const small = L.divIcon({ className: "pin-dot" + (p.type === "lived" ? " lived" : ""), html: `<span style="--c:${c}"></span>`, iconSize: [14, 14], iconAnchor: [7, 7], popupAnchor: [0, -6] });
+      const mk = L.marker([+p.lat, +p.lng], { icon: small, title: p.city, alt: p.city, riseOnHover: true }).bindPopup(popup(p, S)).addTo(layer);
+      mk._icons = { big, small };
+      markers[i] = mk;
     });
     const pts = places.map((p) => [+p.lat, +p.lng]);
     if (pts.length > 1) map.fitBounds(pts, { paddingTopLeft: [70, 90], paddingBottomRight: [110, 60], maxZoom: 6 });
     else if (pts.length === 1) map.setView(pts[0], 6);
     el.addEventListener("click", () => map.scrollWheelZoom.enable(), { once: true });
+    // small dots when zoomed out (many places close together), full pins when zoomed in
+    const sizeIcons = () => { const z = map.getZoom(); markers.forEach((m) => m && m.setIcon(z >= 6 ? m._icons.big : m._icons.small)); };
+    map.on("zoomend", sizeIcons); sizeIcons();
   }
 
   document.addEventListener("click", (e) => {
