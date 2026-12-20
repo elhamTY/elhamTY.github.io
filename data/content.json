@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "siteTitle": "Dr. Elham Tahsin Yasin – Academic Profile"
  },
  "profile": {
@@ -83,7 +83,8 @@
     "tr": "Bilgi güvenliği",
     "ku": "ئاسایشی زانیاری"
    }
-  ]
+  ],
+  "goatcounter": "elhamty"
  },
  "ids": [
   {
@@ -3171,7 +3172,7 @@
    "city": "Adana",
    "country": "Türkiye",
    "countryCode": "TR",
-   "lat": 37.0,
+   "lat": 37,
    "lng": 35.3213,
    "type": "visited",
    "when": "",
