@@ -2,7 +2,10 @@
    conferences, with a list grouped by country. */
 (function () {
   "use strict";
-  const TYPES = { lived: "#467e5d", visited: "#b5555a", conference: "#c58b2b" };
+  const TYPES = { lived: "#3f5f3a", visited: "#8e2f2a", conference: "#a87420" };
+  const isDate = (v) => /^\d{4}(-\d{2}(-\d{2})?)?$/.test(String(v || "").trim());
+  const whenText = (v, S) => (isDate(v) ? S.fmtDate(String(v).trim()) : S.kuNum(v || ""));
+  const datesOf = (p) => [p.when, ...String(p.also || "").split(/[,;]\s*/)].map((x) => String(x || "").trim()).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x));
   const flag = (cc) => (/^[A-Za-z]{2}$/.test(cc || "") ? String.fromCodePoint(...[...cc.toUpperCase()].map((c) => 127397 + c.charCodeAt(0))) : "📍");
   let map = null, layer = null, markers = [], filter = "all";
 
@@ -15,10 +18,13 @@
     const t = S.t, esc = S.esc, note = S.tr(p.note);
     return `<div class="tp">${p.photo && S.safeUrl(p.photo) ? `<img src="${esc(p.photo)}" alt="">` : ""}
       <b>${esc(p.city)}</b><span>${flag(p.countryCode)} ${esc(countryName(p, S.lang))}</span>
-      <span class="tp-type" style="--c:${TYPES[p.type] || TYPES.visited}">${esc(t("travel.type." + (TYPES[p.type] ? p.type : "visited")))}${p.when ? " · " + esc(S.kuNum(p.when)) : ""}</span>
+      <span class="tp-type" style="--c:${TYPES[p.type] || TYPES.visited}">${esc(t("travel.type." + (TYPES[p.type] ? p.type : "visited")))}${p.when ? " · " + esc(whenText(p.when, S)) : ""}</span>
       ${note ? `<p>${esc(note)}</p>` : ""}</div>`;
   }
 
+  const COMPASS = `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="rgba(244,232,206,.85)" stroke="#6b4a2f" stroke-width="1.5"/><circle cx="50" cy="50" r="38" fill="none" stroke="#6b4a2f" stroke-width=".8" stroke-dasharray="2 3"/>
+    <path d="M50 6 L56 50 L50 94 L44 50 Z" fill="#6b4a2f"/><path d="M50 6 L56 50 L50 50 Z" fill="#8e2f2a"/><path d="M6 50 L50 44 L94 50 L50 56 Z" fill="#a08257"/>
+    <circle cx="50" cy="50" r="4" fill="#f4e8ce" stroke="#6b4a2f"/><text x="50" y="4" text-anchor="middle" font-size="9" font-family="Cambria,serif" fill="#3a2413" dy="7">N</text></svg>`;
   function render() {
     const S = window.SITE, box = document.querySelector('[data-bind="travel"]');
     if (!S || !box || !S.data) return;
@@ -33,12 +39,15 @@
       <div class="co-stats"><div class="stat"><b>${esc(k(all.length))}</b><span>${esc(t("travel.cities"))}</span></div>
         <div class="stat"><b>${esc(k(Object.keys(countries).length))}</b><span>${esc(t("travel.countries"))}</span></div></div>
       <div class="chips-row" style="margin:0 0 14px">${chip("all", t("travel.all"))}${Object.keys(TYPES).filter(cnt).map((ty) => chip(ty, t("travel.type." + ty), cnt(ty))).join("")}</div>
-      <div class="map-frame"><div id="travel-map" role="region" aria-label="${esc(t("travel.mapLabel"))}"></div></div>
+      <div class="map-frame"><div id="travel-map" role="region" aria-label="${esc(t("travel.mapLabel"))}"></div>
+        <div class="compass" aria-hidden="true">${COMPASS}</div>
+        <div class="cartouche" aria-hidden="true"><b>${esc(t("travel.cartouche"))}</b><span>${esc(k(all.length))} ${esc(t("travel.cities"))} · ${esc(k(Object.keys(countries).length))} ${esc(t("travel.countries"))}</span></div>
+        <div class="map-legend">${Object.keys(TYPES).map((ty) => `<span><i class="dot" style="background:${TYPES[ty]}"></i>${esc(t("travel.type." + ty))}</span>`).join("")}<span><i class="route"></i>${esc(t("travel.journey"))}</span></div></div>
       ${!all.length ? `<p class="lib-empty">${esc(t("travel.empty"))}</p>` : ""}
       <h2 class="mt">${esc(t("travel.byCountry"))}</h2>
       <div class="countries">${Object.entries(countries).sort((a, b) => b[1].length - a[1].length || countryName(a[1][0], S.lang).localeCompare(countryName(b[1][0], S.lang))).map(([cc, list]) =>
         `<div class="country"><h3><span class="fl">${flag(list[0].countryCode)}</span>${esc(countryName(list[0], S.lang))} <span class="muted small">${esc(k(list.length))}</span></h3>
-        <div class="city-chips">${list.map((p) => `<button class="city" data-city="${all.indexOf(p)}"><i class="dot" style="background:${TYPES[p.type] || TYPES.visited}"></i>${esc(p.city)}</button>`).join("")}</div></div>`).join("")}</div>`;
+        <div class="city-chips">${list.map((p) => `<button class="city" data-city="${all.indexOf(p)}"><i class="dot" style="background:${TYPES[p.type] || TYPES.visited}"></i>${esc(p.city)}${p.when ? `<small>${esc(whenText(p.when, S))}</small>` : ""}</button>`).join("")}</div></div>`).join("")}</div>`;
     drawMap(places, all, S);
   }
 
@@ -48,14 +57,22 @@
     if (map) { map.remove(); map = null; }
     map = L.map(el, { scrollWheelZoom: false, worldCopyJump: true, zoomControl: true }).setView([38, 35], 4);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 18, className: "vintage-tiles", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(map);
     layer = L.layerGroup().addTo(map);
+    // journeys: places visited within a few days of each other are joined by a dotted line, like an old travel map
+    const stops = [];
+    all.forEach((p) => { if (places.includes(p)) datesOf(p).forEach((d) => stops.push({ d, t: Date.parse(d), p })); });
+    stops.sort((a, b) => a.t - b.t);
+    for (let i = 1; i < stops.length; i++) {
+      const a = stops[i - 1], b = stops[i];
+      if (a.p !== b.p && b.t - a.t <= 10 * 864e5) L.polyline([[+a.p.lat, +a.p.lng], [+b.p.lat, +b.p.lng]], { color: "#7a4a24", weight: 2.2, opacity: 0.75, dashArray: "2 7", lineCap: "round", interactive: false }).addTo(layer);
+    }
     markers = [];
     all.forEach((p, i) => {
       if (!places.includes(p)) return;
       const c = TYPES[p.type] || TYPES.visited;
-      const icon = L.divIcon({ className: "pin", html: `<span style="--c:${c}"><i class="fa-solid ${p.type === "lived" ? "fa-house" : p.type === "conference" ? "fa-microphone" : "fa-location-dot"}"></i></span>`, iconSize: [30, 38], iconAnchor: [15, 36], popupAnchor: [0, -32] });
+      const icon = L.divIcon({ className: "pin", html: `<span style="--c:${c}"><i class="fa-solid ${p.type === "lived" ? "fa-house" : p.type === "conference" ? "fa-microphone" : "fa-star"}"></i></span>`, iconSize: [30, 38], iconAnchor: [15, 36], popupAnchor: [0, -32] });
       markers[i] = L.marker([+p.lat, +p.lng], { icon, title: p.city, alt: p.city }).bindPopup(popup(p, S)).addTo(layer);
     });
     const pts = places.map((p) => [+p.lat, +p.lng]);

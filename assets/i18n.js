@@ -50,7 +50,7 @@ window.I18N = {
     co: { people: "co-authors", countries: "countries", institutions: "institutions", netLabel: "Network of co-authors", hint: "Drag, zoom and click a person.", byCountry: "By country",
       unknown: "Country not added yet", all: "All co-authors", search: "Search name or university", paper: "joint publication", papers: "joint publications", pick: "Click a person in the network to see their details and our joint publications.",
       profile: "Profile", together: "joint publications", from: "University from" },
-    travel: { cities: "cities", countries: "countries", all: "All", mapLabel: "Map of places I have been", byCountry: "By country", empty: "The places I have visited will appear here soon.",
+    travel: { cartouche: "My travels", journey: "Journey", cities: "cities", countries: "countries", all: "All", mapLabel: "Map of places I have been", byCountry: "By country", empty: "The places I have visited will appear here soon.",
       type: { lived: "Lived / studied", visited: "Visited", conference: "Conference" } },
     visits: "Visits", updated: "Last updated", top: "Back to top", menu: "Menu"
   },
@@ -104,7 +104,7 @@ window.I18N = {
     co: { people: "ortak yazar", countries: "ülke", institutions: "kurum", netLabel: "Ortak yazar ağı", hint: "Sürükleyin, yakınlaştırın ve bir kişiye tıklayın.", byCountry: "Ülkelere göre",
       unknown: "Ülke henüz eklenmedi", all: "Tüm ortak yazarlar", search: "İsim veya üniversite ara", paper: "ortak yayın", papers: "ortak yayın", pick: "Ayrıntıları ve ortak yayınlarımızı görmek için ağdaki bir kişiye tıklayın.",
       profile: "Profil", together: "ortak yayın", from: "Üniversite bilgisi:" },
-    travel: { cities: "şehir", countries: "ülke", all: "Tümü", mapLabel: "Bulunduğum yerlerin haritası", byCountry: "Ülkelere göre", empty: "Gezdiğim yerler yakında burada olacak.",
+    travel: { cartouche: "Seyahatlerim", journey: "Yolculuk", cities: "şehir", countries: "ülke", all: "Tümü", mapLabel: "Bulunduğum yerlerin haritası", byCountry: "Ülkelere göre", empty: "Gezdiğim yerler yakında burada olacak.",
       type: { lived: "Yaşadım / okudum", visited: "Gezdim", conference: "Konferans" } },
     visits: "Ziyaret", updated: "Son güncelleme", top: "Yukarı", menu: "Menü"
   },
@@ -158,7 +158,7 @@ window.I18N = {
     co: { people: "هاوبەشە نووسەر", countries: "وڵات", institutions: "دامەزراوە", netLabel: "تۆڕی هاوبەشە نووسەران", hint: "ڕایبکێشە، گەورەی بکە و کرتە لە کەسێک بکە.", byCountry: "بەپێی وڵات",
       unknown: "وڵات هێشتا زیاد نەکراوە", all: "هەموو هاوبەشە نووسەران", search: "گەڕان بە ناو یان زانکۆ", paper: "بڵاوکراوەی هاوبەش", papers: "بڵاوکراوەی هاوبەش", pick: "کرتە لە کەسێک بکە لە تۆڕەکەدا بۆ بینینی زانیارییەکانی و بڵاوکراوە هاوبەشەکانمان.",
       profile: "پرۆفایل", together: "بڵاوکراوەی هاوبەش", from: "زانیاری زانکۆ لە" },
-    travel: { cities: "شار", countries: "وڵات", all: "هەموو", mapLabel: "نەخشەی ئەو شوێنانەی بووم", byCountry: "بەپێی وڵات", empty: "ئەو شوێنانەی سەردانم کردوون بەم زووانە لێرە دەبن.",
+    travel: { cartouche: "گەشتەکانم", journey: "گەشت", cities: "شار", countries: "وڵات", all: "هەموو", mapLabel: "نەخشەی ئەو شوێنانەی بووم", byCountry: "بەپێی وڵات", empty: "ئەو شوێنانەی سەردانم کردوون بەم زووانە لێرە دەبن.",
       type: { lived: "ژیام / خوێندم", visited: "سەردانم کرد", conference: "کۆنفرانس" } },
     visits: "سەردان", updated: "دوایین نوێکردنەوە", top: "بۆ سەرەوە", menu: "لیست"
   }

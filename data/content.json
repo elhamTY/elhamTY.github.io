@@ -2589,7 +2589,8 @@
     "tr": "",
     "ku": ""
    },
-   "photo": ""
+   "photo": "",
+   "also": ""
   },
   {
    "city": "Van",
@@ -2598,13 +2599,14 @@
    "lat": 38.5012,
    "lng": 43.3729,
    "type": "lived",
-   "when": "",
+   "when": "2015-09-15",
    "note": {
     "en": "M.Sc., Van Yüzüncü Yıl University",
     "tr": "",
     "ku": ""
    },
-   "photo": ""
+   "photo": "",
+   "also": ""
   },
   {
    "city": "Konya",
@@ -2613,13 +2615,14 @@
    "lat": 37.8746,
    "lng": 32.4932,
    "type": "lived",
-   "when": "",
+   "when": "2022-07-28",
    "note": {
-    "en": "Ph.D., Selçuk University",
-    "tr": "",
-    "ku": ""
+    "en": "Ph.D., Selçuk University · first visit in June 2009",
+    "tr": "Doktora, Selçuk Üniversitesi · ilk ziyaret Haziran 2009",
+    "ku": "دکتۆرا، زانکۆی سەلجوق · یەکەم سەردان حوزەیرانی ٢٠٠٩"
    },
-   "photo": ""
+   "photo": "",
+   "also": "2009-06-23"
   },
   {
    "city": "Sinop",
@@ -2628,13 +2631,14 @@
    "lat": 42.0231,
    "lng": 35.1531,
    "type": "lived",
-   "when": "2026",
+   "when": "2026-08-11",
    "note": {
-    "en": "Sinop University",
-    "tr": "",
-    "ku": ""
+    "en": "Sinop University (since August 2026)",
+    "tr": "Sinop Üniversitesi (Ağustos 2026’dan beri)",
+    "ku": "زانکۆی سینۆپ (لە ئابی ٢٠٢٦ەوە)"
    },
-   "photo": ""
+   "photo": "",
+   "also": ""
   },
   {
    "city": "Bucharest",
@@ -2643,13 +2647,174 @@
    "lat": 44.4268,
    "lng": 26.1025,
    "type": "lived",
-   "when": "2025–2026",
+   "when": "2025-09-27",
    "note": {
     "en": "Erasmus+ exchange, University Politehnica of Bucharest",
     "tr": "",
     "ku": ""
    },
-   "photo": ""
+   "photo": "",
+   "also": ""
+  },
+  {
+   "city": "Cologne",
+   "country": "Germany",
+   "countryCode": "DE",
+   "lat": 50.9375,
+   "lng": 6.9603,
+   "type": "visited",
+   "when": "2025-10-15",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": "",
+   "also": ""
+  },
+  {
+   "city": "Prague",
+   "country": "Czech Republic",
+   "countryCode": "CZ",
+   "lat": 50.0755,
+   "lng": 14.4378,
+   "type": "visited",
+   "when": "2025-10-14",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": "",
+   "also": ""
+  },
+  {
+   "city": "Vienna",
+   "country": "Austria",
+   "countryCode": "AT",
+   "lat": 48.2082,
+   "lng": 16.3738,
+   "type": "visited",
+   "when": "2025-10-13",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": "",
+   "also": ""
+  },
+  {
+   "city": "Budapest",
+   "country": "Hungary",
+   "countryCode": "HU",
+   "lat": 47.4979,
+   "lng": 19.0402,
+   "type": "visited",
+   "when": "2025-10-12",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": "",
+   "also": ""
+  },
+  {
+   "city": "Antalya",
+   "country": "Türkiye",
+   "countryCode": "TR",
+   "lat": 36.8969,
+   "lng": 30.7133,
+   "type": "visited",
+   "when": "2022-08-03",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": "",
+   "also": ""
+  },
+  {
+   "city": "Alanya",
+   "country": "Türkiye",
+   "countryCode": "TR",
+   "lat": 36.5444,
+   "lng": 31.9954,
+   "type": "visited",
+   "when": "2022-08-02",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": "",
+   "also": ""
+  },
+  {
+   "city": "Istanbul",
+   "country": "Türkiye",
+   "countryCode": "TR",
+   "lat": 41.0082,
+   "lng": 28.9784,
+   "type": "visited",
+   "when": "2009-06-25",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": "",
+   "also": ""
+  },
+  {
+   "city": "Bursa",
+   "country": "Türkiye",
+   "countryCode": "TR",
+   "lat": 40.1885,
+   "lng": 29.061,
+   "type": "visited",
+   "when": "2009-06-24",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": "",
+   "also": ""
+  },
+  {
+   "city": "Gaziantep",
+   "country": "Türkiye",
+   "countryCode": "TR",
+   "lat": 37.0662,
+   "lng": 37.3833,
+   "type": "visited",
+   "when": "2009-06-21",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": "",
+   "also": ""
+  },
+  {
+   "city": "Şanlıurfa",
+   "country": "Türkiye",
+   "countryCode": "TR",
+   "lat": 37.1591,
+   "lng": 38.7969,
+   "type": "visited",
+   "when": "2009-06-20",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": "",
+   "also": ""
   }
  ]
 }

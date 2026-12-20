@@ -226,7 +226,8 @@
       label: (x) => [x.city || "", [x.country, x.type, x.when].filter(Boolean).join(" · ")],
       fields: [{ k: "city", t: "text", l: "City", req: true }, { k: "country", t: "text", l: "Country" },
         { k: "type", t: "select", l: "Type", opts: [["visited", "Visited"], ["lived", "Lived / studied / worked"], ["conference", "Conference"]] },
-        { k: "when", t: "text", l: "When (optional)", help: "e.g. 2019, or 2022–2026" },
+        { k: "when", t: "text", l: "Date (optional)", help: "e.g. 2025-10-14, 2019-06 or 2019. Full dates let the map join places of the same trip with a dotted line." },
+        { k: "also", t: "text", l: "Other visit dates (optional)", help: "If you went more than once, e.g. 2009-06-23; 2018-04-02" },
         { k: "lat", t: "text", l: "Latitude" }, { k: "lng", t: "text", l: "Longitude" }, { k: "countryCode", t: "text", l: "Country code (2 letters, for the flag)" },
         { k: "note", t: "i18n", area: true, l: "Note (optional)" }, { k: "photo", t: "file", l: "Photo (optional)", accept: "image/*" }],
       extra: (form) => {
