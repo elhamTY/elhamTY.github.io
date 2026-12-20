@@ -47,8 +47,8 @@
     const el = document.getElementById("travel-map");
     if (map) { map.remove(); map = null; }
     map = L.map(el, { scrollWheelZoom: false, worldCopyJump: true, zoomControl: true }).setView([38, 35], 4);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-      subdomains: "abcd", maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(map);
     layer = L.layerGroup().addTo(map);
     markers = [];
