@@ -622,6 +622,366 @@
     "ku": "زانکۆی سینۆپ"
    },
    "id": "c-computer-hardware"
+  },
+  {
+   "code": "IT202",
+   "name": {
+    "en": "Data Structures and Algorithms",
+    "tr": "Veri Yapıları ve Algoritmalar",
+    "ku": "پێکهاتەی داتا و ئەلگۆریتمەکان"
+   },
+   "nameOrig": "Data Structures and Algorithms",
+   "semester": {
+    "en": "2020–2021 and 2021–2022, 1st semester",
+    "tr": "2020–2021 ve 2021–2022, Güz dönemi",
+    "ku": "وەرزی یەکەم، ٢٠٢٠–٢٠٢١ و ٢٠٢١–٢٠٢٢"
+   },
+   "department": {
+    "en": "Information Technology",
+    "tr": "Bilişim Teknolojisi",
+    "ku": "تەکنەلۆژیای زانیاری"
+   },
+   "year": {
+    "en": "1st year",
+    "tr": "1. sınıf",
+    "ku": "قۆناغی ١"
+   },
+   "org": {
+    "en": "Noble Private Institute, Erbil",
+    "tr": "Noble Özel Enstitüsü, Erbil",
+    "ku": "پەیمانگای تایبەتی نۆبڵ، هەولێر"
+   },
+   "id": "c-it202"
+  },
+  {
+   "code": "NBL202",
+   "name": {
+    "en": "Computer Skills (for other departments)",
+    "tr": "Bilgisayar Becerileri (diğer bölümler için)",
+    "ku": "تواناکانی کۆمپیوتەر (بۆ بەشەکانی تر)"
+   },
+   "nameOrig": "Computer Skills (for other departments)",
+   "semester": {
+    "en": "2020–2021 and 2021–2022, 1st semester",
+    "tr": "2020–2021 ve 2021–2022, Güz dönemi",
+    "ku": "وەرزی یەکەم، ٢٠٢٠–٢٠٢١ و ٢٠٢١–٢٠٢٢"
+   },
+   "department": {
+    "en": "Other departments",
+    "tr": "Diğer bölümler",
+    "ku": "بەشەکانی تر"
+   },
+   "year": {
+    "en": "1st year",
+    "tr": "1. sınıf",
+    "ku": "قۆناغی ١"
+   },
+   "org": {
+    "en": "Noble Private Institute, Erbil",
+    "tr": "Noble Özel Enstitüsü, Erbil",
+    "ku": "پەیمانگای تایبەتی نۆبڵ، هەولێر"
+   },
+   "id": "c-nbl202"
+  },
+  {
+   "code": "IT201",
+   "name": {
+    "en": "Operating Systems",
+    "tr": "İşletim Sistemleri",
+    "ku": "سیستەمی کارپێکردن"
+   },
+   "nameOrig": "Operating Systems",
+   "semester": {
+    "en": "2020–2021 and 2021–2022, 2nd semester",
+    "tr": "2020–2021 ve 2021–2022, Bahar dönemi",
+    "ku": "وەرزی دووەم، ٢٠٢٠–٢٠٢١ و ٢٠٢١–٢٠٢٢"
+   },
+   "department": {
+    "en": "Information Technology",
+    "tr": "Bilişim Teknolojisi",
+    "ku": "تەکنەلۆژیای زانیاری"
+   },
+   "year": {
+    "en": "1st year",
+    "tr": "1. sınıf",
+    "ku": "قۆناغی ١"
+   },
+   "org": {
+    "en": "Noble Private Institute, Erbil",
+    "tr": "Noble Özel Enstitüsü, Erbil",
+    "ku": "پەیمانگای تایبەتی نۆبڵ، هەولێر"
+   },
+   "id": "c-it201"
+  },
+  {
+   "code": "IT204",
+   "name": {
+    "en": "Computer Applications",
+    "tr": "Bilgisayar Uygulamaları",
+    "ku": "بەکارهێنانەکانی کۆمپیوتەر"
+   },
+   "nameOrig": "Computer Applications",
+   "semester": {
+    "en": "2020–2021 and 2021–2022, 2nd semester",
+    "tr": "2020–2021 ve 2021–2022, Bahar dönemi",
+    "ku": "وەرزی دووەم، ٢٠٢٠–٢٠٢١ و ٢٠٢١–٢٠٢٢"
+   },
+   "department": {
+    "en": "Information Technology",
+    "tr": "Bilişim Teknolojisi",
+    "ku": "تەکنەلۆژیای زانیاری"
+   },
+   "year": {
+    "en": "1st year",
+    "tr": "1. sınıf",
+    "ku": "قۆناغی ١"
+   },
+   "org": {
+    "en": "Noble Private Institute, Erbil",
+    "tr": "Noble Özel Enstitüsü, Erbil",
+    "ku": "پەیمانگای تایبەتی نۆبڵ، هەولێر"
+   },
+   "id": "c-it204"
+  },
+  {
+   "code": "IT305",
+   "name": {
+    "en": "Web Design",
+    "tr": "Web Tasarımı",
+    "ku": "دیزاینی ماڵپەڕ"
+   },
+   "nameOrig": "Web Design",
+   "semester": {
+    "en": "2020–2021 and 2021–2022, 1st semester",
+    "tr": "2020–2021 ve 2021–2022, Güz dönemi",
+    "ku": "وەرزی یەکەم، ٢٠٢٠–٢٠٢١ و ٢٠٢١–٢٠٢٢"
+   },
+   "department": {
+    "en": "Information Technology",
+    "tr": "Bilişim Teknolojisi",
+    "ku": "تەکنەلۆژیای زانیاری"
+   },
+   "year": {
+    "en": "2nd year",
+    "tr": "2. sınıf",
+    "ku": "قۆناغی ٢"
+   },
+   "org": {
+    "en": "Noble Private Institute, Erbil",
+    "tr": "Noble Özel Enstitüsü, Erbil",
+    "ku": "پەیمانگای تایبەتی نۆبڵ، هەولێر"
+   },
+   "id": "c-it305"
+  },
+  {
+   "code": "IT401",
+   "name": {
+    "en": "Information Security",
+    "tr": "Bilgi Güvenliği",
+    "ku": "ئاسایشی زانیاری"
+   },
+   "nameOrig": "Information Security",
+   "semester": {
+    "en": "2020–2021 and 2021–2022, 2nd semester",
+    "tr": "2020–2021 ve 2021–2022, Bahar dönemi",
+    "ku": "وەرزی دووەم، ٢٠٢٠–٢٠٢١ و ٢٠٢١–٢٠٢٢"
+   },
+   "department": {
+    "en": "Information Technology",
+    "tr": "Bilişim Teknolojisi",
+    "ku": "تەکنەلۆژیای زانیاری"
+   },
+   "year": {
+    "en": "2nd year",
+    "tr": "2. sınıf",
+    "ku": "قۆناغی ٢"
+   },
+   "org": {
+    "en": "Noble Private Institute, Erbil",
+    "tr": "Noble Özel Enstitüsü, Erbil",
+    "ku": "پەیمانگای تایبەتی نۆبڵ، هەولێر"
+   },
+   "id": "c-it401"
+  },
+  {
+   "code": "IT402",
+   "name": {
+    "en": "Multimedia Processing",
+    "tr": "Çoklu Ortam İşleme",
+    "ku": "پرۆسێسکردنی مەڵتیمیدیا"
+   },
+   "nameOrig": "Multimedia Processing",
+   "semester": {
+    "en": "2020–2021 and 2021–2022, 2nd semester",
+    "tr": "2020–2021 ve 2021–2022, Bahar dönemi",
+    "ku": "وەرزی دووەم، ٢٠٢٠–٢٠٢١ و ٢٠٢١–٢٠٢٢"
+   },
+   "department": {
+    "en": "Information Technology",
+    "tr": "Bilişim Teknolojisi",
+    "ku": "تەکنەلۆژیای زانیاری"
+   },
+   "year": {
+    "en": "2nd year",
+    "tr": "2. sınıf",
+    "ku": "قۆناغی ٢"
+   },
+   "org": {
+    "en": "Noble Private Institute, Erbil",
+    "tr": "Noble Özel Enstitüsü, Erbil",
+    "ku": "پەیمانگای تایبەتی نۆبڵ، هەولێر"
+   },
+   "id": "c-it402"
+  },
+  {
+   "code": "NBL431",
+   "name": {
+    "en": "Internship",
+    "tr": "Staj",
+    "ku": "ڕاهێنانی کار"
+   },
+   "nameOrig": "Internship",
+   "semester": {
+    "en": "2020–2021 and 2021–2022, 2nd semester",
+    "tr": "2020–2021 ve 2021–2022, Bahar dönemi",
+    "ku": "وەرزی دووەم، ٢٠٢٠–٢٠٢١ و ٢٠٢١–٢٠٢٢"
+   },
+   "department": {
+    "en": "Information Technology",
+    "tr": "Bilişim Teknolojisi",
+    "ku": "تەکنەلۆژیای زانیاری"
+   },
+   "year": {
+    "en": "2nd year",
+    "tr": "2. sınıf",
+    "ku": "قۆناغی ٢"
+   },
+   "org": {
+    "en": "Noble Private Institute, Erbil",
+    "tr": "Noble Özel Enstitüsü, Erbil",
+    "ku": "پەیمانگای تایبەتی نۆبڵ، هەولێر"
+   },
+   "id": "c-nbl431"
+  },
+  {
+   "code": "NBL432",
+   "name": {
+    "en": "Final Project",
+    "tr": "Bitirme Projesi",
+    "ku": "پرۆژەی دەرچوون"
+   },
+   "nameOrig": "Final Project",
+   "semester": {
+    "en": "2020–2021 and 2021–2022, 2nd semester",
+    "tr": "2020–2021 ve 2021–2022, Bahar dönemi",
+    "ku": "وەرزی دووەم، ٢٠٢٠–٢٠٢١ و ٢٠٢١–٢٠٢٢"
+   },
+   "department": {
+    "en": "Information Technology",
+    "tr": "Bilişim Teknolojisi",
+    "ku": "تەکنەلۆژیای زانیاری"
+   },
+   "year": {
+    "en": "2nd year",
+    "tr": "2. sınıf",
+    "ku": "قۆناغی ٢"
+   },
+   "org": {
+    "en": "Noble Private Institute, Erbil",
+    "tr": "Noble Özel Enstitüsü, Erbil",
+    "ku": "پەیمانگای تایبەتی نۆبڵ، هەولێر"
+   },
+   "id": "c-nbl432"
+  },
+  {
+   "code": "",
+   "name": {
+    "en": "Cryptography",
+    "tr": "Kriptografi",
+    "ku": "کریپتۆگرافی"
+   },
+   "nameOrig": "Cryptography",
+   "semester": {
+    "en": "2019–2020, 2nd semester",
+    "tr": "2019–2020, Bahar dönemi",
+    "ku": "وەرزی دووەم، ٢٠١٩–٢٠٢٠"
+   },
+   "department": {
+    "en": "Information Technology",
+    "tr": "Bilişim Teknolojisi",
+    "ku": "تەکنەلۆژیای زانیاری"
+   },
+   "year": {
+    "en": "3rd year",
+    "tr": "3. sınıf",
+    "ku": "قۆناغی ٣"
+   },
+   "org": {
+    "en": "Lebanese French University, Erbil",
+    "tr": "Lübnan Fransız Üniversitesi, Erbil",
+    "ku": "زانکۆی لوبنانی فەرەنسی، هەولێر"
+   },
+   "id": "c-lfu-crypto"
+  },
+  {
+   "code": "",
+   "name": {
+    "en": "Microsoft Office and Computer Applications",
+    "tr": "Microsoft Office ve Bilgisayar Uygulamaları",
+    "ku": "مایکرۆسۆفت ئۆفیس و بەکارهێنانەکانی کۆمپیوتەر"
+   },
+   "nameOrig": "Microsoft Office and Computer Applications",
+   "semester": {
+    "en": "2019–2020, 2nd semester",
+    "tr": "2019–2020, Bahar dönemi",
+    "ku": "وەرزی دووەم، ٢٠١٩–٢٠٢٠"
+   },
+   "department": {
+    "en": "Tourism Administration",
+    "tr": "Turizm İşletmeciliği",
+    "ku": "بەڕێوەبردنی گەشتیاری"
+   },
+   "year": {
+    "en": "2nd year",
+    "tr": "2. sınıf",
+    "ku": "قۆناغی ٢"
+   },
+   "org": {
+    "en": "Lebanese French University, Erbil",
+    "tr": "Lübnan Fransız Üniversitesi, Erbil",
+    "ku": "زانکۆی لوبنانی فەرەنسی، هەولێر"
+   },
+   "id": "c-lfu-msoffice"
+  },
+  {
+   "code": "LFU112CS",
+   "name": {
+    "en": "Computer Skills II",
+    "tr": "Bilgisayar Becerileri II",
+    "ku": "تواناکانی کۆمپیوتەر ٢"
+   },
+   "nameOrig": "Computer Skills II",
+   "semester": {
+    "en": "2019–2020, 2nd semester",
+    "tr": "2019–2020, Bahar dönemi",
+    "ku": "وەرزی دووەم، ٢٠١٩–٢٠٢٠"
+   },
+   "department": {
+    "en": "Marketing",
+    "tr": "Pazarlama",
+    "ku": "بازاڕگەری"
+   },
+   "year": {
+    "en": "1st year",
+    "tr": "1. sınıf",
+    "ku": "قۆناغی ١"
+   },
+   "org": {
+    "en": "Lebanese French University, Erbil",
+    "tr": "Lübnan Fransız Üniversitesi, Erbil",
+    "ku": "زانکۆی لوبنانی فەرەنسی، هەولێر"
+   },
+   "id": "c-lfu112cs"
   }
  ],
  "projects": [
@@ -1636,6 +1996,24 @@
   }
  ],
  "certificates": [
+  {
+   "id": "c-bestfaculty2022",
+   "category": "award",
+   "date": "2022-04-06",
+   "title": "Best Faculty Award (Information Technology) – International Research & Academic Awards 2022",
+   "issuer": "Ranbal Research Institute (RBRI) & Bentham Science",
+   "file": "files/certificates/2022-best-faculty-award-information-technology.pdf",
+   "note": ""
+  },
+  {
+   "id": "c-fdp-rit2022",
+   "category": "training",
+   "date": "2022-03-05",
+   "title": "Online FDP “Emerging Applications in Image Processing” (5 days, 1–5 Mar 2022)",
+   "issuer": "Rajalakshmi Institute of Technology, Chennai, India",
+   "file": "files/certificates/2022-fdp-emerging-applications-image-processing.pdf",
+   "note": ""
+  },
   {
    "id": "c1",
    "category": "award",

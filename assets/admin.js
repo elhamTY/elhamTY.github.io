@@ -129,7 +129,7 @@
   }
 
   // ------------------------------------------------------------------ paper pages (Google Scholar) + sitemap
-  const PAGE_V = "20261220w";
+  const PAGE_V = "20261220x";
   async function putText(p, text, message) {
     const f = await getFile(p);
     if (f && f.content && textFromB64(f.content) === text) return false;

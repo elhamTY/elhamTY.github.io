@@ -352,10 +352,10 @@
     const H = t("courseCols");
     if (!bind("teaching")) return;
     bind("teaching").innerHTML = `<thead><tr>${H.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>` +
-      (data.teaching || []).map((c) => {
+      (HOME ? (data.teaching || []).filter((c, i, all) => JSON.stringify(c.org) === JSON.stringify(all[0].org)) : (data.teaching || [])).map((c) => {
         const nm = tr(c.name), orig = c.nameOrig && c.nameOrig !== nm ? `<div class="muted small">${esc(c.nameOrig)}</div>` : "";
         const cells = [`<b>${esc(nm)}</b>${orig}`, c.code ? `<span class="code">${esc(c.code)}</span>` : `<span class="muted">—</span>`,
-          esc(tr(c.semester) || c.period || ""), esc(tr(c.language)),
+          esc(tr(c.semester) || c.period || ""), tr(c.language) ? esc(tr(c.language)) : `<span class="muted">—</span>`,
           `${esc(tr(c.department))}${c.org ? `<div class="muted small">${esc(tr(c.org))}</div>` : ""}`, esc(tr(c.year))];
         return `<tr>${cells.map((x, i) => `<td data-label="${esc(H[i])}"><div>${x}</div></td>`).join("")}</tr>`;
       }).join("") + "</tbody>";
