@@ -2704,11 +2704,11 @@
    "lat": 36.1911,
    "lng": 44.0092,
    "type": "lived",
-   "when": "",
+   "when": "1995–2015",
    "note": {
-    "en": "B.Sc., Salahaddin University · teaching",
-    "tr": "",
-    "ku": ""
+    "en": "Home · B.Sc., Salahaddin University",
+    "tr": "Memleketim · Lisans, Selahaddin Üniversitesi",
+    "ku": "ماڵ · بەکالۆریۆس، زانکۆی سەڵاحەددین"
    },
    "photo": "",
    "also": ""
@@ -2936,6 +2936,406 @@
    },
    "photo": "",
    "also": ""
+  },
+  {
+   "city": "Islamabad",
+   "country": "Pakistan",
+   "countryCode": "PK",
+   "lat": 33.6844,
+   "lng": 73.0479,
+   "type": "visited",
+   "when": "1993",
+   "also": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": ""
+  },
+  {
+   "city": "Doha",
+   "country": "Qatar",
+   "countryCode": "QA",
+   "lat": 25.2854,
+   "lng": 51.531,
+   "type": "lived",
+   "when": "1993–1995",
+   "also": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": ""
+  },
+  {
+   "city": "Ankara",
+   "country": "Türkiye",
+   "countryCode": "TR",
+   "lat": 39.9334,
+   "lng": 32.8597,
+   "type": "visited",
+   "when": "1995",
+   "also": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": ""
+  },
+  {
+   "city": "Sulaymaniyah (Slemani)",
+   "country": "Iraq (Kurdistan Region)",
+   "countryCode": "IQ",
+   "lat": 35.5613,
+   "lng": 45.4305,
+   "type": "visited",
+   "when": "",
+   "also": "",
+   "note": {
+    "en": "Visited many times",
+    "tr": "Defalarca gittim",
+    "ku": "زۆر جار سەردانم کردووە"
+   },
+   "photo": ""
+  },
+  {
+   "city": "Duhok",
+   "country": "Iraq (Kurdistan Region)",
+   "countryCode": "IQ",
+   "lat": 36.8669,
+   "lng": 42.9503,
+   "type": "visited",
+   "when": "",
+   "also": "",
+   "note": {
+    "en": "Visited many times",
+    "tr": "Defalarca gittim",
+    "ku": "زۆر جار سەردانم کردووە"
+   },
+   "photo": ""
+  },
+  {
+   "city": "Zakho",
+   "country": "Iraq (Kurdistan Region)",
+   "countryCode": "IQ",
+   "lat": 37.1442,
+   "lng": 42.6872,
+   "type": "visited",
+   "when": "",
+   "also": "",
+   "note": {
+    "en": "Visited many times",
+    "tr": "Defalarca gittim",
+    "ku": "زۆر جار سەردانم کردووە"
+   },
+   "photo": ""
+  },
+  {
+   "city": "Soran",
+   "country": "Iraq (Kurdistan Region)",
+   "countryCode": "IQ",
+   "lat": 36.6527,
+   "lng": 44.5441,
+   "type": "visited",
+   "when": "",
+   "also": "",
+   "note": {
+    "en": "Visited many times",
+    "tr": "Defalarca gittim",
+    "ku": "زۆر جار سەردانم کردووە"
+   },
+   "photo": ""
+  },
+  {
+   "city": "Shaqlawa",
+   "country": "Iraq (Kurdistan Region)",
+   "countryCode": "IQ",
+   "lat": 36.4035,
+   "lng": 44.3427,
+   "type": "visited",
+   "when": "",
+   "also": "",
+   "note": {
+    "en": "Visited many times",
+    "tr": "Defalarca gittim",
+    "ku": "زۆر جار سەردانم کردووە"
+   },
+   "photo": ""
+  },
+  {
+   "city": "Koya",
+   "country": "Iraq (Kurdistan Region)",
+   "countryCode": "IQ",
+   "lat": 36.0833,
+   "lng": 44.6333,
+   "type": "visited",
+   "when": "",
+   "also": "",
+   "note": {
+    "en": "Visited many times",
+    "tr": "Defalarca gittim",
+    "ku": "زۆر جار سەردانم کردووە"
+   },
+   "photo": ""
+  },
+  {
+   "city": "Rawanduz",
+   "country": "Iraq (Kurdistan Region)",
+   "countryCode": "IQ",
+   "lat": 36.6117,
+   "lng": 44.5245,
+   "type": "visited",
+   "when": "",
+   "also": "",
+   "note": {
+    "en": "Visited many times",
+    "tr": "Defalarca gittim",
+    "ku": "زۆر جار سەردانم کردووە"
+   },
+   "photo": ""
+  },
+  {
+   "city": "Choman",
+   "country": "Iraq (Kurdistan Region)",
+   "countryCode": "IQ",
+   "lat": 36.6378,
+   "lng": 44.8892,
+   "type": "visited",
+   "when": "",
+   "also": "",
+   "note": {
+    "en": "Visited many times",
+    "tr": "Defalarca gittim",
+    "ku": "زۆر جار سەردانم کردووە"
+   },
+   "photo": ""
+  },
+  {
+   "city": "Pirmam",
+   "country": "Iraq (Kurdistan Region)",
+   "countryCode": "IQ",
+   "lat": 36.3567,
+   "lng": 44.2117,
+   "type": "visited",
+   "when": "",
+   "also": "",
+   "note": {
+    "en": "Visited many times",
+    "tr": "Defalarca gittim",
+    "ku": "زۆر جار سەردانم کردووە"
+   },
+   "photo": ""
+  },
+  {
+   "city": "Ranya",
+   "country": "Iraq (Kurdistan Region)",
+   "countryCode": "IQ",
+   "lat": 36.255,
+   "lng": 44.8828,
+   "type": "visited",
+   "when": "",
+   "also": "",
+   "note": {
+    "en": "Visited many times",
+    "tr": "Defalarca gittim",
+    "ku": "زۆر جار سەردانم کردووە"
+   },
+   "photo": ""
+  },
+  {
+   "city": "Halabja",
+   "country": "Iraq (Kurdistan Region)",
+   "countryCode": "IQ",
+   "lat": 35.1778,
+   "lng": 45.9861,
+   "type": "visited",
+   "when": "",
+   "also": "",
+   "note": {
+    "en": "Visited many times",
+    "tr": "Defalarca gittim",
+    "ku": "زۆر جار سەردانم کردووە"
+   },
+   "photo": ""
+  },
+  {
+   "city": "Adana",
+   "country": "Türkiye",
+   "countryCode": "TR",
+   "lat": 37.0,
+   "lng": 35.3213,
+   "type": "visited",
+   "when": "",
+   "also": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": ""
+  },
+  {
+   "city": "Amasya",
+   "country": "Türkiye",
+   "countryCode": "TR",
+   "lat": 40.6499,
+   "lng": 35.8353,
+   "type": "visited",
+   "when": "",
+   "also": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": ""
+  },
+  {
+   "city": "Samsun",
+   "country": "Türkiye",
+   "countryCode": "TR",
+   "lat": 41.2867,
+   "lng": 36.33,
+   "type": "visited",
+   "when": "",
+   "also": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": ""
+  },
+  {
+   "city": "Eskişehir",
+   "country": "Türkiye",
+   "countryCode": "TR",
+   "lat": 39.7767,
+   "lng": 30.5206,
+   "type": "visited",
+   "when": "",
+   "also": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": ""
+  },
+  {
+   "city": "Cappadocia (Göreme)",
+   "country": "Türkiye",
+   "countryCode": "TR",
+   "lat": 38.6431,
+   "lng": 34.8289,
+   "type": "visited",
+   "when": "",
+   "also": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": ""
+  },
+  {
+   "city": "Batman",
+   "country": "Türkiye",
+   "countryCode": "TR",
+   "lat": 37.8812,
+   "lng": 41.1351,
+   "type": "visited",
+   "when": "",
+   "also": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": ""
+  },
+  {
+   "city": "Erzurum",
+   "country": "Türkiye",
+   "countryCode": "TR",
+   "lat": 39.9043,
+   "lng": 41.2679,
+   "type": "visited",
+   "when": "2011",
+   "also": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": ""
+  },
+  {
+   "city": "Trabzon",
+   "country": "Türkiye",
+   "countryCode": "TR",
+   "lat": 41.0027,
+   "lng": 39.7168,
+   "type": "visited",
+   "when": "2011",
+   "also": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": ""
+  },
+  {
+   "city": "Amasra",
+   "country": "Türkiye",
+   "countryCode": "TR",
+   "lat": 41.7465,
+   "lng": 32.3863,
+   "type": "visited",
+   "when": "",
+   "also": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": ""
+  },
+  {
+   "city": "Sivas",
+   "country": "Türkiye",
+   "countryCode": "TR",
+   "lat": 39.7477,
+   "lng": 37.0179,
+   "type": "visited",
+   "when": "",
+   "also": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": ""
+  },
+  {
+   "city": "Amsterdam",
+   "country": "Netherlands",
+   "countryCode": "NL",
+   "lat": 52.3676,
+   "lng": 4.9041,
+   "type": "visited",
+   "when": "2025",
+   "also": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": ""
   }
  ]
 }
