@@ -76,7 +76,7 @@ html.no-scroll{overflow:hidden}
 .suggest h2{margin:0 0 4px;color:#5b3a22}
 .suggest h2::after{display:none}
 .suggest label{display:block;font-size:.88rem;font-weight:600;color:#5b3a22;margin:10px 0 0}
-.suggest input,.suggest select,.suggest textarea{display:block;width:100%;margin-top:4px;font:inherit;font-weight:400;font-size:.95rem;padding:9px 11px;border:1px solid #d8c6a6;border-radius:8px;background:#fff;color:var(--ink)}
+.suggest input,.suggest select,.suggest textarea{display:block;width:100%;margin-top:4px;font:inherit;font-weight:400;font-size:.95rem;padding:9px 11px;border:1px solid #d8c6a6;border-radius:8px;background:var(--surface);color:var(--ink)}
 .suggest input[type=file]{padding:7px;background:#fffdf8}
 .suggest .f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .suggest .btn.primary{margin-top:14px;background:#6b4a2f;border-color:#6b4a2f;color:#fff}

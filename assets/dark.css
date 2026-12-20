@@ -1,0 +1,48 @@
+/* Dark theme (html[data-theme="dark"]). Screen only: printing always uses the light colours. */
+.theme-btn{border:1px solid var(--line);background:var(--surface);color:var(--navy);border-radius:9px;padding:6px 9px;cursor:pointer;font-size:.95rem;line-height:1;flex-shrink:0}
+.theme-btn:hover{border-color:var(--navy)}
+@media screen{
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#e4ebe6; --ink-2:#c3cec7; --muted:#9aa89f; --line:#2c3933; --bg:#121815; --bg-2:#19211d;
+  --navy:#88c9a2; --navy-2:#a0d6b6; --deep:#0f1c15; --accent:#ee959a; --accent-2:#3a2224; --link:#93d6ad;
+  --rust:#e8a587; --mint:#1d3628; --sage:#2c4537; --blush:#3c2528;
+  --ok:#93d6ad; --ok-bg:#15301f; --warn:#f3bba5; --warn-bg:#3a241b;
+  --surface:#18201c; --topbar:rgba(18,24,21,.9); --hero-a:#15261d;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 6px 24px rgba(0,0,0,.28);
+}
+html[data-theme="dark"] body{background:var(--bg)}
+/* filled buttons keep white text on a darker green */
+html[data-theme="dark"] .btn.primary,html[data-theme="dark"] .tab.on,html[data-theme="dark"] .lang button.on,html[data-theme="dark"] .brand-mark,
+html[data-theme="dark"] .r-card .ic,html[data-theme="dark"] .toast,html[data-theme="dark"] .chip-btn.on{background:#3d7a56;border-color:#3d7a56;color:#fff}
+html[data-theme="dark"] .btn.primary:hover{background:#4a8c65}
+html[data-theme="dark"] .chip,html[data-theme="dark"] .cert .ic,html[data-theme="dark"] .tchip.on{color:#c4e6d1}
+html[data-theme="dark"] .badge.q1{color:#f6bcc0;border-color:#5a3236}
+html[data-theme="dark"] .badge.co{background:#33290f;color:#f0d796;border-color:#5a4a1c}
+html[data-theme="dark"] .badge.cited{background:#33240f;color:#f6c98e;border-color:#5b4119}
+html[data-theme="dark"] .badge.ga-b{background:#16243a;color:#a9c4ee;border-color:#2b4266}
+html[data-theme="dark"] .badge.rev{border-color:#5a3a2c}
+html[data-theme="dark"] .badge.oa{border-color:#2c5a3e}
+html[data-theme="dark"] .code{color:#f3bba5}
+html[data-theme="dark"] .photo{border-color:#2a352f;background:#2a352f}
+html[data-theme="dark"] .footer{background:#0c120f}
+html[data-theme="dark"] .band.dark{background:#10231a}
+html[data-theme="dark"] .talk-ic.invited,html[data-theme="dark"] .talk-ic.keynote{color:#f6bcc0}
+html[data-theme="dark"] .talk-ic.poster{background:#33290f;color:#f0d796}
+html[data-theme="dark"] .talk-ic{color:#c4e6d1}
+html[data-theme="dark"] .stu-intro{background:var(--surface)}
+html[data-theme="dark"] .flt select,html[data-theme="dark"] .search input{color:var(--ink)}
+/* personal pages keep their mood, in the dark */
+html[data-theme="dark"] body[data-page="books"] .page-hero{background:linear-gradient(180deg,#241c12 0%,#17130e 100%)}
+html[data-theme="dark"] body[data-page="books"] main{background:#17130e}
+html[data-theme="dark"] body[data-page="art"] .page-hero,html[data-theme="dark"] body[data-page="music"] .page-hero{background:linear-gradient(180deg,#211b15,#16120e)}
+html[data-theme="dark"] body[data-page="art"] main,html[data-theme="dark"] body[data-page="music"] main{background:#16120e}
+html[data-theme="dark"] body[data-page="travel"] .page-hero{background:linear-gradient(180deg,#132420,var(--bg))}
+html[data-theme="dark"] body[data-page="travel"] main:has(.theme-vintage){background:radial-gradient(ellipse at 50% 0,#211c12,#16130d 80%)}
+html[data-theme="dark"] body[data-page="travel"] main:has(.theme-night){background:linear-gradient(180deg,#0f1520,#0b1018)}
+}
+@media screen{
+html[data-theme="dark"] .co-net{background:radial-gradient(circle at 50% 45%,#1d2722 0,#141b17 70%)}
+html[data-theme="dark"] .co-net .lab{fill:#d6dfd9;stroke:#141b17}
+html[data-theme="dark"] .co-net .node>circle:first-child{fill:#1d2722}
+}

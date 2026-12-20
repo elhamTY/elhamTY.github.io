@@ -101,7 +101,7 @@ html[dir=rtl] .sleeve .disc{right:auto;left:4%}
 
 /* ===================== home: beyond academia ===================== */
 .beyond{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.beyond a{display:flex;gap:16px;align-items:center;padding:20px 22px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);box-shadow:var(--shadow);transition:transform .2s}
+.beyond a{display:flex;gap:16px;align-items:center;padding:20px 22px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:var(--shadow);transition:transform .2s}
 .beyond a:hover{transform:translateY(-3px);text-decoration:none}
 .beyond .em{font-size:2.2rem;line-height:1}
 .beyond b{display:block;color:var(--navy);font-size:1.05rem}
@@ -111,7 +111,7 @@ html[dir=rtl] .sleeve .disc{right:auto;left:4%}
 .nav-dd{position:relative}
 .dd-btn{font:inherit;font-size:.9rem;font-weight:500;color:var(--ink-2);background:none;border:0;padding:6px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
 .dd-btn.active,.dd-btn:hover{color:var(--navy);background:var(--bg-2)}
-.dd-menu{display:none;position:absolute;top:100%;inset-inline-end:0;min-width:200px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.12);padding:6px;z-index:60}
+.dd-menu{display:none;position:absolute;top:100%;inset-inline-end:0;min-width:200px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.12);padding:6px;z-index:60}
 .nav-dd.open .dd-menu{display:flex;flex-direction:column}
 .dd-menu a{display:flex;gap:10px;align-items:center}
 .dd-menu a i{width:16px;text-align:center;color:var(--accent)}
@@ -163,10 +163,10 @@ html[dir=rtl] .sleeve .disc{right:auto;left:4%}
 .co-net .ini{fill:#fff;font-weight:700;font-family:Cambria,Caladea,serif;pointer-events:none}
 .co-net .lab{font-size:11px;fill:#3a3a3a;font-family:Cambria,Caladea,serif;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
 .co-tools{position:absolute;top:10px;inset-inline-end:10px;display:flex;gap:6px}
-.co-tools .btn{background:#fff;padding:6px 9px}
+.co-tools .btn{background:var(--surface);padding:6px 9px}
 .co-hint{position:absolute;bottom:6px;inset-inline-start:12px;margin:0;pointer-events:none}
 .co-side h3{margin:18px 0 8px;font-size:1rem;color:var(--navy)}
-.co-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);max-height:430px;overflow:auto}
+.co-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);max-height:430px;overflow:auto}
 .cc-head{display:flex;gap:12px;align-items:center}
 .cc-head b{display:block;font-size:1.05rem}
 .cc-head .small,.cc-head .tiny{display:block}
@@ -186,7 +186,7 @@ html[dir=rtl] .sleeve .disc{right:auto;left:4%}
 .co-legend span{margin-inline-start:auto;color:var(--muted);font-size:.8rem}
 .co-search{max-width:340px;margin-bottom:14px}
 .co-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.co-person{all:unset;cursor:pointer;display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;box-sizing:border-box}
+.co-person{all:unset;cursor:pointer;display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-sizing:border-box}
 .co-person:hover,.co-person:focus-visible{border-color:var(--navy);box-shadow:var(--shadow)}
 .co-person .pi{display:flex;flex-direction:column;min-width:0}
 .co-person .pi b{font-size:.95rem}
@@ -206,7 +206,7 @@ body[data-page="travel"] main:has(.theme-night){background:linear-gradient(180de
 body[data-page="travel"] .page-hero{background:linear-gradient(180deg,#eaf6f4,#fff)}
 
 /* frame: its own stacking layer so the map never slides over the menu */
-.map-frame{position:relative;z-index:0;isolation:isolate;overflow:hidden;border-radius:18px;border:1px solid #e3e8ee;background:#fff;box-shadow:0 18px 40px rgba(20,40,60,.14)}
+.map-frame{position:relative;z-index:0;isolation:isolate;overflow:hidden;border-radius:18px;border:1px solid #e3e8ee;background:var(--surface);box-shadow:0 18px 40px rgba(20,40,60,.14)}
 #travel-map{height:min(72vh,600px);background:#eef2f5}
 .compass,.cartouche,.map-legend,.map-badge{position:absolute;z-index:500}
 .compass{display:none}
@@ -270,7 +270,7 @@ html.lang-ku .leaflet-popup-content,html.lang-ku .cartouche,html.lang-ku .cartou
 .tp p{margin:6px 0 0}
 /* list under the map */
 .countries{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.country{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 2px 6px rgba(20,40,60,.05)}
+.country{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 2px 6px rgba(20,40,60,.05)}
 .country h3{margin:0 0 8px;font-size:1rem;display:flex;align-items:center;gap:8px}
 .country .fl{font-size:1.3rem}
 .city-chips{display:flex;flex-wrap:wrap;gap:6px}

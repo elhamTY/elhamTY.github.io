@@ -9,7 +9,11 @@
   const flag = (cc) => (/^[A-Za-z]{2}$/.test(cc || "") ? String.fromCodePoint(...[...cc.toUpperCase()].map((c) => 127397 + c.charCodeAt(0))) : "📍");
   let map = null, layer = null, markers = [], filter = "all";
   const THEMES = ["modern", "vintage", "night"];
-  let theme = (() => { try { const v = localStorage.getItem("mapTheme"); return THEMES.includes(v) ? v : "modern"; } catch (e) { return "modern"; } })();
+  // The visitor's own choice wins; otherwise Night in dark mode and Modern in light mode.
+  const defTheme = () => (window.SITE_THEME && window.SITE_THEME.get() === "dark" ? "night" : "modern");
+  const chosenMap = () => { try { const v = localStorage.getItem("mapTheme"); return THEMES.includes(v) ? v : ""; } catch (e) { return ""; } };
+  let theme = chosenMap() || defTheme();
+  document.addEventListener("site:theme", () => { if (!chosenMap() && theme !== defTheme()) { theme = defTheme(); render(); } });
   const ty = (p) => (TYPES[p.type] ? p.type : "visited");
 
   function countryName(p, lang) {

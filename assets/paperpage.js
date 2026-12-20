@@ -135,17 +135,21 @@ ${meta.map(([k, val]) => `<meta name="${k}" content="${esc(val)}">`).join("\n")}
 <meta property="og:image" content="${SITE + esc(gaOf(p) || "img/og/paper/" + String(p.id).replace(/[^A-Za-z0-9_-]/g, "") + ".jpg")}">
 <meta property="og:site_name" content="Dr. Elham Tahsin Yasin">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#467e5d">
+<script src="../assets/theme.js?v=${esc(opts.version || "1")}"></script>
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/vendor/fonts.css">
 <link rel="stylesheet" href="../assets/vendor/academicons/css/academicons.min.css">
 <link rel="stylesheet" href="../assets/vendor/fa/css/all.min.css">
 <link rel="stylesheet" href="../assets/style.css?v=${esc(v)}">
+<link rel="stylesheet" href="../assets/dark.css?v=${esc(v)}">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 </head>
 <body class="paper-page">
 <header class="topbar"><div class="topbar-inner">
   <a class="brand" href="../index.html"><span class="brand-mark">EY</span><span class="brand-name">Elham Tahsin Yasin</span></a>
   <nav class="nav paper-nav" aria-label="Site"><a href="../publications.html">All publications</a><a href="../citations.html">Citations</a><a href="../index.html#contact">Contact</a></nav>
+  <button class="theme-btn" type="button" aria-label="Dark mode" aria-pressed="false"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
 </div></header>
 <main class="wrap section paper-main">
   <a class="crumb" href="../publications.html"><i class="fa-solid fa-arrow-left"></i> All publications</a>
