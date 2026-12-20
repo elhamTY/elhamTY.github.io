@@ -492,9 +492,9 @@
    },
    "nameOrig": "Dijital Görüntü İşleme",
    "semester": {
-    "en": "2025–2026 Fall (Sep–Jan)",
-    "tr": "2025–2026 Güz (Eylül–Ocak)",
-    "ku": "پایزی ٢٠٢٥–٢٠٢٦ (ئەیلوول–کانوونی دووەم)"
+    "en": "2026–2027 Fall (Sep–Jan)",
+    "tr": "2026–2027 Güz (Eylül–Ocak)",
+    "ku": "پایزی ٢٠٢٦–٢٠٢٧ (ئەیلوول–کانوونی دووەم)"
    },
    "language": {
     "en": "Turkish",
@@ -519,7 +519,7 @@
    "id": "c-digital-image-processing"
   },
   {
-   "code": "",
+   "code": "BLM319",
    "name": {
     "en": "Machine Learning",
     "tr": "Makine Öğrenmesi",
@@ -527,9 +527,9 @@
    },
    "nameOrig": "Makine Öğrenmesi",
    "semester": {
-    "en": "2025–2026 Fall (Sep–Jan)",
-    "tr": "2025–2026 Güz (Eylül–Ocak)",
-    "ku": "پایزی ٢٠٢٥–٢٠٢٦ (ئەیلوول–کانوونی دووەم)"
+    "en": "2026–2027 Fall (Sep–Jan)",
+    "tr": "2026–2027 Güz (Eylül–Ocak)",
+    "ku": "پایزی ٢٠٢٦–٢٠٢٧ (ئەیلوول–کانوونی دووەم)"
    },
    "language": {
     "en": "Turkish",
@@ -554,7 +554,7 @@
    "id": "c-machine-learning"
   },
   {
-   "code": "",
+   "code": "MAK313",
    "name": {
     "en": "Software and Hardware",
     "tr": "Yazılım ve Donanım",
@@ -562,9 +562,9 @@
    },
    "nameOrig": "Yazılım ve Donanım",
    "semester": {
-    "en": "2025–2026 Fall (Sep–Jan)",
-    "tr": "2025–2026 Güz (Eylül–Ocak)",
-    "ku": "پایزی ٢٠٢٥–٢٠٢٦ (ئەیلوول–کانوونی دووەم)"
+    "en": "2026–2027 Fall (Sep–Jan)",
+    "tr": "2026–2027 Güz (Eylül–Ocak)",
+    "ku": "پایزی ٢٠٢٦–٢٠٢٧ (ئەیلوول–کانوونی دووەم)"
    },
    "language": {
     "en": "Turkish",
@@ -589,7 +589,7 @@
    "id": "c-software-hardware"
   },
   {
-   "code": "",
+   "code": "BLM207",
    "name": {
     "en": "Computer Hardware",
     "tr": "Bilgisayar Donanımı",
@@ -597,9 +597,9 @@
    },
    "nameOrig": "Bilgisayar Donanımı",
    "semester": {
-    "en": "2025–2026 Fall (Sep–Jan)",
-    "tr": "2025–2026 Güz (Eylül–Ocak)",
-    "ku": "پایزی ٢٠٢٥–٢٠٢٦ (ئەیلوول–کانوونی دووەم)"
+    "en": "2026–2027 Fall (Sep–Jan)",
+    "tr": "2026–2027 Güz (Eylül–Ocak)",
+    "ku": "پایزی ٢٠٢٦–٢٠٢٧ (ئەیلوول–کانوونی دووەم)"
    },
    "language": {
     "en": "Turkish",
