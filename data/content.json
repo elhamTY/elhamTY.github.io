@@ -2803,6 +2803,28 @@
  ],
  "books": [
   {
+   "title": "The Art of a Quiet Mind with Positive Psychology",
+   "subtitle": "",
+   "author": "Adele Payne",
+   "translator": "",
+   "status": "read",
+   "started": "2026-12-20",
+   "progress": "",
+   "language": "en",
+   "category": "selfdev",
+   "finished": "2026-12-20",
+   "pages": 198,
+   "rating": "3",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "link": "",
+   "color": "olive",
+   "cover": "img/books/2026-the-art-of-a-quiet-mind-with-positive-psychology.jpg"
+  },
+  {
    "title": "Face to Face",
    "subtitle": "A day in the life of a Kurdish and Turkish woman",
    "author": "Ayşe Kulin",
