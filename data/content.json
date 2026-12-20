@@ -2347,5 +2347,68 @@
    "cites": 250
   }
  ],
- "books": []
+ "books": [
+  {
+   "title": "Face to Face",
+   "subtitle": "A day in the life of a Kurdish and Turkish woman",
+   "author": "Ayşe Kulin",
+   "translator": "John W. Baker",
+   "language": "en",
+   "category": "novel",
+   "status": "reading",
+   "started": "",
+   "progress": "",
+   "cover": "img/books/reading-face-to-face.jpg",
+   "finished": "",
+   "pages": "326",
+   "rating": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "link": "https://www.goodreads.com/book/show/7999421-face-to-face",
+   "color": "burgundy"
+  },
+  {
+   "title": "Piraye",
+   "subtitle": "",
+   "author": "Canan Tan",
+   "language": "tr",
+   "category": "novel",
+   "cover": "img/books/2026-piraye.jpg",
+   "finished": "2026",
+   "pages": "",
+   "rating": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "link": "",
+   "color": "rust",
+   "status": "read"
+  },
+  {
+   "title": "The Elephant Man",
+   "subtitle": "",
+   "author": "Sir Frederick Treves",
+   "language": "en",
+   "category": "biography",
+   "cover": "img/books/2003-the-elephant-man.jpg",
+   "finished": "2003",
+   "pages": "",
+   "rating": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "link": "",
+   "color": "burgundy",
+   "status": "read"
+  }
+ ],
+ "art": [],
+ "music": []
 }

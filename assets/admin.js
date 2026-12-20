@@ -116,7 +116,8 @@
     });
   }
   async function uploadFile(file, folder, baseName) {
-    if (folder === "img/books") file = await shrinkImage(file, 900);
+    if (folder === "img/books" || folder === "img/music") file = await shrinkImage(file, 900);
+    if (folder === "img/art") file = await shrinkImage(file, 1800);
     const ext = (file.name.match(/\.[a-z0-9]+$/i) || [".bin"])[0].toLowerCase();
     let name = slug(baseName) + ext, p = folder + "/" + name, n = 2;
     while (await getFile(p)) { name = slug(baseName) + "-" + n++ + ext; p = folder + "/" + name; }
@@ -126,7 +127,7 @@
 
   // ------------------------------------------------------------------ paper pages (Google Scholar) + sitemap
   const PAGE_V = "20261220b";
-  const STATIC_PAGES = ["", "?lang=en", "?lang=tr", "?lang=ku", "publications.html", "citations.html", "projects.html", "teaching.html", "experience.html", "certificates.html", "books.html", "cv.html"];
+  const STATIC_PAGES = ["", "?lang=en", "?lang=tr", "?lang=ku", "publications.html", "citations.html", "projects.html", "teaching.html", "experience.html", "certificates.html", "books.html", "art.html", "music.html", "cv.html"];
   async function putText(p, text, message) {
     const f = await getFile(p);
     if (f && f.content && textFromB64(f.content) === text) return false;
@@ -200,15 +201,33 @@
         { k: "label", t: "text", l: "Label shown on the site", req: true }, { k: "value", t: "text", l: "ID / username" }, { k: "url", t: "text", l: "Link (optional)" }] },
     books: { title: "My library (books)", icon: "fa-solid fa-book", folder: "img/books",
       hint: "Books you have read. Each one appears as a spine on the wooden bookcase of the Library page; visitors click it to see the details and the cover. The spine colour follows the category unless you pick one.",
-      label: (x) => [x.title || "", [x.author, x.language, x.readYear].filter(Boolean).join(" · ")],
-      fields: [{ k: "title", t: "text", l: "Book title (as written on the book)", req: true }, { k: "subtitle", t: "text", l: "Subtitle (optional)" }, { k: "author", t: "text", l: "Author" },
+      label: (x) => [(x.status === "reading" ? "📖 " : "") + (x.title || ""), [x.author, x.language, x.status === "reading" ? "reading now" : (x.finished || x.readYear)].filter(Boolean).join(" · ")],
+      fields: [{ k: "title", t: "text", l: "Book title (as written on the book)", req: true }, { k: "subtitle", t: "text", l: "Subtitle (optional)" }, { k: "author", t: "text", l: "Author" }, { k: "translator", t: "text", l: "Translator (optional)" },
+        { k: "status", t: "select", l: "Status", opts: [["read", "Finished — goes on the bookcase"], ["reading", "Currently reading — shown on the reading stand"]] },
+        { k: "started", t: "text", l: "Date you started (optional)", help: "A year, a month (2026-12) or a date (2026-12-01)" },
+        { k: "progress", t: "number", l: "How far you are, in % (for books you are reading)", help: "0–100. When you finish, set Status to Finished and add the finish date." },
         { k: "language", t: "select", l: "Language you read it in", opts: [["en", "English"], ["tr", "Turkish"], ["ku", "Kurdish"], ["ar", "Arabic"], ["fa", "Persian"], ["other", "Other"]] },
         { k: "category", t: "select", l: "Category", opts: [["novel", "Novel"], ["classics", "Classics"], ["poetry", "Poetry"], ["history", "History"], ["philosophy", "Philosophy"], ["psychology", "Psychology"], ["selfdev", "Self-development"], ["science", "Science"], ["tech", "Technology & AI"], ["biography", "Biography & memoir"], ["religion", "Religion & spirituality"], ["children", "Children & youth"], ["academic", "Academic"], ["other", "Other"]] },
         { k: "cover", t: "file", l: "Cover image", accept: "image/*", help: "A photo or picture of the front cover (JPG/PNG). Without one, a vintage cover is drawn." },
-        { k: "readYear", t: "text", l: "Year you read it", help: "e.g. 2024" }, { k: "pages", t: "number", l: "Pages (optional)" },
+        { k: "finished", t: "text", l: "Date you finished it", help: "A year (2003), a month (2026-03) or a full date (2026-03-14)" }, { k: "pages", t: "number", l: "Pages (optional)" },
         { k: "rating", t: "select", l: "Your rating", opts: [["", "—"], ["5", "★★★★★"], ["4", "★★★★"], ["3", "★★★"], ["2", "★★"], ["1", "★"]] },
         { k: "note", t: "i18n", area: true, l: "Your notes / what you liked (optional)" }, { k: "link", t: "text", l: "Link about the book (optional)", help: "Goodreads, publisher, Wikipedia…" },
         { k: "color", t: "select", l: "Spine colour", opts: [["", "Automatic (by category)"], ["burgundy", "Burgundy"], ["forest", "Forest green"], ["navy", "Navy"], ["mustard", "Mustard"], ["teal", "Teal"], ["walnut", "Walnut brown"], ["plum", "Plum"], ["rust", "Rust"], ["olive", "Olive"], ["slate", "Slate"], ["cream", "Cream"], ["rose", "Rose"]] }] },
+    art: { title: "My art world", icon: "fa-solid fa-palette", folder: "img/art",
+      hint: "Your drawings and paintings. Canvas works get a wooden frame, paper works a white mount with a black frame. Photos are resized before upload.",
+      label: (x) => [txt(x.title) || "Untitled", [x.medium, x.technique, x.year].filter(Boolean).join(" · ")],
+      fields: [{ k: "image", t: "file", l: "Photo of the work", accept: "image/*", help: "Take the photo straight on, in daylight, without the frame if possible." },
+        { k: "title", t: "i18n", l: "Title" }, { k: "medium", t: "select", l: "Canvas or paper", opts: [["canvas", "Canvas"], ["paper", "Paper"]] },
+        { k: "technique", t: "select", l: "Technique", opts: [["", "—"], ["oil", "Oil"], ["acrylic", "Acrylic"], ["watercolor", "Watercolour"], ["gouache", "Gouache"], ["pencil", "Pencil"], ["charcoal", "Charcoal"], ["ink", "Ink"], ["pastel", "Pastel"], ["coloredpencil", "Coloured pencil"], ["mixed", "Mixed media"]] },
+        { k: "size", t: "text", l: "Size (optional)", help: "e.g. 50 × 70 cm" }, { k: "year", t: "text", l: "Year" }, { k: "desc", t: "i18n", area: true, l: "About this work (optional)" }] },
+    music: { title: "Record player (music)", icon: "fa-solid fa-record-vinyl", folder: "img/music",
+      hint: "Your favourite songs. Paste a YouTube or Spotify link and visitors can play the song on the record player; other links open in a new tab.",
+      label: (x) => [x.title || "", [x.artist, x.genre, x.year].filter(Boolean).join(" · ")],
+      fields: [{ k: "title", t: "text", l: "Song title", req: true }, { k: "artist", t: "text", l: "Artist / singer" }, { k: "album", t: "text", l: "Album (optional)" }, { k: "year", t: "text", l: "Year (optional)" },
+        { k: "language", t: "select", l: "Language", opts: [["", "—"], ["ku", "Kurdish"], ["tr", "Turkish"], ["en", "English"], ["ar", "Arabic"], ["fa", "Persian"], ["other", "Other / instrumental"]] },
+        { k: "genre", t: "text", l: "Genre (optional)", list: ["Pop", "Classical", "Folk", "Jazz", "Rock", "Instrumental", "Soundtrack", "Traditional"] },
+        { k: "link", t: "text", l: "YouTube or Spotify link", help: "e.g. https://www.youtube.com/watch?v=… or https://open.spotify.com/track/…" },
+        { k: "cover", t: "file", l: "Album cover (optional)", accept: "image/*" }, { k: "note", t: "i18n", area: true, l: "Why you love it (optional)" }] },
     materials: { title: "Course materials", icon: "fa-solid fa-folder-open", folder: "files/materials",
       hint: "Slides, lecture notes, assignments and lab sheets for your students. Pick the course, then upload a file (PDF, PPTX, DOCX, ZIP…) or paste a link (e.g. Google Drive).",
       label: (x) => [txt(x.title), [courseName(x.course), x.type, x.date].filter(Boolean).join(" · ")],
@@ -245,7 +264,7 @@
     const mk = (key, title, ic, n) => h("button", { class: current === key ? "on" : "", onclick: () => { current = key; editing = null; filter = ""; render(); } }, icon(ic), title, n != null ? h("span", { class: "n" }, n) : null);
     side.append(mk("news", S.news.title, S.news.icon, data.news.length), mk("certificates", S.certificates.title, S.certificates.icon, data.certificates.length),
       mk("publications", S.publications.title, S.publications.icon, data.publications.length), h("hr"));
-    ["books", "teaching", "materials", "supervision", "projects", "datasets", "software", "experience", "education", "service", "research", "languages", "ids", "citationMetrics", "citationsByYear"].forEach((k) => side.append(mk(k, S[k].title, S[k].icon, (data[k] || []).length)));
+    ["books", "art", "music", "teaching", "materials", "supervision", "projects", "datasets", "software", "experience", "education", "service", "research", "languages", "ids", "citationMetrics", "citationsByYear"].forEach((k) => side.append(mk(k, S[k].title, S[k].icon, (data[k] || []).length)));
     side.append(h("hr"), mk("profile", "Profile, photo & contact", "fa-solid fa-user", null), mk("settings", "Connection settings", "fa-solid fa-gear", null));
   }
   function render() { sidebar(); const m = $main(); m.replaceChildren(); if (!data || current === "settings") return renderConnect(m); if (current === "profile") return renderProfile(m); editing ? renderForm(m) : renderList(m); }
@@ -415,7 +434,7 @@
         if (current === "certificates" || current === "publications") { if (!item.title) item.title = ""; }
         const arr = data[current];
         if (isNew) {
-          if (["news", "publications", "certificates", "teaching", "materials", "supervision", "datasets", "books"].includes(current)) arr.unshift(item); else arr.push(item);
+          if (["news", "publications", "certificates", "teaching", "materials", "supervision", "datasets", "books", "art", "music"].includes(current)) arr.unshift(item); else arr.push(item);
         } else arr[editing.index] = item;
         if (announce && announce.checked) data.news.unshift(makeNews(current, item));
         await saveContent((isNew ? "Add to " : "Update ") + current + ": " + (txt(item.title) || txt(item.name) || txt(item.text) || "").slice(0, 60));

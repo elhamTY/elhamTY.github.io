@@ -50,12 +50,18 @@
     document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t(el.dataset.t)));
     document.querySelectorAll(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
     const nav = $(".nav");
-    const PAGES = ["publications", "citations", "projects", "teaching", "experience", "certificates", "books"];
+    const PAGES = ["publications", "citations", "projects", "teaching", "experience", "certificates"];
+    const PERSONAL = [["books", "fa-solid fa-book"], ["art", "fa-solid fa-palette"], ["music", "fa-solid fa-record-vinyl"]];
     const q = new URLSearchParams(location.search).has("lang") ? "?lang=" + lang : "";
-    nav.innerHTML = ["about", "news", "research", ...PAGES, "contact"].map((k) => {
-      const href = PAGES.includes(k) ? `${k}.html${q}` : (HOME ? `#${k}` : `index.html${q}#${k}`);
+    const link = (k) => {
+      const href = PAGES.includes(k) || PERSONAL.some(([p]) => p === k) ? `${k}.html${q}` : (HOME ? `#${k}` : `index.html${q}#${k}`);
       return `<a href="${href}"${k === PAGE ? ' class="active" aria-current="page"' : ""}>${esc(t("nav." + k))}</a>`;
-    }).join("");
+    };
+    const onPersonal = PERSONAL.some(([p]) => p === PAGE);
+    nav.innerHTML = ["about", ...PAGES].map(link).join("") +
+      `<div class="nav-dd"><button class="dd-btn${onPersonal ? " active" : ""}" aria-expanded="false" aria-haspopup="true">${esc(t("personal"))} <i class="fa-solid fa-chevron-down" style="font-size:.7em"></i></button>
+        <div class="dd-menu">${PERSONAL.map(([k, ic]) => `<a href="${k}.html${q}"${k === PAGE ? ' class="active" aria-current="page"' : ""}><i class="${ic}"></i>${esc(t("nav." + k))}</a>`).join("")}</div></div>` +
+      link("contact");
     if (bind("pubSearch")) bind("pubSearch").placeholder = t("pubs.search");
     if (!HOME) document.title = `${t("pages." + PAGE)} – ${(data && data.profile.name) || "Elham Tahsin Yasin"}`;
     const hasLang = new URLSearchParams(location.search).has("lang");
@@ -210,6 +216,9 @@
     const certs = [...data.certificates].sort((a, b) => (a.category === "award" ? 0 : 1) - (b.category === "award" ? 0 : 1) || String(b.date).localeCompare(String(a.date))).slice(0, 6);
     set("certPreview", certs.map(certCard).join(""));
     set("moreCerts", moreBtn("certificates.html", t("allCerts"), data.certificates.length));
+    const qq = new URLSearchParams(location.search).has("lang") ? "?lang=" + lang : "";
+    set("beyond", [["books", "📚", "pages.booksSub"], ["art", "🎨", "pages.artSub"], ["music", "🎶", "pages.musicSub"]].map(([k, em, sub]) =>
+      `<a href="${k}.html${qq}"><span class="em" aria-hidden="true">${em}</span><span><b>${esc(t("pages." + k))}</b><span>${esc(t(sub))}</span></span></a>`).join(""));
   }
 
   // ---------------------------------------------------------------- charts (inline SVG, no library)
@@ -377,6 +386,9 @@
     if (lb) { lang = lb.dataset.lang; try { localStorage.setItem("lang", lang); history.replaceState(null, "", "?lang=" + lang + location.hash); } catch (_) {} renderAll(); return; }
     const tab = e.target.closest("[data-tab]");
     if (tab) { state.pubTab = tab.dataset.tab; renderPubTabs(); renderPubs(); return; }
+    const dd = e.target.closest(".dd-btn");
+    document.querySelectorAll(".nav-dd.open").forEach((x) => { if (!dd || !x.contains(dd)) { x.classList.remove("open"); x.querySelector(".dd-btn").setAttribute("aria-expanded", "false"); } });
+    if (dd) { const box = dd.parentElement, open = !box.classList.contains("open"); box.classList.toggle("open", open); dd.setAttribute("aria-expanded", String(open)); return; }
     const ex = e.target.closest("[data-export]");
     if (ex && window.PaperPage) {
       const kind = ex.dataset.export, all = !ex.dataset.id;

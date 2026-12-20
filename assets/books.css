@@ -96,3 +96,28 @@ html.no-scroll{overflow:hidden}
   .suggest{padding:18px}
   .suggest .f2{grid-template-columns:1fr;gap:0}
 }
+
+/* currently reading: a small wooden reading stand */
+.now-reading{margin:0 0 30px}
+.now-reading h2{color:#5b3a22;margin:0 0 14px;font-size:1.3rem}
+.now-reading h2::after{display:none}
+.now-reading h2 i{color:#b5555a}
+.lectern{display:flex;flex-wrap:wrap;gap:22px;padding:22px 24px 26px;border-radius:12px;position:relative;
+  background:linear-gradient(180deg,#fffaf0,#f3e7cf);border:1px solid #e2d3b6;box-shadow:0 10px 24px rgba(90,60,30,.12)}
+.lectern::after{content:"";position:absolute;left:18px;right:18px;bottom:12px;height:10px;border-radius:4px;background:linear-gradient(180deg,#8b5a32,#5e3a1d);box-shadow:0 3px 6px rgba(0,0,0,.25)}
+.now-book{all:unset;cursor:pointer;display:flex;gap:16px;align-items:flex-end;padding-bottom:10px;max-width:440px}
+.nb-cover{position:relative;flex-shrink:0;width:110px;transform:perspective(600px) rotateY(-8deg);transition:transform .25s}
+html[dir=rtl] .nb-cover{transform:perspective(600px) rotateY(8deg)}
+.now-book:hover .nb-cover,.now-book:focus-visible .nb-cover{transform:perspective(600px) rotateY(0) translateY(-4px)}
+.nb-cover img,.nb-cover .gen-cover{display:flex;width:110px;aspect-ratio:2/3;object-fit:cover;border-radius:3px 6px 6px 3px;box-shadow:-5px 8px 14px rgba(0,0,0,.35)}
+.gen-cover.mini{padding:10px 8px;border-width:2px}
+.gen-cover.mini .gc-t{font-size:.8rem}
+.ribbon{position:absolute;top:-4px;right:16px;width:12px;height:46px;background:#b5555a;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.nb-info{display:flex;flex-direction:column;gap:4px;padding-bottom:6px}
+.nb-info b{font-size:1.08rem;color:#3a2413}
+.nb-info>span{color:#6b4a2f}
+.now-book:focus-visible{outline:2px solid #b5555a;outline-offset:6px;border-radius:6px}
+.progress{display:block;width:180px;height:8px;border-radius:99px;background:#e6d8bd;overflow:hidden}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#b5555a,#d98a6a)}
+.progress.big{width:100%;margin:4px 0 2px}
+@media (max-width:760px){.lectern{padding:18px 14px 26px}.nb-cover,.nb-cover img,.nb-cover .gen-cover{width:92px}.progress{width:140px}}

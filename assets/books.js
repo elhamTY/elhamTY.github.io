@@ -27,7 +27,9 @@
     const S = window.SITE, box = document.querySelector('[data-bind="library"]');
     if (!S || !box || !S.data) return;
     const t = S.t, esc = S.esc, k = S.kuNum;
-    const books = (S.data.books || []).map((b, i) => ({ ...b, _i: i }));
+    const everything = (S.data.books || []).map((b, i) => ({ ...b, _i: i }));
+    const reading = everything.filter((b) => b.status === "reading");
+    const books = everything.filter((b) => b.status !== "reading");
     const langs = LANGS.filter((l) => books.some((b) => b.language === l));
     const cats = Object.keys(CAT_COLOR).filter((c) => books.some((b) => b.category === c));
     const q = state.q.trim().toLowerCase();
@@ -38,8 +40,18 @@
     // a few cozy objects between the books
     if (shelf.length) for (let i = 0, d = 0; i < DECOR.length && d < shelf.length; i++, d += 9) shelf.splice(Math.min(shelf.length, d + 6 + i), 0, `<div class="slot deco" aria-hidden="true"><span>${DECOR[i]}</span></div>`);
     else shelf = DECOR.slice(0, 4).map((e) => `<div class="slot deco" aria-hidden="true"><span>${e}</span></div>`);
-    const stat = books.length ? `<p class="lib-stats">${esc(k(books.length))} ${esc(t("books.books"))} · ${esc(k(langs.length))} ${esc(t("books.languages"))} · ${esc(k(cats.length))} ${esc(t("books.categories"))}</p>` : "";
+    const stat = books.length ? `<p class="lib-stats">${esc(k(books.length))} ${esc(t("books.booksRead"))} · ${esc(k(langs.length))} ${esc(t("books.languages"))} · ${esc(k(cats.length))} ${esc(t("books.categories"))}</p>` : "";
+    const nowHtml = !reading.length ? "" : `<section class="now-reading"><h2><i class="fa-solid fa-book-open-reader"></i> ${esc(t("books.nowReading"))}</h2>
+      <div class="lectern">${reading.map((b) => {
+        const pr = Math.max(0, Math.min(100, Number(b.progress) || 0)), c = colorOf(b);
+        const cover = b.cover && S.safeUrl(b.cover) ? `<img src="${esc(b.cover)}" alt="${esc(b.title)}">` : `<span class="gen-cover mini${light(c) ? " lt" : ""}" style="--c:${c}"><span class="gc-t">${esc(b.title)}</span></span>`;
+        return `<button class="now-book" data-book="${b._i}"><span class="nb-cover">${cover}<span class="ribbon"></span></span>
+          <span class="nb-info"><b>${esc(b.title)}</b><span>${esc(b.author || "")}</span>
+          ${b.started ? `<span class="muted small">${esc(t("books.started"))}: ${S.fmtDate(b.started)}</span>` : ""}
+          ${pr ? `<span class="progress" aria-label="${pr}%"><span style="width:${pr}%"></span></span><span class="muted small">${esc(k(pr))}%</span>` : ""}</span></button>`;
+      }).join("")}</div></section>`;
     box.innerHTML = `
+      ${nowHtml}
       ${stat}
       ${books.length ? `<div class="lib-filters">
         <div class="chips-row">${chip("lang", "all", t("books.allLangs"))}${langs.map((l) => chip("lang", l, t("books.lang." + l), books.filter((b) => b.language === l).length)).join("")}</div>
@@ -51,6 +63,8 @@
     renderCorner(S);
   }
 
+  // "2003", "2026-03" or "2026-03-14" -> shown in the visitor's language
+  const finishedText = (b, S) => S.fmtDate(String(b.finished || b.readYear || "").trim());
   function openBook(i) {
     const S = window.SITE, b = (S.data.books || [])[i];
     if (!b) return;
@@ -58,18 +72,21 @@
     const cover = b.cover && S.safeUrl(b.cover) ? `<img src="${esc(b.cover)}" alt="${esc(b.title)}" loading="lazy">`
       : `<div class="gen-cover${light(c) ? " lt" : ""}" style="--c:${c}"><span class="gc-t${rtlScript(b.title) ? " rtl" : ""}">${esc(b.title)}</span><span class="gc-a">${esc(b.author || "")}</span><span class="gc-orn">❦</span></div>`;
     const rows = [[t("books.author"), b.author], [t("books.language"), b.language && t("books.lang." + b.language)], [t("books.category"), b.category && t("books.cat." + b.category)],
-      [t("books.readIn"), b.readYear && k(b.readYear)], [t("books.pages"), b.pages && k(b.pages)]].filter(([, v]) => v);
+      [t("books.translator"), b.translator], [t("books.started"), b.started && S.fmtDate(b.started)],
+      [t("books.finished"), finishedText(b, S)], [t("books.pages"), b.pages && k(b.pages)]].filter(([, v]) => v);
+    const pr = b.status === "reading" ? Math.max(0, Math.min(100, Number(b.progress) || 0)) : 0;
     const note = S.tr(b.note);
     const dlg = document.querySelector(".book-modal") || document.body.appendChild(Object.assign(document.createElement("div"), { className: "book-modal" }));
     dlg.innerHTML = `<div class="bm-backdrop" data-close></div><div class="bm-card" role="dialog" aria-modal="true" aria-labelledby="bm-title">
       <button class="bm-x" data-close aria-label="${esc(t("books.close"))}"><i class="fa-solid fa-xmark"></i></button>
       <div class="bm-cover">${cover}</div>
       <div class="bm-body">
-        <p class="eyebrow">${esc(t("books.fromLibrary"))}</p>
+        <p class="eyebrow">${esc(t(b.status === "reading" ? "books.nowReading" : "books.fromLibrary"))}</p>
         <h2 id="bm-title" class="${rtlScript(b.title) ? "rtl" : ""}">${esc(b.title)}</h2>
         ${b.subtitle ? `<p class="muted">${esc(b.subtitle)}</p>` : ""}
         ${stars(b.rating, S)}
         <dl>${rows.map(([l, v]) => `<dt>${esc(l)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+        ${pr ? `<div class="progress big"><span style="width:${pr}%"></span></div><p class="muted small">${esc(k(pr))}% ${esc(t("books.done"))}</p>` : ""}
         ${note ? `<div class="bm-note"><b>${esc(t("books.myNotes"))}</b><p>${esc(note)}</p></div>` : ""}
         ${b.link && S.safeUrl(b.link) ? `<a class="btn primary" href="${esc(b.link)}" target="_blank" rel="noopener"><i class="fa-solid fa-book-open"></i>${esc(t("books.more"))}</a>` : ""}
       </div></div>`;
