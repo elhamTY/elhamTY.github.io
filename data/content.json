@@ -1997,6 +1997,15 @@
  ],
  "certificates": [
   {
+   "id": "c-kaggle-mlx",
+   "category": "training",
+   "date": "2026-12-20",
+   "title": "Machine Learning Explainability",
+   "issuer": "Kaggle Learn",
+   "file": "files/certificates/2026-kaggle-machine-learning-explainability.jpg",
+   "note": ""
+  },
+  {
    "id": "c-bestfaculty2022",
    "category": "award",
    "date": "2022-04-06",
