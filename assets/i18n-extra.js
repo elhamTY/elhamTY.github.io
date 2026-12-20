@@ -5,7 +5,11 @@
     en: {
       navGroup: { research: "Research", teaching: "Teaching" },
       dd: { teaching: "Courses & materials", students: "For students", citations: "Citation analysis", coauthors: "Co-authors", projects: "Projects & datasets", demos: "Model demos", talks: "Talks & awards" },
-      pages: { students: "For students", studentsSub: "Project and thesis topics, what I look for, how to apply and office hours" },
+      pages: { students: "For students", studentsSub: "Project and thesis topics, what I look for, how to apply and office hours", talks: "Talks & awards", talksSub: "Invited talks, conference presentations, posters, grants and honours" },
+      tk: { talks: "Talks & presentations", soon: "My talks and conference presentations will be listed here, with slides where possible.",
+        type: { invited: "Invited talk", keynote: "Keynote", oral: "Oral presentation", poster: "Poster", seminar: "Seminar", workshop: "Workshop / tutorial", panel: "Panel", other: "Talk" },
+        slides: "Slides", video: "Video", paper: "Paper", event: "Event page", grants: "Grants & scholarships", grantsSoon: "Grants and scholarships will be listed here.",
+        awards: "Honours & awards", awardsSoon: "Honours and awards will be listed here.", allCerts: "All certificates & awards", nTalks: "talks & presentations", nAwards: "honours & awards", nGrants: "grants & scholarships", online: "Online" },
       stu: {
         topics: "Open project & thesis topics", topicsSoon: "Project and thesis topics will be announced here. You are welcome to write to me with your own idea.",
         level: { undergrad: "Undergraduate project", "2209a": "TÜBİTAK 2209-A", msc: "MSc thesis", phd: "PhD thesis", intern: "Internship", any: "Any level" },
@@ -18,7 +22,11 @@
     tr: {
       navGroup: { research: "Araştırma", teaching: "Eğitim" },
       dd: { teaching: "Dersler ve materyaller", students: "Öğrenciler için", citations: "Atıf analizi", coauthors: "Ortak yazarlar", projects: "Projeler ve veri setleri", demos: "Model demoları", talks: "Sunumlar ve ödüller" },
-      pages: { students: "Öğrenciler için", studentsSub: "Proje ve tez konuları, öğrencilerde aradıklarım, başvuru ve görüşme saatleri" },
+      pages: { students: "Öğrenciler için", studentsSub: "Proje ve tez konuları, öğrencilerde aradıklarım, başvuru ve görüşme saatleri", talks: "Sunumlar ve ödüller", talksSub: "Davetli konuşmalar, kongre sunumları, posterler, destekler ve ödüller" },
+      tk: { talks: "Konuşmalar ve sunumlar", soon: "Konuşmalarım ve kongre sunumlarım, mümkün olduğunca slaytlarıyla birlikte burada listelenecektir.",
+        type: { invited: "Davetli konuşma", keynote: "Açılış konuşması", oral: "Sözlü sunum", poster: "Poster", seminar: "Seminer", workshop: "Atölye / eğitim", panel: "Panel", other: "Konuşma" },
+        slides: "Slaytlar", video: "Video", paper: "Makale", event: "Etkinlik sayfası", grants: "Destekler ve burslar", grantsSoon: "Destekler ve burslar burada listelenecektir.",
+        awards: "Onur ve ödüller", awardsSoon: "Ödüller burada listelenecektir.", allCerts: "Tüm sertifika ve ödüller", nTalks: "konuşma ve sunum", nAwards: "onur ve ödül", nGrants: "destek ve burs", online: "Çevrim içi" },
       stu: {
         topics: "Açık proje ve tez konuları", topicsSoon: "Proje ve tez konuları burada duyurulacaktır. Kendi fikrinizle de bana yazabilirsiniz.",
         level: { undergrad: "Lisans projesi", "2209a": "TÜBİTAK 2209-A", msc: "Yüksek lisans tezi", phd: "Doktora tezi", intern: "Staj", any: "Her düzey" },
@@ -31,7 +39,11 @@
     ku: {
       navGroup: { research: "توێژینەوە", teaching: "وانەوتنەوە" },
       dd: { teaching: "وانە و کەرەستەکان", students: "بۆ خوێندکاران", citations: "شیکاری ئاماژەپێدان", coauthors: "هاوبەشە نووسەران", projects: "پرۆژە و داتاسێتەکان", demos: "تاقیکردنەوەی مۆدێلەکان", talks: "وتار و خەڵاتەکان" },
-      pages: { students: "بۆ خوێندکاران", studentsSub: "بابەتی پرۆژە و نامە، ئەوەی لە خوێندکاردا بەدوایدا دەگەڕێم، چۆنیەتی پێشکەشکردن و کاتەکانی چاوپێکەوتن" },
+      pages: { students: "بۆ خوێندکاران", studentsSub: "بابەتی پرۆژە و نامە، ئەوەی لە خوێندکاردا بەدوایدا دەگەڕێم، چۆنیەتی پێشکەشکردن و کاتەکانی چاوپێکەوتن", talks: "وتار و خەڵاتەکان", talksSub: "وتاری بانگهێشتکراو، پێشکەشکردن لە کۆنفرانس، پۆستەر، پاڵپشتی و خەڵاتەکان" },
+      tk: { talks: "وتار و پێشکەشکردنەکان", soon: "وتار و پێشکەشکردنەکانم لە کۆنفرانسەکاندا لێرە دادەنرێن، لەگەڵ سلایدەکانیان ئەگەر بکرێت.",
+        type: { invited: "وتاری بانگهێشتکراو", keynote: "وتاری سەرەکی", oral: "پێشکەشکردنی زارەکی", poster: "پۆستەر", seminar: "سیمینار", workshop: "وۆرکشۆپ / خول", panel: "پانێڵ", other: "وتار" },
+        slides: "سلاید", video: "ڤیدیۆ", paper: "توێژینەوە", event: "پەڕەی چالاکی", grants: "پاڵپشتی و بورسەکان", grantsSoon: "پاڵپشتی و بورسەکان لێرە دادەنرێن.",
+        awards: "خەڵات و ڕێزلێنان", awardsSoon: "خەڵاتەکان لێرە دادەنرێن.", allCerts: "هەموو بڕوانامە و خەڵاتەکان", nTalks: "وتار و پێشکەشکردن", nAwards: "خەڵات و ڕێزلێنان", nGrants: "پاڵپشتی و بورس", online: "ئۆنلاین" },
       stu: {
         topics: "بابەتە کراوەکانی پرۆژە و نامە", topicsSoon: "بابەتەکانی پرۆژە و نامە لێرە ڕادەگەیەنرێن. دەتوانیت بە بیرۆکەی خۆشتەوە بۆم بنووسیت.",
         level: { undergrad: "پرۆژەی بەکالۆریۆس", "2209a": "TÜBİTAK 2209-A", msc: "نامەی ماستەر", phd: "نامەی دکتۆرا", intern: "ڕاهێنانی کار", any: "هەموو ئاستێک" },

@@ -58,7 +58,7 @@
       return `<div class="nav-dd"><span class="dd-head" aria-hidden="true">${esc(label)}</span><button class="dd-btn${on ? " active" : ""}" aria-expanded="false" aria-haspopup="true">${esc(label)} <i class="fa-solid fa-chevron-down" style="font-size:.7em"></i></button>
         <div class="dd-menu">${items.map(([k, ic, lab]) => `<a href="${k}.html${q}"${cur(k)}><i class="${ic}"></i>${esc(lab || t("dd." + k) || t("nav." + k))}</a>`).join("")}</div></div>`;
     };
-    const has = (k) => !["demos", "talks"].includes(k);
+    const has = (k) => !["demos"].includes(k);
     const RESEARCH = [["citations", "fa-solid fa-chart-pie"], ["coauthors", "fa-solid fa-circle-nodes"], ["projects", "fa-solid fa-diagram-project"], ["demos", "fa-solid fa-flask-vial"], ["talks", "fa-solid fa-microphone-lines"]].filter(([k]) => has(k));
     const TEACH = [["teaching", "fa-solid fa-chalkboard-user"], ["students", "fa-solid fa-user-graduate"]].filter(([k]) => has(k));
     const PERSONAL = [["books", "fa-solid fa-book", t("nav.books")], ["art", "fa-solid fa-palette", t("nav.art")], ["music", "fa-solid fa-record-vinyl", t("nav.music")], ["travel", "fa-solid fa-earth-europe", t("nav.travel")]];

@@ -78,7 +78,61 @@
     box.innerHTML = html;
   }
 
-  const R = { students };
+  // ------------------------------------------------------------------ talks & awards
+  const TALK_ICON = { invited: "fa-solid fa-microphone-lines", keynote: "fa-solid fa-star", oral: "fa-solid fa-person-chalkboard", poster: "fa-solid fa-image", seminar: "fa-solid fa-users", workshop: "fa-solid fa-screwdriver-wrench", panel: "fa-solid fa-people-group", other: "fa-solid fa-comment" };
+  function talks() {
+    const box = bind("talks"); if (!box) return;
+    const { data, t, tr, esc, safeUrl, kuNum, fmtDate } = S();
+    const list = [...(data.talks || [])].sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+    const grants = [...(data.grants || [])].sort((a, b) => String(b.year || "").localeCompare(String(a.year || "")));
+    const awards = (data.certificates || []).filter((c) => c.category === "award").sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+    const q = qs();
+    let html = `<div class="tk-stats">
+      <a href="#talks" class="stat"><b>${esc(kuNum(list.length))}</b><span>${esc(t("tk.nTalks"))}</span></a>
+      <a href="#awards" class="stat"><b>${esc(kuNum(awards.length))}</b><span>${esc(t("tk.nAwards"))}</span></a>
+      <a href="#grants" class="stat"><b>${esc(kuNum(grants.length))}</b><span>${esc(t("tk.nGrants"))}</span></a></div>`;
+
+    html += `<h2 id="talks">${esc(t("tk.talks"))}</h2>`;
+    if (!list.length) html += soon(t("tk.soon"), "fa-solid fa-microphone-lines");
+    else {
+      let year = null;
+      html += `<div class="talk-list">`;
+      list.forEach((x) => {
+        const y = String(x.date || "").slice(0, 4);
+        if (y && y !== year) { year = y; html += `<div class="year-h">${esc(kuNum(y))}</div>`; }
+        const ty = TALK_ICON[x.type] ? x.type : "other";
+        const acts = [];
+        const slides = safeUrl(x.slides) || safeUrl(x.slidesLink);
+        if (slides) acts.push(`<a class="btn primary" href="${esc(slides)}" target="_blank" rel="noopener"><i class="fa-solid fa-file-powerpoint"></i>${esc(t("tk.slides"))}</a>`);
+        if (safeUrl(x.video)) acts.push(`<a class="btn" href="${esc(x.video)}" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i>${esc(t("tk.video"))}</a>`);
+        const paper = x.paper && (data.publications || []).find((p) => p.id === x.paper);
+        if (paper && window.PaperPage && window.PaperPage.hasPage(paper)) acts.push(`<a class="btn" href="${esc(window.PaperPage.fileName(paper))}"><i class="fa-solid fa-file-lines"></i>${esc(t("tk.paper"))}</a>`);
+        if (safeUrl(x.link)) acts.push(`<a class="btn" href="${esc(x.link)}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>${esc(t("tk.event"))}</a>`);
+        html += `<article class="talk"><div class="talk-ic ${ty}"><i class="${TALK_ICON[ty]}"></i></div><div class="talk-body">
+          <div class="talk-meta"><span class="badge">${esc(t("tk.type." + ty))}</span>${x.date ? `<span>${fmtDate(x.date)}</span>` : ""}${x.place ? `<span><i class="fa-solid fa-location-dot"></i> ${esc(x.place)}</span>` : ""}</div>
+          <h3>${esc(tr(x.title))}</h3>${x.event ? `<p class="talk-event">${esc(x.event)}</p>` : ""}
+          ${tr(x.desc) ? `<div class="prose small muted">${prose(tr(x.desc))}</div>` : ""}
+          ${acts.length ? `<div class="pub-actions talk-acts">${acts.join("")}</div>` : ""}</div></article>`;
+      });
+      html += `</div>`;
+    }
+
+    html += `<h2 class="mt" id="awards">${esc(t("tk.awards"))}</h2>`;
+    if (!awards.length) html += soon(t("tk.awardsSoon"), "fa-solid fa-trophy");
+    else html += `<div class="award-grid">` + awards.map((c) => `<div class="award"><i class="fa-solid fa-trophy"></i><div><b>${esc(tr(c.title))}</b>
+        <div class="muted small">${esc(tr(c.issuer))}${c.issuer && c.date ? " · " : ""}${fmtDate(c.date)}</div>
+        ${c.file && safeUrl(c.file) ? `<a class="small" href="${esc(c.file)}" target="_blank" rel="noopener">${esc(t("certs.view"))} →</a>` : ""}</div></div>`).join("") + `</div>
+      <div class="more-row"><a class="btn more-link" href="certificates.html${q}">${esc(t("tk.allCerts"))} <i class="fa-solid fa-arrow-right flip"></i></a></div>`;
+
+    html += `<h2 class="mt" id="grants">${esc(t("tk.grants"))}</h2>`;
+    if (!grants.length) html += soon(t("tk.grantsSoon"), "fa-solid fa-hand-holding-dollar");
+    else html += `<ul class="plain grant-list">` + grants.map((g) => `<li><b>${esc(tr(g.title))}</b>${safeUrl(g.link) ? ` <a href="${esc(g.link)}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : ""}
+        <div class="muted small">${[g.funder && esc(g.funder), tr(g.role) && esc(tr(g.role)), g.year && esc(kuNum(g.year))].filter(Boolean).join(" · ")}</div>
+        ${tr(g.note) ? `<div class="small">${esc(tr(g.note))}</div>` : ""}</li>`).join("") + `</ul>`;
+    box.innerHTML = html;
+  }
+
+  const R = { students, talks };
   window.EXTRAS = { prose, soon, R };
   document.addEventListener("site:render", () => { if (R[PAGE]) R[PAGE](); });
 })();

@@ -23,3 +23,23 @@
 .quick-links i{color:var(--accent);font-size:1.1rem}
 @media (max-width:900px){.quick-links{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.quick-links{grid-template-columns:1fr}}
+/* talks & awards */
+.tk-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:34px}
+.tk-stats .stat{color:inherit}
+.tk-stats .stat:hover{border-color:var(--navy);text-decoration:none}
+.talk-list .year-h:first-child{margin-top:0}
+.talk{display:grid;grid-template-columns:46px 1fr;gap:16px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.talk-ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--mint);color:var(--deep);font-size:1.1rem}
+.talk-ic.invited,.talk-ic.keynote{background:var(--blush);color:#8f3a3f}
+.talk-ic.poster{background:#fdf0d8;color:#7a5a12}
+.talk h3{margin:4px 0 2px;color:var(--ink);font-size:1.05rem}
+.talk-meta{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;font-size:.85rem;color:var(--muted)}
+.talk-meta i{color:var(--accent)}
+.talk-event{margin:0;color:var(--ink-2);font-style:italic;font-size:.93rem}
+.talk-acts{justify-content:flex-start;margin-top:8px}
+.award-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.award{display:flex;gap:14px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+.award>i{font-size:1.4rem;color:#c49a2c;margin-top:2px}
+.award b{display:block;line-height:1.35;font-size:.97rem}
+.grant-list li{padding:12px 0}
+@media (max-width:620px){.tk-stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.tk-stats .stat{padding:10px}.tk-stats .stat b{font-size:1.4rem}.tk-stats .stat span{font-size:.75rem}}

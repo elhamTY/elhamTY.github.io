@@ -293,6 +293,23 @@
         { k: "status", t: "select", l: "Status", opts: [["open", "Open"], ["taken", "Taken"], ["soon", "Soon"]] },
         { k: "desc", t: "i18n", area: true, l: "Short description" }, { k: "skills", t: "text", l: "Useful skills (optional)", help: "e.g. Python, PyTorch, OpenCV" },
         { k: "link", t: "text", l: "Link for details (optional)" }] },
+    talks: { title: "Talks & presentations", icon: "fa-solid fa-microphone-lines", folder: "files/talks",
+      hint: "Invited talks, conference presentations, posters and seminars. They appear on the “Talks & awards” page, newest first. Upload the slides (PDF is best) or paste a link.",
+      label: (x) => [txt(x.title), [x.type, x.event, x.date].filter(Boolean).join(" · ")],
+      fields: [{ k: "title", t: "i18n", l: "Title of the talk", req: true },
+        { k: "type", t: "select", l: "Type", opts: [["oral", "Oral presentation"], ["invited", "Invited talk"], ["keynote", "Keynote"], ["poster", "Poster"], ["seminar", "Seminar"], ["workshop", "Workshop / tutorial"], ["panel", "Panel"], ["other", "Other"]] },
+        { k: "event", t: "text", l: "Event / conference", help: "e.g. 7th International Conference on … (ICAIAME 2026)" },
+        { k: "place", t: "text", l: "City, country (or Online)" }, { k: "date", t: "text", l: "Date", help: "YYYY-MM-DD, YYYY-MM or YYYY", def: today },
+        { k: "slides", t: "file", l: "Slides (PDF/PPTX, optional)", accept: ".pdf,.ppt,.pptx" }, { k: "slidesLink", t: "text", l: "…or a link to the slides", help: "Google Drive, SlideShare, Zenodo…" },
+        { k: "video", t: "text", l: "Video link (optional)", help: "YouTube or recording link" },
+        { k: "paper", t: "select", l: "Related paper (optional)", opts: () => [["", "—"]].concat((data.publications || []).filter((p) => p.id && p.status !== "review").map((p) => [p.id, p.year + " · " + String(p.title).slice(0, 90)])) },
+        { k: "link", t: "text", l: "Event page link (optional)" }, { k: "desc", t: "i18n", area: true, l: "Short note (optional)" }] },
+    grants: { title: "Grants & scholarships", icon: "fa-solid fa-hand-holding-dollar",
+      hint: "Research grants, travel grants and scholarships. Shown on the “Talks & awards” page. (Funded research projects go under “Research projects”; honours and awards are taken from your certificates in the group “Honours & awards”.)",
+      label: (x) => [txt(x.title), [x.funder, x.year].filter(Boolean).join(" · ")],
+      fields: [{ k: "title", t: "i18n", l: "Grant / scholarship", req: true }, { k: "funder", t: "text", l: "Given by", help: "e.g. TÜBİTAK, YTB, Erasmus+" },
+        { k: "year", t: "text", l: "Year or period" }, { k: "role", t: "i18n", l: "Your role (optional)", help: "e.g. Recipient | Principal investigator" },
+        { k: "link", t: "text", l: "Link (optional)" }, { k: "note", t: "i18n", l: "Note (optional)" }] },
     datasets: { title: "Datasets", icon: "fa-solid fa-database", hint: "Public datasets you created (Mendeley Data, Zenodo, Kaggle…). Until you add one, the Datasets section shows a “will be shared here” note.",
       label: (x) => [txt(x.name), x.doi || x.link || ""],
       fields: [{ k: "name", t: "i18n", l: "Dataset name", req: true }, { k: "desc", t: "i18n", area: true, l: "Short description" }, { k: "doi", t: "text", l: "Dataset DOI", help: "e.g. 10.17632/xxxxxxxxxx.1" },
@@ -316,7 +333,7 @@
     const mk = (key, title, ic, n) => h("button", { class: current === key ? "on" : "", onclick: () => { current = key; editing = null; filter = ""; render(); } }, icon(ic), title, n != null ? h("span", { class: "n" }, n) : null);
     side.append(mk("news", S.news.title, S.news.icon, data.news.length), mk("certificates", S.certificates.title, S.certificates.icon, data.certificates.length),
       mk("publications", S.publications.title, S.publications.icon, data.publications.length), h("hr"));
-    ["coauthors", "books", "art", "music", "travels", "teaching", "materials", "supervision", "studentTopics", "students", "projects", "datasets", "software", "experience", "education", "service", "research", "languages", "ids", "citationMetrics", "citationsByYear"].forEach((k) => side.append(mk(k, S[k].title, S[k].icon, S[k].single ? null : (data[k] || []).length)));
+    ["coauthors", "books", "art", "music", "travels", "teaching", "materials", "supervision", "studentTopics", "students", "projects", "datasets", "talks", "grants", "software", "experience", "education", "service", "research", "languages", "ids", "citationMetrics", "citationsByYear"].forEach((k) => side.append(mk(k, S[k].title, S[k].icon, S[k].single ? null : (data[k] || []).length)));
     side.append(h("hr"), mk("profile", "Profile, photo & contact", "fa-solid fa-user", null), mk("settings", "Connection settings", "fa-solid fa-gear", null));
   }
   function render() { sidebar(); const m = $main(); m.replaceChildren(); if (!data || current === "settings") return renderConnect(m); if (current === "profile") return renderProfile(m); if (S[current] && S[current].single) return renderSingle(m); editing ? renderForm(m) : renderList(m); }
@@ -487,7 +504,7 @@
         if (current === "certificates" || current === "publications") { if (!item.title) item.title = ""; }
         const arr = data[current];
         if (isNew) {
-          if (["news", "publications", "certificates", "teaching", "materials", "supervision", "datasets", "books", "art", "music"].includes(current)) arr.unshift(item); else arr.push(item);
+          if (["news", "publications", "certificates", "teaching", "materials", "supervision", "datasets", "books", "art", "music", "talks", "grants"].includes(current)) arr.unshift(item); else arr.push(item);
         } else arr[editing.index] = item;
         if (announce && announce.checked) data.news.unshift(makeNews(current, item));
         await saveContent((isNew ? "Add to " : "Update ") + current + ": " + (txt(item.title) || txt(item.name) || txt(item.text) || "").slice(0, 60));
