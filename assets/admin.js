@@ -116,7 +116,8 @@
     });
   }
   async function uploadFile(file, folder, baseName) {
-    if (folder === "img/books" || folder === "img/music") file = await shrinkImage(file, 900);
+    if (["img/books", "img/music", "img/people"].includes(folder)) file = await shrinkImage(file, 600);
+    if (folder === "img/places") file = await shrinkImage(file, 1200);
     if (folder === "img/art") file = await shrinkImage(file, 1800);
     const ext = (file.name.match(/\.[a-z0-9]+$/i) || [".bin"])[0].toLowerCase();
     let name = slug(baseName) + ext, p = folder + "/" + name, n = 2;
@@ -127,7 +128,7 @@
 
   // ------------------------------------------------------------------ paper pages (Google Scholar) + sitemap
   const PAGE_V = "20261220b";
-  const STATIC_PAGES = ["", "?lang=en", "?lang=tr", "?lang=ku", "publications.html", "citations.html", "projects.html", "teaching.html", "experience.html", "certificates.html", "books.html", "art.html", "music.html", "cv.html"];
+  const STATIC_PAGES = ["", "?lang=en", "?lang=tr", "?lang=ku", "publications.html", "citations.html", "projects.html", "teaching.html", "experience.html", "certificates.html", "coauthors.html", "books.html", "art.html", "music.html", "travel.html", "cv.html"];
   async function putText(p, text, message) {
     const f = await getFile(p);
     if (f && f.content && textFromB64(f.content) === text) return false;
@@ -213,6 +214,41 @@
         { k: "rating", t: "select", l: "Your rating", opts: [["", "—"], ["5", "★★★★★"], ["4", "★★★★"], ["3", "★★★"], ["2", "★★"], ["1", "★"]] },
         { k: "note", t: "i18n", area: true, l: "Your notes / what you liked (optional)" }, { k: "link", t: "text", l: "Link about the book (optional)", help: "Goodreads, publisher, Wikipedia…" },
         { k: "color", t: "select", l: "Spine colour", opts: [["", "Automatic (by category)"], ["burgundy", "Burgundy"], ["forest", "Forest green"], ["navy", "Navy"], ["mustard", "Mustard"], ["teal", "Teal"], ["walnut", "Walnut brown"], ["plum", "Plum"], ["rust", "Rust"], ["olive", "Olive"], ["slate", "Slate"], ["cream", "Cream"], ["rose", "Rose"]] }] },
+    coauthors: { title: "Co-authors", icon: "fa-solid fa-diagram-project", folder: "img/people",
+      hint: "Everyone in your publication list appears in the network automatically. Add someone here to give them a photo, university, country, profile link or email. Write their name as it appears in your papers; put other spellings under “Other spellings”. Add a photo or email only with the person’s permission.",
+      label: (x) => [x.name || "", [x.affiliation, x.countryCode].filter(Boolean).join(" · ")],
+      fields: [{ k: "name", t: "text", l: "Name (as in your papers)", req: true }, { k: "aliases", t: "text", l: "Other spellings (optional)", help: "Separate with ; e.g. Murat Köklü; M. Koklu" },
+        { k: "photo", t: "file", l: "Photo (optional)", accept: "image/*" }, { k: "affiliation", t: "text", l: "University / institution" },
+        { k: "countryCode", t: "text", l: "Country code (2 letters)", help: "TR Türkiye, IQ Iraq, IN India, AU Australia, SA Saudi Arabia, RO Romania, DZ Algeria, FR France, PL Poland, US United States…" },
+        { k: "link", t: "text", l: "Profile link", help: "Google Scholar, ORCID, university page…" }, { k: "email", t: "text", l: "Email (optional, only if public or agreed)" }] },
+    travels: { title: "Places I have been", icon: "fa-solid fa-earth-europe", folder: "img/places",
+      hint: "Cities for the map. Write the city and country, then press “Find on map” to fill in the coordinates.",
+      label: (x) => [x.city || "", [x.country, x.type, x.when].filter(Boolean).join(" · ")],
+      fields: [{ k: "city", t: "text", l: "City", req: true }, { k: "country", t: "text", l: "Country" },
+        { k: "type", t: "select", l: "Type", opts: [["visited", "Visited"], ["lived", "Lived / studied / worked"], ["conference", "Conference"]] },
+        { k: "when", t: "text", l: "When (optional)", help: "e.g. 2019, or 2022–2026" },
+        { k: "lat", t: "text", l: "Latitude" }, { k: "lng", t: "text", l: "Longitude" }, { k: "countryCode", t: "text", l: "Country code (2 letters, for the flag)" },
+        { k: "note", t: "i18n", area: true, l: "Note (optional)" }, { k: "photo", t: "file", l: "Photo (optional)", accept: "image/*" }],
+      extra: (form) => {
+        const btn = h("button", { class: "btn", type: "button" }, icon("fa-solid fa-location-crosshairs"), "Find on map");
+        const msg = h("small", { style: "margin-inline-start:10px" });
+        btn.addEventListener("click", async () => {
+          const v = (k) => form.querySelector(`[data-k="${k}"]`);
+          const q = [v("city").value, v("country").value].filter(Boolean).join(", ");
+          if (!q) { msg.textContent = "Write the city first."; return; }
+          msg.textContent = "Searching…";
+          try {
+            const r = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&accept-language=en&q=" + encodeURIComponent(q));
+            const j = await r.json();
+            if (!j.length) { msg.textContent = "Not found. Check the spelling, or type the coordinates."; return; }
+            v("lat").value = (+j[0].lat).toFixed(4); v("lng").value = (+j[0].lon).toFixed(4);
+            if (j[0].address && j[0].address.country_code) v("countryCode").value = j[0].address.country_code.toUpperCase();
+            if (!v("country").value && j[0].address) v("country").value = j[0].address.country || "";
+            msg.textContent = "Found: " + j[0].display_name;
+          } catch (e) { msg.textContent = "Search failed. Type the coordinates instead."; }
+        });
+        return h("div", { style: "margin:4px 0 14px" }, btn, msg);
+      } },
     art: { title: "My art world", icon: "fa-solid fa-palette", folder: "img/art",
       hint: "Your drawings and paintings. Canvas works get a wooden frame, paper works a white mount with a black frame. Photos are resized before upload.",
       label: (x) => [txt(x.title) || "Untitled", [x.medium, x.technique, x.year].filter(Boolean).join(" · ")],
@@ -264,7 +300,7 @@
     const mk = (key, title, ic, n) => h("button", { class: current === key ? "on" : "", onclick: () => { current = key; editing = null; filter = ""; render(); } }, icon(ic), title, n != null ? h("span", { class: "n" }, n) : null);
     side.append(mk("news", S.news.title, S.news.icon, data.news.length), mk("certificates", S.certificates.title, S.certificates.icon, data.certificates.length),
       mk("publications", S.publications.title, S.publications.icon, data.publications.length), h("hr"));
-    ["books", "art", "music", "teaching", "materials", "supervision", "projects", "datasets", "software", "experience", "education", "service", "research", "languages", "ids", "citationMetrics", "citationsByYear"].forEach((k) => side.append(mk(k, S[k].title, S[k].icon, (data[k] || []).length)));
+    ["coauthors", "books", "art", "music", "travels", "teaching", "materials", "supervision", "projects", "datasets", "software", "experience", "education", "service", "research", "languages", "ids", "citationMetrics", "citationsByYear"].forEach((k) => side.append(mk(k, S[k].title, S[k].icon, (data[k] || []).length)));
     side.append(h("hr"), mk("profile", "Profile, photo & contact", "fa-solid fa-user", null), mk("settings", "Connection settings", "fa-solid fa-gear", null));
   }
   function render() { sidebar(); const m = $main(); m.replaceChildren(); if (!data || current === "settings") return renderConnect(m); if (current === "profile") return renderProfile(m); editing ? renderForm(m) : renderList(m); }
@@ -410,6 +446,7 @@
     m.append(h("h2", {}, (isNew ? "Add to " : "Edit · ") + s.title));
     const form = h("form", { class: "card", onsubmit: (e) => e.preventDefault() });
     s.fields.forEach((f) => form.append(h("label", { class: "f" }, h("span", {}, f.l + (f.req ? " *" : "")), fieldControl(f, editing.item, files), f.help ? h("small", {}, f.help) : null)));
+    if (s.extra) form.append(s.extra(form));
     let announce = null;
     if (s.announce && isNew) { announce = h("input", { type: "checkbox", checked: true }); form.append(h("label", { class: "row", style: "margin:6px 0 16px" }, announce, "Also announce it in “Latest achievements”")); }
     const save = h("button", { class: "btn primary", type: "button" }, icon("fa-solid fa-floppy-disk"), "Save");

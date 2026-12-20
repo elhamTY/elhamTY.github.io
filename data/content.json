@@ -2410,5 +2410,246 @@
   }
  ],
  "art": [],
- "music": []
+ "music": [],
+ "coauthors": [
+  {
+   "name": "Murat Koklu",
+   "aliases": "Murat Köklü",
+   "photo": "",
+   "affiliation": "Selçuk University, Department of Computer Engineering",
+   "countryCode": "TR",
+   "link": "https://scholar.google.com/citations?user=ngbm2SMAAAAJ",
+   "email": ""
+  },
+  {
+   "name": "Ramazan Kursun",
+   "aliases": "Ramazan Kurşun",
+   "photo": "",
+   "affiliation": "Selçuk University, Güneysınır Vocational School",
+   "countryCode": "TR",
+   "link": "https://scholar.google.com/citations?user=8AG04Z4AAAAJ",
+   "email": ""
+  },
+  {
+   "name": "Ilkay Cinar",
+   "aliases": "İlkay Çınar",
+   "photo": "",
+   "affiliation": "Selçuk University, Department of Computer Engineering",
+   "countryCode": "TR",
+   "link": "https://scholar.google.com/citations?user=a-76lE0AAAAJ",
+   "email": ""
+  },
+  {
+   "name": "Yavuz Selim Taspinar",
+   "aliases": "Yavuz Selim Taşpınar",
+   "photo": "",
+   "affiliation": "Selçuk University, Department of Mechatronics Engineering",
+   "countryCode": "TR",
+   "link": "https://scholar.google.com/citations?user=S67iK4MAAAAJ",
+   "email": ""
+  },
+  {
+   "name": "Ganesh Babu Loganathan",
+   "aliases": "",
+   "photo": "",
+   "affiliation": "Easwari Engineering College, Department of Robotics and Automation",
+   "countryCode": "IN",
+   "link": "https://scholar.google.com/citations?user=SIT_EOYAAAAJ",
+   "email": ""
+  },
+  {
+   "name": "Seyedali Mirjalili",
+   "aliases": "",
+   "photo": "",
+   "affiliation": "Torrens University Australia",
+   "countryCode": "AU",
+   "link": "https://scholar.google.com/citations?user=TJHmrREAAAAJ",
+   "email": ""
+  },
+  {
+   "name": "Ilker Ali Ozkan",
+   "aliases": "İlker Ali Özkan",
+   "photo": "",
+   "affiliation": "Selçuk University, Department of Computer Engineering",
+   "countryCode": "TR",
+   "link": "https://scholar.google.com/citations?user=4uZaOhYAAAAJ",
+   "email": ""
+  },
+  {
+   "name": "Sakir Tasdemir",
+   "aliases": "Şakir Taşdemir",
+   "photo": "",
+   "affiliation": "Selçuk University",
+   "countryCode": "TR",
+   "link": "https://scholar.google.com/citations?user=JJAWpTQAAAAJ",
+   "email": ""
+  },
+  {
+   "name": "Kemal Tutuncu",
+   "aliases": "Kemal Tütüncü",
+   "photo": "",
+   "affiliation": "Selçuk University",
+   "countryCode": "TR",
+   "link": "https://scholar.google.com/citations?user=KhpkPhUAAAAJ",
+   "email": ""
+  },
+  {
+   "name": "Humar Kahramanli Ornek",
+   "aliases": "Humar Kahramanlı Örnek",
+   "photo": "",
+   "affiliation": "Selçuk University, Department of Computer Engineering",
+   "countryCode": "TR",
+   "link": "https://scholar.google.com/citations?user=-hcMoJYAAAAJ",
+   "email": ""
+  },
+  {
+   "name": "Ridvan Saracoglu",
+   "aliases": "Rıdvan Saraçoğlu",
+   "photo": "",
+   "affiliation": "Van Yüzüncü Yıl University",
+   "countryCode": "TR",
+   "link": "https://scholar.google.com/citations?user=s5kXzJkAAAAJ",
+   "email": ""
+  },
+  {
+   "name": "Mohammad Gouse Galety",
+   "aliases": "",
+   "photo": "",
+   "affiliation": "Samarkand International University of Technology, Department of Artificial Intelligence",
+   "countryCode": "UZ",
+   "link": "https://scholar.google.com/citations?user=7tQTqRwAAAAJ",
+   "email": ""
+  },
+  {
+   "name": "Yonis Gulzar",
+   "aliases": "",
+   "photo": "",
+   "affiliation": "King Faisal University",
+   "countryCode": "SA",
+   "link": "https://scholar.google.com/citations?user=qstNlDcAAAAJ",
+   "email": ""
+  },
+  {
+   "name": "Amani Tahsin Yasin",
+   "aliases": "Amani Tahsin",
+   "photo": "",
+   "affiliation": "Tishk International University",
+   "countryCode": "IQ",
+   "link": "https://scholar.google.com/citations?user=VTk4Xp0AAAAJ",
+   "email": ""
+  },
+  {
+   "name": "Sylia Mekhmoukh Taleb",
+   "aliases": "Sylia Makhmoukh Taleb",
+   "photo": "",
+   "affiliation": "",
+   "countryCode": "",
+   "link": "",
+   "email": ""
+  },
+  {
+   "name": "Melek Tassoker",
+   "aliases": "Melek Tassoker Bulut; Melek Taşsöker",
+   "photo": "",
+   "affiliation": "",
+   "countryCode": "",
+   "link": "",
+   "email": ""
+  },
+  {
+   "name": "Nawroz Ibrahim Hamadamen",
+   "aliases": "Nawroz I. Hamadamen",
+   "photo": "",
+   "affiliation": "",
+   "countryCode": "",
+   "link": "",
+   "email": ""
+  },
+  {
+   "name": "Yavuz Unal",
+   "aliases": "Yavuz Ünal",
+   "photo": "",
+   "affiliation": "",
+   "countryCode": "",
+   "link": "",
+   "email": ""
+  }
+ ],
+ "travels": [
+  {
+   "city": "Erbil",
+   "country": "Iraq (Kurdistan Region)",
+   "countryCode": "IQ",
+   "lat": 36.1911,
+   "lng": 44.0092,
+   "type": "lived",
+   "when": "",
+   "note": {
+    "en": "B.Sc., Salahaddin University · teaching",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": ""
+  },
+  {
+   "city": "Van",
+   "country": "Türkiye",
+   "countryCode": "TR",
+   "lat": 38.5012,
+   "lng": 43.3729,
+   "type": "lived",
+   "when": "",
+   "note": {
+    "en": "M.Sc., Van Yüzüncü Yıl University",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": ""
+  },
+  {
+   "city": "Konya",
+   "country": "Türkiye",
+   "countryCode": "TR",
+   "lat": 37.8746,
+   "lng": 32.4932,
+   "type": "lived",
+   "when": "",
+   "note": {
+    "en": "Ph.D., Selçuk University",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": ""
+  },
+  {
+   "city": "Sinop",
+   "country": "Türkiye",
+   "countryCode": "TR",
+   "lat": 42.0231,
+   "lng": 35.1531,
+   "type": "lived",
+   "when": "2026",
+   "note": {
+    "en": "Sinop University",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": ""
+  },
+  {
+   "city": "Bucharest",
+   "country": "Romania",
+   "countryCode": "RO",
+   "lat": 44.4268,
+   "lng": 26.1025,
+   "type": "lived",
+   "when": "2025–2026",
+   "note": {
+    "en": "Erasmus+ exchange, University Politehnica of Bucharest",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": ""
+  }
+ ]
 }

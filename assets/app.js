@@ -50,8 +50,8 @@
     document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t(el.dataset.t)));
     document.querySelectorAll(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
     const nav = $(".nav");
-    const PAGES = ["publications", "citations", "projects", "teaching", "experience", "certificates"];
-    const PERSONAL = [["books", "fa-solid fa-book"], ["art", "fa-solid fa-palette"], ["music", "fa-solid fa-record-vinyl"]];
+    const PAGES = ["publications", "citations", "coauthors", "projects", "teaching", "experience", "certificates"];
+    const PERSONAL = [["books", "fa-solid fa-book"], ["art", "fa-solid fa-palette"], ["music", "fa-solid fa-record-vinyl"], ["travel", "fa-solid fa-earth-europe"]];
     const q = new URLSearchParams(location.search).has("lang") ? "?lang=" + lang : "";
     const link = (k) => {
       const href = PAGES.includes(k) || PERSONAL.some(([p]) => p === k) ? `${k}.html${q}` : (HOME ? `#${k}` : `index.html${q}#${k}`);
@@ -217,7 +217,7 @@
     set("certPreview", certs.map(certCard).join(""));
     set("moreCerts", moreBtn("certificates.html", t("allCerts"), data.certificates.length));
     const qq = new URLSearchParams(location.search).has("lang") ? "?lang=" + lang : "";
-    set("beyond", [["books", "📚", "pages.booksSub"], ["art", "🎨", "pages.artSub"], ["music", "🎶", "pages.musicSub"]].map(([k, em, sub]) =>
+    set("beyond", [["books", "📚", "pages.booksSub"], ["art", "🎨", "pages.artSub"], ["music", "🎶", "pages.musicSub"], ["travel", "🗺️", "pages.travelSub"]].map(([k, em, sub]) =>
       `<a href="${k}.html${qq}"><span class="em" aria-hidden="true">${em}</span><span><b>${esc(t("pages." + k))}</b><span>${esc(t(sub))}</span></span></a>`).join(""));
   }
 
