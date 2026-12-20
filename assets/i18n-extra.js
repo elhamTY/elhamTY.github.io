@@ -5,6 +5,9 @@
     en: {
       navGroup: { research: "Research", teaching: "Teaching" },
       cv: { pdf: "Download PDF" },
+      topics: { medical: "Medical & dental imaging", agri: "Agriculture & food", optim: "Optimization algorithms", biblio: "Reviews & bibliometrics", other: "Other AI applications" },
+      flt: { topic: "Topic", allTopics: "All topics", year: "Year", allYears: "All years", index: "Index", allIdx: "All indexes", q1: "Q1 journals", sci: "SCI-Expanded (Web of Science)", scopus: "Scopus", trIdx: "TR indexes",
+        oaOnly: "Open access only", sort: "Sort", newest: "Newest first", oldest: "Oldest first", cited: "Most cited", title: "Title A–Z", showing: "Showing {n} of {m}", clear: "Clear filters", link: "Copy link to this list", copied: "Link copied" },
       pubs: { ga: "Graphical abstract", plain: "Plain-language summary", citedBy: "Cited by {n}" },
       dd: { teaching: "Courses & materials", students: "For students", citations: "Citation analysis", coauthors: "Co-authors", projects: "Projects & datasets", demos: "Model demos", talks: "Talks & awards" },
       pages: { students: "For students", studentsSub: "Project and thesis topics, what I look for, how to apply and office hours", talks: "Talks & awards", talksSub: "Invited talks, conference presentations, posters, grants and honours", demos: "Model demos", demosSub: "Try my deep learning models in your browser: upload an image and see the prediction" },
@@ -26,6 +29,9 @@
     tr: {
       navGroup: { research: "Araştırma", teaching: "Eğitim" },
       cv: { pdf: "PDF indir" },
+      topics: { medical: "Tıbbi ve dental görüntüleme", agri: "Tarım ve gıda", optim: "Optimizasyon algoritmaları", biblio: "Derlemeler ve bibliyometri", other: "Diğer yapay zekâ uygulamaları" },
+      flt: { topic: "Konu", allTopics: "Tüm konular", year: "Yıl", allYears: "Tüm yıllar", index: "İndeks", allIdx: "Tüm indeksler", q1: "Q1 dergiler", sci: "SCI-Expanded (Web of Science)", scopus: "Scopus", trIdx: "TR dizinleri",
+        oaOnly: "Yalnızca açık erişim", sort: "Sıralama", newest: "En yeni", oldest: "En eski", cited: "En çok atıf alan", title: "Başlık (A–Z)", showing: "{m} yayından {n} tanesi gösteriliyor", clear: "Filtreleri temizle", link: "Bu listenin bağlantısını kopyala", copied: "Bağlantı kopyalandı" },
       pubs: { ga: "Grafik özet", plain: "Sade dilde özet", citedBy: "{n} atıf" },
       dd: { teaching: "Dersler ve materyaller", students: "Öğrenciler için", citations: "Atıf analizi", coauthors: "Ortak yazarlar", projects: "Projeler ve veri setleri", demos: "Model demoları", talks: "Sunumlar ve ödüller" },
       pages: { students: "Öğrenciler için", studentsSub: "Proje ve tez konuları, öğrencilerde aradıklarım, başvuru ve görüşme saatleri", talks: "Sunumlar ve ödüller", talksSub: "Davetli konuşmalar, kongre sunumları, posterler, destekler ve ödüller", demos: "Model demoları", demosSub: "Derin öğrenme modellerimi tarayıcınızda deneyin: bir görüntü yükleyin ve tahmini görün" },
@@ -47,6 +53,9 @@
     ku: {
       navGroup: { research: "توێژینەوە", teaching: "وانەوتنەوە" },
       cv: { pdf: "داگرتنی PDF" },
+      topics: { medical: "وێنەی پزیشکی و ددان", agri: "کشتوکاڵ و خۆراک", optim: "ئەلگۆریتمەکانی باشترکردن", biblio: "پێداچوونەوە و بیبلیۆمێتری", other: "بەکارهێنانی تری زیرەکی دەستکرد" },
+      flt: { topic: "بابەت", allTopics: "هەموو بابەتەکان", year: "ساڵ", allYears: "هەموو ساڵەکان", index: "ئیندێکس", allIdx: "هەموو ئیندێکسەکان", q1: "گۆڤارەکانی Q1", sci: "SCI-Expanded (Web of Science)", scopus: "Scopus", trIdx: "ئیندێکسە تورکییەکان",
+        oaOnly: "تەنها دەستگەیشتنی کراوە", sort: "ڕیزکردن", newest: "نوێترین", oldest: "کۆنترین", cited: "زۆرترین ئاماژەپێدان", title: "ناونیشان (A–Z)", showing: "{n} لە {m} پیشان دەدرێت", clear: "سڕینەوەی پاڵاوتنەکان", link: "بەستەری ئەم لیستە لەبەربگرەوە", copied: "بەستەر لەبەرگیرایەوە" },
       pubs: { ga: "پوختەی وێنەیی", plain: "پوختە بە زمانی سادە", citedBy: "{n} ئاماژەپێدان" },
       dd: { teaching: "وانە و کەرەستەکان", students: "بۆ خوێندکاران", citations: "شیکاری ئاماژەپێدان", coauthors: "هاوبەشە نووسەران", projects: "پرۆژە و داتاسێتەکان", demos: "تاقیکردنەوەی مۆدێلەکان", talks: "وتار و خەڵاتەکان" },
       pages: { students: "بۆ خوێندکاران", studentsSub: "بابەتی پرۆژە و نامە، ئەوەی لە خوێندکاردا بەدوایدا دەگەڕێم، چۆنیەتی پێشکەشکردن و کاتەکانی چاوپێکەوتن", talks: "وتار و خەڵاتەکان", talksSub: "وتاری بانگهێشتکراو، پێشکەشکردن لە کۆنفرانس، پۆستەر، پاڵپشتی و خەڵاتەکان", demos: "تاقیکردنەوەی مۆدێلەکان", demosSub: "مۆدێلەکانی فێربوونی قووڵم لە وێبگەڕەکەتدا تاقی بکەرەوە: وێنەیەک باربکە و پێشبینییەکە ببینە" },

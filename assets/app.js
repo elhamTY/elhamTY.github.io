@@ -7,7 +7,8 @@
   let oa = null; // data/openalex.json, refreshed every week by a GitHub Action
   const normDoi = (d) => String(d || "").toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//, "").trim();
   const citedBy = (p) => (oa && oa.works && p.doi ? oa.works[normDoi(p.doi)] : undefined);
-  const state = { pubTab: "all", q: "" };
+  const URLQ = new URLSearchParams(location.search);
+  const state = { pubTab: URLQ.get("type") || "all", q: URLQ.get("q") || "", topic: URLQ.get("topic") || "", year: URLQ.get("year") || "", idx: URLQ.get("idx") || "", oaOnly: URLQ.get("oa") === "1", sort: URLQ.get("sort") || "newest" };
 
   function pickLang() {
     const u = new URLSearchParams(location.search).get("lang");
@@ -172,16 +173,67 @@
       return `<button class="tab${state.pubTab === k ? " on" : ""}" role="tab" data-tab="${k}">${esc(t("pubs." + k))}<span class="n">${kuNum(c)}</span></button>`;
     }).join("");
   }
+  // Topics are recognised from the title (a publication can have more than one).
+  const TOPICS = [
+    ["medical", /dental|dentist|tooth|teeth|molar|mandib|maxill|implant|radiograph|\boral\b|panoramic|intraoral|mammogra|breast|cancer|colon|\bct\b|skin|melanoma|dermoscop|heart|health|covid|kidney|medical|clinic/i],
+    ["agri", /leaf|leaves|plant|fruit|seed|maize|\bcorn\b|hazelnut|apple|orange|banana|\bdates?\b|guava|potato|pumpkin|\bfigs?\b|okra|pomegranate|sugarcane|mulberry|soybean|groundnut|black gram|pudina|dragon|\beggs?\b|fish|biscuit|taralli|nutrition|food|meal|crop|agri/i],
+    ["optim", /optimi[sz]|swarm|wolf|cheetah|aquila|archimedes|henry gas|metaheuristic/i],
+    ["biblio", /bibliometric|\breview\b|survey|trends/i],
+  ];
+  const topicsOf = (p) => { const s = TOPICS.filter(([, re]) => re.test(p.title || "")).map(([k]) => k); return s.length ? s : ["other"]; };
+  const IDX = [["q1", /Q1/], ["sci", /SCI-Expanded/i], ["scopus", /Scopus/i], ["trIdx", /^TR/i]];
+  const sumText = (p) => (p.summary && typeof p.summary === "object" ? Object.values(p.summary).join(" ") : p.summary || "");
+  function filteredPubs(ignoreTab) {
+    const q = state.q.trim().toLowerCase();
+    let list = data.publications.filter((p) => (ignoreTab ? p.status !== "review" || state.pubTab === "review" : pubMatches(p, state.pubTab)));
+    if (q) list = list.filter((p) => [p.title, p.authors, p.venue, p.year, p.doi, sumText(p)].join(" ").toLowerCase().includes(q));
+    if (state.topic) list = list.filter((p) => topicsOf(p).includes(state.topic));
+    if (state.year) list = list.filter((p) => String(p.year) === state.year);
+    if (state.idx) { const re = (IDX.find(([k]) => k === state.idx) || [, /$^/])[1]; list = list.filter((p) => re.test(p.index || "")); }
+    if (state.oaOnly) list = list.filter((p) => p.license || p.file);
+    return list;
+  }
+  function syncUrl() {
+    const u = new URLSearchParams(location.search);
+    const put = (k, v, def) => (v && v !== def ? u.set(k, v) : u.delete(k));
+    put("type", state.pubTab, "all"); put("q", state.q.trim(), ""); put("topic", state.topic, ""); put("year", state.year, ""); put("idx", state.idx, ""); put("oa", state.oaOnly ? "1" : "", ""); put("sort", state.sort, "newest");
+    try { history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u : "") + location.hash); } catch (e) {}
+  }
+  function renderPubFilters() {
+    const box = bind("pubFilters"); if (!box) return;
+    const pubs = data.publications.filter((p) => p.status !== "review");
+    const topicN = (k) => pubs.filter((p) => topicsOf(p).includes(k)).length;
+    const years = [...new Set(pubs.map((p) => String(p.year)).filter(Boolean))].sort().reverse();
+    const idxs = IDX.filter(([, re]) => pubs.some((p) => re.test(p.index || "")));
+    const opt = (v, l, cur) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(l)}</option>`;
+    const sorts = [["newest", t("flt.newest")], ["oldest", t("flt.oldest")], ...(oa ? [["cited", t("flt.cited")]] : []), ["title", t("flt.title")]];
+    box.innerHTML = `<div class="topic-chips" role="group" aria-label="${esc(t("flt.topic"))}">
+        <button class="tchip${!state.topic ? " on" : ""}" data-topic="">${esc(t("flt.allTopics"))}</button>
+        ${["medical", "agri", "optim", "biblio", "other"].filter((k) => topicN(k)).map((k) => `<button class="tchip t-${k}${state.topic === k ? " on" : ""}" data-topic="${k}">${esc(t("topics." + k))}<span class="n">${kuNum(topicN(k))}</span></button>`).join("")}</div>
+      <div class="flt-row">
+        <label class="flt"><span>${esc(t("flt.year"))}</span><select data-flt="year">${opt("", t("flt.allYears"), state.year)}${years.map((y) => opt(y, kuNum(y), state.year)).join("")}</select></label>
+        ${idxs.length ? `<label class="flt"><span>${esc(t("flt.index"))}</span><select data-flt="idx">${opt("", t("flt.allIdx"), state.idx)}${idxs.map(([k]) => opt(k, t("flt." + k), state.idx)).join("")}</select></label>` : ""}
+        <label class="flt"><span>${esc(t("flt.sort"))}</span><select data-flt="sort">${sorts.map(([k, l]) => opt(k, l, state.sort)).join("")}</select></label>
+        <label class="flt chk"><input type="checkbox" data-flt="oaOnly"${state.oaOnly ? " checked" : ""}> <i class="fa-solid fa-lock-open"></i> ${esc(t("flt.oaOnly"))}</label>
+      </div>`;
+    const s = bind("pubSearch"); if (s && s.value !== state.q) s.value = state.q;
+  }
   function renderPubs() {
     if (!bind("pubList")) return;
-    const q = state.q.trim().toLowerCase();
-    let list = data.publications.filter((p) => pubMatches(p, state.pubTab));
-    if (q) list = list.filter((p) => [p.title, p.authors, p.venue, p.year, p.doi].join(" ").toLowerCase().includes(q));
-    list.sort((a, b) => (b.year - a.year) || 0);
+    const list = filteredPubs();
+    const total = data.publications.filter((p) => pubMatches(p, state.pubTab)).length;
+    const cites = (p) => citedBy(p) || 0;
+    const sorters = { newest: (a, b) => (b.year - a.year), oldest: (a, b) => (a.year - b.year), cited: (a, b) => cites(b) - cites(a) || (b.year - a.year), title: (a, b) => String(a.title).localeCompare(String(b.title)) };
+    list.sort(sorters[state.sort] || sorters.newest);
+    const active = state.q || state.topic || state.year || state.idx || state.oaOnly || state.sort !== "newest";
+    const cnt = bind("pubCount");
+    if (cnt) cnt.innerHTML = `<span>${esc(t("flt.showing").replace("{n}", kuNum(list.length)).replace("{m}", kuNum(total)))}</span>` +
+      (active ? ` <button class="linkish" data-clear-flt><i class="fa-solid fa-xmark"></i> ${esc(t("flt.clear"))}</button> <button class="linkish" data-copy-flt><i class="fa-solid fa-link"></i> ${esc(t("flt.link"))}</button>` : "");
     if (!list.length) { bind("pubList").innerHTML = `<div class="empty">${esc(t("pubs.none"))}</div>`; return; }
+    const byYear = state.sort === "newest" || state.sort === "oldest";
     let html = "", year = null;
     list.forEach((p) => {
-      if (p.year !== year) { year = p.year; html += `<div class="year-h">${esc(kuNum(year))}</div>`; }
+      if (byYear && p.year !== year) { year = p.year; html += `<div class="year-h">${esc(kuNum(year))}</div>`; }
       html += pubItem(p);
     });
     bind("pubList").innerHTML = html;
@@ -389,7 +441,7 @@
 
   window.SITE = { get lang() { return lang; }, get data() { return data; }, get oa() { return oa; }, t, tr, esc, kuNum, fmtDate, safeUrl, toast: (m) => toast(m) };
   function renderAll() {
-    applyStatic(); renderHero(); renderAbout(); renderResearch(); renderCharts(); renderPubTabs(); renderPubs(); renderHomePreviews();
+    applyStatic(); renderHero(); renderAbout(); renderResearch(); renderCharts(); renderPubTabs(); renderPubFilters(); renderPubs(); renderHomePreviews();
     renderProjects(); renderTeaching(); renderExperience(); renderCerts(); renderContact(); showVisits();
     document.dispatchEvent(new CustomEvent("site:render"));
   }
@@ -398,9 +450,13 @@
   function toast(msg) { const el = $(".toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 1800); }
   document.addEventListener("click", (e) => {
     const lb = e.target.closest(".lang button");
-    if (lb) { lang = lb.dataset.lang; try { localStorage.setItem("lang", lang); history.replaceState(null, "", "?lang=" + lang + location.hash); } catch (_) {} renderAll(); return; }
+    if (lb) { lang = lb.dataset.lang; try { localStorage.setItem("lang", lang); const u = new URLSearchParams(location.search); u.set("lang", lang); history.replaceState(null, "", "?" + u + location.hash); } catch (_) {} renderAll(); return; }
     const tab = e.target.closest("[data-tab]");
-    if (tab) { state.pubTab = tab.dataset.tab; renderPubTabs(); renderPubs(); return; }
+    if (tab) { state.pubTab = tab.dataset.tab; renderPubTabs(); renderPubs(); syncUrl(); return; }
+    const tc = e.target.closest("[data-topic]");
+    if (tc) { state.topic = tc.dataset.topic; renderPubFilters(); renderPubs(); syncUrl(); return; }
+    if (e.target.closest("[data-clear-flt]")) { Object.assign(state, { q: "", topic: "", year: "", idx: "", oaOnly: false, sort: "newest" }); renderPubFilters(); renderPubs(); syncUrl(); return; }
+    if (e.target.closest("[data-copy-flt]")) { (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(() => toast(t("flt.copied")), () => window.prompt("", location.href)); return; }
     const dd = e.target.closest(".dd-btn");
     document.querySelectorAll(".nav-dd.open").forEach((x) => { if (!dd || !x.contains(dd)) { x.classList.remove("open"); x.querySelector(".dd-btn").setAttribute("aria-expanded", "false"); } });
     if (dd) { const box = dd.parentElement, open = !box.classList.contains("open"); box.classList.toggle("open", open); dd.setAttribute("aria-expanded", String(open)); return; }
@@ -429,7 +485,12 @@
     if (e.target.closest(".nav a")) $(".nav").classList.remove("open");
   });
   let deb;
-  if (bind("pubSearch")) bind("pubSearch").addEventListener("input", (e) => { clearTimeout(deb); deb = setTimeout(() => { state.q = e.target.value; renderPubs(); }, 120); });
+  if (bind("pubSearch")) bind("pubSearch").addEventListener("input", (e) => { clearTimeout(deb); deb = setTimeout(() => { state.q = e.target.value; renderPubs(); syncUrl(); }, 120); });
+  document.addEventListener("change", (e) => {
+    const f = e.target.closest("[data-flt]"); if (!f) return;
+    state[f.dataset.flt] = f.type === "checkbox" ? f.checked : f.value;
+    renderPubs(); syncUrl();
+  });
 
   // ---------------------------------------------------------------- visit counter
   // Counts one visit per browser session (opening the site again later counts again);
@@ -475,7 +536,7 @@
 
   applyStatic();
   fetch("data/openalex.json?v=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j) => {
-    if (!j) return; oa = j; if (data) { renderHero(); renderCharts(); renderPubTabs(); renderPubs(); renderHomePreviews(); document.dispatchEvent(new CustomEvent("site:oa")); }
+    if (!j) return; oa = j; if (data) { renderHero(); renderCharts(); renderPubTabs(); renderPubFilters(); renderPubs(); renderHomePreviews(); document.dispatchEvent(new CustomEvent("site:oa")); }
   }).catch(() => {});
   fetch("data/content.json?v=" + Date.now(), { cache: "no-store" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
