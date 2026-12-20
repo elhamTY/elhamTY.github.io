@@ -132,7 +132,9 @@ ${meta.map(([k, val]) => `<meta name="${k}" content="${esc(val)}">`).join("\n")}
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:type" content="article">
-${gaOf(p) ? `<meta property="og:image" content="${SITE + esc(gaOf(p))}">\n<meta name="twitter:card" content="summary_large_image">` : ""}
+<meta property="og:image" content="${SITE + esc(gaOf(p) || "img/og/paper/" + String(p.id).replace(/[^A-Za-z0-9_-]/g, "") + ".jpg")}">
+<meta property="og:site_name" content="Dr. Elham Tahsin Yasin">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/vendor/fonts.css">
 <link rel="stylesheet" href="../assets/vendor/academicons/css/academicons.min.css">

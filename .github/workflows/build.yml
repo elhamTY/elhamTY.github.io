@@ -1,8 +1,9 @@
-name: Build CV PDF and paper pages
+name: Build CV PDF, paper pages and preview cards
 
 # Whenever your content changes (for example after saving in the admin page):
 #  - the page of every publication (read by Google Scholar) and the sitemap are rebuilt,
-#  - the CV is printed again to PDF in English, Turkish and Kurdish, so “Download CV” is always up to date.
+#  - the CV is printed again to PDF in English, Turkish and Kurdish, so “Download CV” is always up to date,
+#  - link preview pictures (shown by LinkedIn, WhatsApp, X…) are made for new or changed pages and papers.
 on:
   push:
     branches: [main]
@@ -35,17 +36,17 @@ jobs:
         run: npm install --no-save --no-package-lock playwright-core@1.49.1
       - name: Paper pages and sitemap
         run: node .github/scripts/papers.mjs
-      - name: CV PDF
+      - name: CV PDF and preview cards
         run: |
           python3 -m http.server 8000 >/dev/null 2>&1 &
           sleep 2
           node .github/scripts/build.mjs http://localhost:8000
       - name: Save
         run: |
-          git add -A files/cv paper sitemap.xml
+          git add -A files/cv paper sitemap.xml img/og
           if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
           git config user.name "site-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Rebuild CV PDF / paper pages"
+          git commit -m "Rebuild CV PDF / paper pages / preview cards"
           git pull --rebase -q origin main
           git push -q origin HEAD:main
