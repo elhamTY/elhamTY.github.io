@@ -167,7 +167,7 @@ ${gaOf(p) ? `<meta property="og:image" content="${SITE + esc(gaOf(p))}">\n<meta 
   ${!pdf && p.type !== "thesis" && p.type !== "patent" ? `<p class="muted small" style="margin-top:18px">The full text is available from the publisher. For a personal copy, please write to <a href="mailto:iyasin@sinop.edu.tr">iyasin@sinop.edu.tr</a>.</p>` : ""}
 </main>
 <footer class="footer"><div class="wrap"><span>© Elham Tahsin Yasin · Sinop University</span><a href="../index.html">elhamty.github.io</a></div></footer>
-</body>
+${/^[a-z0-9-]{2,40}$/.test(opts.goatcounter || "") ? `<script data-goatcounter="https://${opts.goatcounter}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n` : ""}</body>
 </html>
 `;
   }

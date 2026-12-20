@@ -129,7 +129,7 @@
   }
 
   // ------------------------------------------------------------------ paper pages (Google Scholar) + sitemap
-  const PAGE_V = "20261220o";
+  const PAGE_V = "20261220p";
   async function putText(p, text, message) {
     const f = await getFile(p);
     if (f && f.content && textFromB64(f.content) === text) return false;
@@ -138,7 +138,7 @@
   }
   async function writePaperPage(item) {
     if (!window.PaperPage || !window.PaperPage.hasPage(item)) return;
-    await putText(window.PaperPage.fileName(item), window.PaperPage.page(item, { version: PAGE_V }), "Update paper page " + item.id);
+    await putText(window.PaperPage.fileName(item), window.PaperPage.page(item, { version: PAGE_V, goatcounter: (data.profile && data.profile.goatcounter) || "" }), "Update paper page " + item.id);
   }
   async function writeSitemap() {
     if (!window.PaperPage) return;
@@ -605,7 +605,8 @@
     const F = [{ k: "photo", t: "file", l: "Profile photo (square JPG/PNG)", accept: "image/*" }, { k: "cv", t: "file", l: "Your own CV PDF (optional)", accept: ".pdf", help: "Leave empty: the site builds the CV PDF by itself (English, Turkish, Kurdish) a few minutes after every change. Upload a file only if you want visitors to get your own CV instead." },
       { k: "name", t: "text", l: "Name (Latin letters)" }, { k: "nameKu", t: "text", l: "Name in Kurdish" }, { k: "prefix", t: "i18n", l: "Prefix" }, { k: "title", t: "i18n", l: "Academic title" },
       { k: "department", t: "i18n", l: "Department" }, { k: "faculty", t: "i18n", l: "Faculty" }, { k: "university", t: "i18n", l: "University" }, { k: "location", t: "i18n", l: "City, country" },
-      { k: "bio", t: "i18n", area: true, l: "Biography" }, { k: "email", t: "text", l: "Email 1" }, { k: "email2", t: "text", l: "Email 2" }, { k: "phone", t: "text", l: "Office phone" }, { k: "office", t: "textarea", l: "Postal address" }];
+      { k: "bio", t: "i18n", area: true, l: "Biography" }, { k: "goatcounter", t: "text", l: "GoatCounter code (visitor statistics, optional)", help: "1) Create a free account at https://www.goatcounter.com/signup and choose a code, e.g. elhamty. 2) Write only the code here and save. 3) Your statistics (pages, countries, devices) are then at https://CODE.goatcounter.com. No cookies are used, so no cookie banner is needed." },
+      { k: "email", t: "text", l: "Email 1" }, { k: "email2", t: "text", l: "Email 2" }, { k: "phone", t: "text", l: "Office phone" }, { k: "office", t: "textarea", l: "Postal address" }];
     const prev = editing; editing = { index: 0, item: p };
     const form = h("form", { class: "card", onsubmit: (e) => e.preventDefault() });
     F.forEach((f) => form.append(h("label", { class: "f" }, h("span", {}, f.l), fieldControl(f, p, files), f.help ? h("small", {}, f.help) : null)));

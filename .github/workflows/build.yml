@@ -1,7 +1,8 @@
-name: Build CV PDF
+name: Build CV PDF and paper pages
 
-# Whenever your content changes (for example after saving in the admin page), the CV is printed
-# again to PDF in English, Turkish and Kurdish, so “Download CV” is always up to date.
+# Whenever your content changes (for example after saving in the admin page):
+#  - the page of every publication (read by Google Scholar) and the sitemap are rebuilt,
+#  - the CV is printed again to PDF in English, Turkish and Kurdish, so “Download CV” is always up to date.
 on:
   push:
     branches: [main]
@@ -10,9 +11,11 @@ on:
       - "cv.html"
       - "assets/cv.js"
       - "assets/i18n*.js"
+      - "assets/paperpage.js"
       - "img/photo*"
       - ".github/workflows/build.yml"
       - ".github/scripts/build.mjs"
+      - ".github/scripts/papers.mjs"
   workflow_dispatch:
 
 permissions:
@@ -30,17 +33,19 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install the browser driver
         run: npm install --no-save --no-package-lock playwright-core@1.49.1
-      - name: Build
+      - name: Paper pages and sitemap
+        run: node .github/scripts/papers.mjs
+      - name: CV PDF
         run: |
           python3 -m http.server 8000 >/dev/null 2>&1 &
           sleep 2
           node .github/scripts/build.mjs http://localhost:8000
       - name: Save
         run: |
-          git add -A files/cv
+          git add -A files/cv paper sitemap.xml
           if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
           git config user.name "site-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Rebuild CV PDF"
+          git commit -m "Rebuild CV PDF / paper pages"
           git pull --rebase -q origin main
           git push -q origin HEAD:main

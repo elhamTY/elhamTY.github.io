@@ -103,6 +103,10 @@
   render();
   fetch("data/content.json?v=" + Date.now(), { cache: "no-store" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((d) => { data = d; render(); })
+    .then((d) => {
+      data = d; render();
+      const code = String((d.profile && d.profile.goatcounter) || "").trim().toLowerCase();
+      if (/^[a-z0-9-]{2,40}$/.test(code)) { const s = document.createElement("script"); s.async = true; s.src = "https://gc.zgo.at/count.js"; s.dataset.goatcounter = `https://${code}.goatcounter.com/count`; document.body.appendChild(s); }
+    })
     .catch((err) => { $("#cv").textContent = "Could not load data/content.json (" + err.message + ")."; });
 })();

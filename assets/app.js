@@ -464,12 +464,21 @@
   }
   countVisit();
 
+  // Visitor statistics with GoatCounter (no cookies), when a code is set in the admin page.
+  function goatcounter() {
+    const code = String((data.profile && data.profile.goatcounter) || "").trim().toLowerCase();
+    if (!/^[a-z0-9-]{2,40}$/.test(code) || document.querySelector("script[data-goatcounter]")) return;
+    const s = document.createElement("script");
+    s.async = true; s.src = "https://gc.zgo.at/count.js"; s.dataset.goatcounter = `https://${code}.goatcounter.com/count`;
+    document.body.appendChild(s);
+  }
+
   applyStatic();
   fetch("data/openalex.json?v=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j) => {
     if (!j) return; oa = j; if (data) { renderHero(); renderCharts(); renderPubTabs(); renderPubs(); renderHomePreviews(); document.dispatchEvent(new CustomEvent("site:oa")); }
   }).catch(() => {});
   fetch("data/content.json?v=" + Date.now(), { cache: "no-store" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((d) => { data = d; renderAll(); })
+    .then((d) => { data = d; renderAll(); goatcounter(); })
     .catch((err) => { const el = $("main"); if (el) el.insertAdjacentHTML("afterbegin", `<p class="wrap empty">Could not load data/content.json (${esc(err.message)}).</p>`); });
 })();
