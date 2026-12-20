@@ -263,6 +263,7 @@ pre.bib{white-space:pre-wrap;word-break:break-word;font-size:.8rem;background:va
 .plain-txt{padding:0 0 14px;color:var(--ink-2)}
 .plain-txt[dir=rtl]{font-family:Calibri,Carlito,"Noto Sans Arabic",sans-serif}
 .badge.ga-b{background:#eef3fb;color:#2c4f7c;border-color:#d3def0}
+.badge.cited{background:#fff4e5;color:#8a4b08;border-color:#f3d9b1}
 a.badge:hover{text-decoration:none;filter:brightness(.97)}
 /* citations page */
 .cit-cards{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:10px}

@@ -5,6 +5,7 @@
   const API = "https://api.github.com";
   const CFG_KEY = "academicSiteAdmin";
   let cfg = loadCfg();
+  let oaData = null; // data/openalex.json written by the weekly GitHub Action
   let data = null, sha = null, current = "news", editing = null, filter = "";
 
   // ------------------------------------------------------------------ helpers
@@ -86,6 +87,7 @@
     if (f.content) text = textFromB64(f.content);
     else { const blob = await gh(`/repos/${cfg.owner}/${cfg.repo}/git/blobs/${f.sha}`); text = textFromB64(blob.content); }
     data = JSON.parse(text); sha = f.sha;
+    try { const o = await getFile("data/openalex.json"); oaData = o && o.content ? JSON.parse(textFromB64(o.content)) : null; } catch (e) { oaData = null; }
   }
   async function saveContent(message) {
     data.meta = data.meta || {}; data.meta.updated = today();
@@ -127,7 +129,7 @@
   }
 
   // ------------------------------------------------------------------ paper pages (Google Scholar) + sitemap
-  const PAGE_V = "20261220m";
+  const PAGE_V = "20261220n";
   async function putText(p, text, message) {
     const f = await getFile(p);
     if (f && f.content && textFromB64(f.content) === text) return false;
@@ -399,6 +401,7 @@
       } catch (e) { note.remove(); flash(m, "err", "Stopped: " + e.message); }
     } }, icon("fa-solid fa-rotate"), "Update paper pages") : null;
     m.append(h("div", { class: "toolbar" }, h("button", { class: "btn primary", onclick: () => { editing = { index: -1, item: {} }; render(); } }, icon("fa-solid fa-plus"), "Add new"), rebuild, arr.length > 8 ? search : null));
+    if (current === "publications") oaNotice(m);
     const ul = h("ul", { class: "items" }); m.append(ul);
     function draw() {
       ul.replaceChildren();
@@ -432,6 +435,31 @@
       }, "Deleted. The live site updates in about a minute.");
       render();
     }
+  }
+
+  // Papers OpenAlex knows that are not on the site yet (found by the weekly update).
+  function oaNotice(m) {
+    if (!oaData || !Array.isArray(oaData.notOnSite)) return;
+    const ignore = new Set(((data.meta && data.meta.oaIgnore) || []).map(String));
+    const list = oaData.notOnSite.filter((w) => !ignore.has(w.doi || w.title));
+    if (!list.length) return;
+    const TYPE = { article: "article", "proceedings-article": "conference", "book-chapter": "chapter", dissertation: "thesis", patent: "patent", review: "article", preprint: "article" };
+    const box = h("div", { class: "card oa-box" }, h("b", {}, icon("fa-solid fa-magnifying-glass"), " OpenAlex found " + list.length + " work" + (list.length > 1 ? "s" : "") + " that " + (list.length > 1 ? "are" : "is") + " not on your site yet"),
+      h("p", { class: "hint", style: "margin:4px 0 10px" }, "Checked on " + (oaData.updated || "?") + ". Add the ones that are yours; press “Not mine / hide” for the others (e.g. duplicates or someone with the same name)."));
+    list.forEach((w) => {
+      const rev = w.reviewId && data.publications.find((p) => p.id === w.reviewId);
+      const add = h("button", { class: "btn sm primary", onclick: () => {
+        if (rev) { const i = data.publications.indexOf(rev); editing = { index: i, item: { ...JSON.parse(JSON.stringify(rev)), status: "published", doi: w.doi || rev.doi, year: w.year || rev.year, venue: w.venue || rev.venue } }; }
+        else editing = { index: -1, item: { status: "published", type: TYPE[w.type] || "article", year: w.year, title: w.title, authors: w.authors, venue: w.venue, doi: w.doi } };
+        render(); window.scrollTo(0, 0);
+      } }, icon(rev ? "fa-solid fa-check" : "fa-solid fa-plus"), rev ? "Mark my “under review” paper as published" : "Add to my publications");
+      const hide = h("button", { class: "btn sm", onclick: async () => {
+        data.meta = data.meta || {}; data.meta.oaIgnore = (data.meta.oaIgnore || []).concat([w.doi || w.title]);
+        await withBusy(m, () => saveContent("Hide OpenAlex suggestion")); render();
+      } }, "Not mine / hide");
+      box.append(h("div", { class: "oa-item" }, h("div", {}, h("b", {}, w.title), h("small", {}, [w.year, w.venue, w.doi && "doi:" + w.doi].filter(Boolean).join(" · "))), h("div", { class: "oa-acts" }, add, hide)));
+    });
+    m.append(box);
   }
 
   async function withBusy(m, fn, okText) {

@@ -1,0 +1,37 @@
+name: Weekly OpenAlex update
+
+# Every Monday morning (07:17 Istanbul time) the citation numbers are refreshed from OpenAlex.
+# You can also run it by hand: Actions → "Weekly OpenAlex update" → "Run workflow".
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/openalex.yml", ".github/scripts/openalex.mjs"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-bot
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch OpenAlex data
+        run: node .github/scripts/openalex.mjs
+      - name: Save if changed
+        run: |
+          git add -N data/openalex.json 2>/dev/null || true
+          if git diff --quiet -- data/openalex.json; then echo "Nothing new."; exit 0; fi
+          git config user.name "site-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/openalex.json
+          git commit -m "OpenAlex weekly update"
+          git pull --rebase -q origin main
+          git push -q origin HEAD:main

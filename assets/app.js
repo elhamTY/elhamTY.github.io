@@ -4,6 +4,9 @@
   const LANGS = ["en", "tr", "ku"];
   let lang = pickLang();
   let data = null;
+  let oa = null; // data/openalex.json, refreshed every week by a GitHub Action
+  const normDoi = (d) => String(d || "").toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//, "").trim();
+  const citedBy = (p) => (oa && oa.works && p.doi ? oa.works[normDoi(p.doi)] : undefined);
   const state = { pubTab: "all", q: "" };
 
   function pickLang() {
@@ -106,7 +109,7 @@
       [data.certificates.length, t("stats.certificates")],
     ].filter((s) => s[0] !== "" && s[0] != null);
     bind("stats").innerHTML = stats.map(([v, l]) => `<div class="stat"><b>${esc(kuNum(v))}</b><span>${esc(l)}</span></div>`).join("");
-    const rows = data.citationMetrics || [];
+    const rows = (data.citationMetrics || []).map((r) => (oa && oa.author && /^openalex$/i.test(r.db) ? { ...r, pubs: oa.author.works, cites: oa.author.cites, h: oa.author.h, i10: oa.author.i10 } : r));
     const cm = bind("citeMetrics");
     if (!rows.length) { cm.innerHTML = ""; } else {
       const H = t("metricsCols");
@@ -192,6 +195,8 @@
         const sm = p.summary && typeof p.summary === "object" ? (p.summary.en || p.summary.tr || p.summary.ku) : p.summary;
         if (sm) badges.push(`<a class="badge ga-b" href="${pp}"><i class="fa-regular fa-lightbulb"></i> ${esc(t("pubs.plain"))}</a>`);
       }
+      const cb = citedBy(p);
+      if (cb > 0) badges.push(`<a class="badge cited" href="citations.html${new URLSearchParams(location.search).has("lang") ? "?lang=" + lang : ""}" title="OpenAlex"><i class="fa-solid fa-quote-left"></i> ${esc(t("pubs.citedBy").replace("{n}", kuNum(cb)))}</a>`);
       if (p.license || p.file) badges.push(`<span class="badge oa"><i class="fa-solid fa-lock-open"></i> ${esc(t("pubs.openAccess"))}${p.license ? " · " + esc(p.license) : ""}</span>`);
       const acts = [];
       if (p.file && safeUrl(p.file)) acts.push(`<a class="btn primary" href="${esc(p.file)}" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i>${esc(t("pubs.pdf"))}</a>`);
@@ -251,11 +256,13 @@
       for (let y = lo; y <= hi; y++) rows.push({ l: y, v: pubs.filter((p) => +p.year === y).length });
       cards.push(`<figure class="chart"><figcaption>${esc(t("charts.pubs"))}</figcaption>${barChart(rows, "b1")}<p class="muted small">${esc(t("charts.note"))}</p></figure>`);
     }
-    const cy = [...(data.citationsByYear || [])].filter((r) => +r.year).sort((a, b) => a.year - b.year);
+    const useOa = oa && oa.byYear && oa.byYear.length && /openalex/i.test((data.metrics && data.metrics.chartSource) || "OpenAlex");
+    const cy = (useOa ? oa.byYear : [...(data.citationsByYear || [])]).filter((r) => +r.year).sort((a, b) => a.year - b.year);
     if (cy.length) {
-      const src = data.metrics && data.metrics.chartSource;
+      const src = useOa ? "OpenAlex" : data.metrics && data.metrics.chartSource;
+      const asOf = useOa ? oa.updated : data.metrics && data.metrics.asOf;
       cards.push(`<figure class="chart"><figcaption>${esc(t("charts.cites"))}</figcaption>${barChart(cy.map((r) => ({ l: +r.year, v: +r.cites || 0 })), "b2")}` +
-        `${src ? `<p class="muted small">${esc(t("charts.source"))}: ${esc(src)}${data.metrics.asOf ? ` · ${esc(t("asOf"))} ${fmtDate(data.metrics.asOf)}` : ""}</p>` : ""}</figure>`);
+        `${src ? `<p class="muted small">${esc(t("charts.source"))}: ${esc(src)}${asOf ? ` · ${esc(t("asOf"))} ${fmtDate(asOf)}` : ""}</p>` : ""}</figure>`);
     }
     if (box) box.innerHTML = cards.length ? `<div class="charts">${cards.join("")}</div><div class="more-row" style="margin:-8px 0 26px">${moreBtn("citations.html", t("cit.link"))}</div>` : "";
   }
@@ -379,7 +386,7 @@
     bind("contact").innerHTML = items.join("");
   }
 
-  window.SITE = { get lang() { return lang; }, get data() { return data; }, t, tr, esc, kuNum, fmtDate, safeUrl, toast: (m) => toast(m) };
+  window.SITE = { get lang() { return lang; }, get data() { return data; }, get oa() { return oa; }, t, tr, esc, kuNum, fmtDate, safeUrl, toast: (m) => toast(m) };
   function renderAll() {
     applyStatic(); renderHero(); renderAbout(); renderResearch(); renderCharts(); renderPubTabs(); renderPubs(); renderHomePreviews();
     renderProjects(); renderTeaching(); renderExperience(); renderCerts(); renderContact(); showVisits();
@@ -457,6 +464,9 @@
   countVisit();
 
   applyStatic();
+  fetch("data/openalex.json?v=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j) => {
+    if (!j) return; oa = j; if (data) { renderHero(); renderCharts(); renderPubTabs(); renderPubs(); renderHomePreviews(); document.dispatchEvent(new CustomEvent("site:oa")); }
+  }).catch(() => {});
   fetch("data/content.json?v=" + Date.now(), { cache: "no-store" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((d) => { data = d; renderAll(); })
