@@ -93,7 +93,7 @@ body[data-page="music"] main{background:#f8f4ef}
 .sleeve.on .cover{box-shadow:0 0 0 3px #b5555a,0 8px 16px rgba(40,25,10,.25)}
 .s-t{font-weight:700;font-size:.9rem;line-height:1.25;margin-top:6px}
 .s-t,.s-a,.np h2,.np .artist{unicode-bidi:plaintext}
-.s-a{font-size:.8rem;color:#7a6650}
+.s-a{font-size:.8rem;color:#6e5a46}
 .sleeve.ghost{cursor:default;opacity:.55}
 .sleeve.ghost .gen{background:linear-gradient(135deg,#cbbfae,#a99a86)}
 html[dir=rtl] .sleeve:hover .disc,html[dir=rtl] .sleeve.on .disc{transform:translateX(-26%)}
@@ -287,3 +287,6 @@ html.lang-ku .leaflet-popup-content,html.lang-ku .cartouche,html.lang-ku .cartou
 }
 @media (max-width:1050px){.co-wrap{grid-template-columns:1fr}.co-card{max-height:none}}
 @media (max-width:760px){.co-stats .stat{min-width:0;flex:1}#travel-map{height:60vh}}
+
+.co-side .co-h{font-size:1rem;font-family:var(--font);margin:14px 0 8px}
+.co-side .co-h::after{display:none}

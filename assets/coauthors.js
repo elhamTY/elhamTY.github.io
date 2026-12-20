@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   const SELF = ["elham tahsin yasin", "elham yasin", "elham t yasin", "e t yasin", "yasin elham"];
-  const PALETTE = ["#467e5d", "#b5555a", "#2b6c9e", "#c58b2b", "#6b4a9e", "#2c8c8c", "#a4532f", "#5f7a2f", "#9e3f78", "#3e5f8a", "#8a6d3b", "#4f9a6a"];
+  const PALETTE = ["#467e5d", "#b5555a", "#2b6c9e", "#9a6a19", "#6b4a9e", "#22706f", "#a4532f", "#5f7a2f", "#9e3f78", "#3e5f8a", "#8a6d3b", "#3d8058"];
   const norm = (s) => String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/İ/g, "I").toLowerCase().replace(/[.\-'’]/g, " ").replace(/\s+/g, " ").trim();
   const flag = (cc) => (/^[A-Za-z]{2}$/.test(cc || "") ? String.fromCodePoint(...[...cc.toUpperCase()].map((c) => 127397 + c.charCodeAt(0))) : "");
   let graph = null, oa = {}, sim = null, selected = null, focusCC = null;
@@ -56,7 +56,7 @@
     const ccs = {};
     graph.nodes.forEach((n) => { const c = info(n).cc || "?"; ccs[c] = (ccs[c] || 0) + 1; });
     const order = Object.keys(ccs).filter((c) => c !== "?").sort((a, b) => ccs[b] - ccs[a]);
-    const map = {}; order.forEach((c, i) => (map[c] = PALETTE[i % PALETTE.length])); map["?"] = "#a7a39b";
+    const map = {}; order.forEach((c, i) => (map[c] = PALETTE[i % PALETTE.length])); map["?"] = "#77736b";
     return { map, ccs, order };
   }
 
@@ -72,14 +72,14 @@
         <div class="stat"><b>${esc(k(col.order.length))}</b><span>${esc(t("co.countries"))}</span></div>
         <div class="stat"><b>${esc(k(insts.size))}</b><span>${esc(t("co.institutions"))}</span></div></div>
       <div class="co-wrap">
-        <div class="co-net"><svg aria-label="${esc(t("co.netLabel"))}" role="img"></svg>
+        <div class="co-net" role="group" aria-label="${esc(t("co.netLabel"))}"><svg aria-label="${esc(t("co.netLabel"))}"></svg>
           <div class="co-tools"><button class="btn sm" data-zoom="1" aria-label="Zoom in"><i class="fa-solid fa-plus"></i></button><button class="btn sm" data-zoom="-1" aria-label="Zoom out"><i class="fa-solid fa-minus"></i></button><button class="btn sm" data-zoom="0" aria-label="Reset"><i class="fa-solid fa-expand"></i></button></div>
           <p class="co-hint muted small">${esc(t("co.hint"))}</p></div>
-        <aside class="co-side">
+        <div class="co-side">
           <div class="co-card" data-bind="coCard">${cardHtml(null, S)}</div>
-          <h3>${esc(t("co.byCountry"))}</h3>
+          <h2 class="co-h">${esc(t("co.byCountry"))}</h2>
           <ul class="co-legend">${col.order.concat(col.ccs["?"] ? ["?"] : []).map((c) => `<li><button data-cc="${c}" class="${focusCC === c ? "on" : ""}"><i style="background:${col.map[c]}"></i>${c === "?" ? esc(t("co.unknown")) : `${flag(c)} ${esc(countryName(c, S.lang))}`}<span>${esc(k(col.ccs[c]))}</span></button></li>`).join("")}</ul>
-        </aside>
+        </div>
       </div>
       <h2 class="mt">${esc(t("co.all"))}</h2>
       <label class="search co-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" data-co-q placeholder="${esc(t("co.search"))}"></label>

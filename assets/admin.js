@@ -129,7 +129,7 @@
   }
 
   // ------------------------------------------------------------------ paper pages (Google Scholar) + sitemap
-  const PAGE_V = "20261220t";
+  const PAGE_V = "20261220v";
   async function putText(p, text, message) {
     const f = await getFile(p);
     if (f && f.content && textFromB64(f.content) === text) return false;
@@ -630,7 +630,7 @@
       const ok = await withBusy(m, async () => {
         const np = collect(form, p);
         for (const [k, path] of Object.entries(files.__remove || {})) { await deleteFile(path, "Delete " + path); np[k] = ""; }
-        if (files.photo) np.photo = await uploadFile(files.photo, "img", "photo-" + today());
+        if (files.photo) np.photo = await uploadFile(await shrinkImage(files.photo, 800), "img", "photo-" + today());
         if (files.cv) np.cv = await uploadFile(files.cv, "files/cv", "cv-" + today());
         np.keywords = kw.value.split("\n").map((l) => l.trim()).filter(Boolean).map((l) => { const [en, tr, ku] = l.split("|").map((x) => (x || "").trim()); return { en, tr: tr || en, ku: ku || en }; });
         data.profile = np; data.metrics = { ...(data.metrics || {}), hIndex: hi.value.trim(), hIndexSource: hs.value.trim(), asOf: ao.value, chartSource: cs.value.trim() };

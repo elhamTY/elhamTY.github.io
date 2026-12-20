@@ -31,7 +31,8 @@ if (all || what.includes("cv")) {
     await page.evaluate(() => document.fonts.ready);
     const out = `files/cv/Elham-Tahsin-Yasin-CV-${lang.toUpperCase()}.pdf`;
     const html = await page.evaluate(() => { const c = document.querySelector("#cv").cloneNode(true); c.querySelectorAll(".foot").forEach((x) => x.remove()); return c.innerHTML; });
-    const hash = crypto.createHash("sha256").update(html).digest("hex").slice(0, 16);
+    const photoFile = (html.match(/<img src="(img\/[^"?]+)/) || [])[1];
+    const hash = crypto.createHash("sha256").update(html).update(fs.readFileSync("cv.html")).update(photoFile && fs.existsSync(photoFile) ? fs.readFileSync(photoFile) : "").digest("hex").slice(0, 16);
     if (hashes[lang] === hash && fs.existsSync(out)) { console.log("CV", lang, "unchanged"); await page.close(); continue; }
     hashes[lang] = hash;
     await page.pdf({ path: out, format: "A4", printBackground: true, preferCSSPageSize: true });

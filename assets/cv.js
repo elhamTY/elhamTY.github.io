@@ -101,7 +101,7 @@
   document.addEventListener("click", () => setTimeout(pdfLink, 0));
   pdfLink();
   render();
-  fetch("data/content.json?v=" + Date.now(), { cache: "no-store" })
+  fetch("data/content.json", { cache: "no-cache" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((d) => {
       data = d; render();

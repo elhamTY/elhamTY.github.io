@@ -46,3 +46,10 @@ html[data-theme="dark"] .co-net{background:radial-gradient(circle at 50% 45%,#1d
 html[data-theme="dark"] .co-net .lab{fill:#d6dfd9;stroke:#141b17}
 html[data-theme="dark"] .co-net .node>circle:first-child{fill:#1d2722}
 }
+@media screen{
+html[data-theme="dark"] .s-a{color:#b39c84}
+html[data-theme="dark"] .now-reading h2{color:#e0bd94}
+html[data-theme="dark"] .lib-stats{color:#d2ad84}
+html[data-theme="dark"] .c-item.qr .btn.cv-big{background:#b5555a;border-color:#b5555a}
+html[data-theme="dark"] .btn.more-link .n,html[data-theme="dark"] .tab.on .n{background:rgba(0,0,0,.28)}
+}

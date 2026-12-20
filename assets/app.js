@@ -91,7 +91,7 @@
     bind("nameAlt").textContent = lang === "ku" ? p.name : "";
     bind("affil").textContent = [tr(p.faculty), tr(p.university), tr(p.location)].filter(Boolean).join(" · ");
     const img = $(".photo");
-    if (p.photo && safeUrl(p.photo)) img.src = p.photo + "?v=" + (data.meta && data.meta.updated || "");
+    if (p.photo && safeUrl(p.photo) && img.getAttribute("src") !== p.photo) img.src = p.photo;
     const cl = [];
     if (p.email) cl.push(`<a href="mailto:${esc(p.email)}"><i class="fa-solid fa-envelope"></i>${esc(p.email)}</a>`);
     cl.push(`<a class="cv-btn" href="${esc(cvHref())}" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i>${esc(t("contact.cv"))}</a>`);
@@ -287,7 +287,7 @@
   }
 
   // ---------------------------------------------------------------- charts (inline SVG, no library)
-  function barChart(rows, cls) {
+  function barChart(rows, cls, label) {
     const W = 520, H = 230, padL = 8, padR = 8, top = 26, bottom = 30;
     const max = Math.max(1, ...rows.map((r) => r.v));
     const slot = (W - padL - padR) / rows.length, bw = Math.min(46, slot * 0.62);
@@ -298,7 +298,7 @@
         `<text class="val" x="${(x + bw / 2).toFixed(1)}" y="${y - 6}" text-anchor="middle">${esc(kuNum(r.v))}</text>` +
         `<text class="lab" x="${(x + bw / 2).toFixed(1)}" y="${H - 9}" text-anchor="middle">${esc(kuNum(r.l))}</text></g>`;
     }).join("");
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" direction="ltr" preserveAspectRatio="xMidYMid meet"><line class="axis" x1="${padL}" x2="${W - padR}" y1="${top + ih}" y2="${top + ih}"/>${bars}</svg>`;
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc((label || "") + ": " + rows.map((r) => r.l + " " + r.v).join(", "))}" direction="ltr" preserveAspectRatio="xMidYMid meet"><line class="axis" x1="${padL}" x2="${W - padR}" y1="${top + ih}" y2="${top + ih}"/>${bars}</svg>`;
   }
   function renderCharts() {
     const pubs = data.publications.filter((p) => p.status !== "review" && p.type !== "thesis" && +p.year);
@@ -307,14 +307,14 @@
     if (pubs.length) {
       const ys = pubs.map((p) => +p.year), lo = Math.min(...ys), hi = Math.max(...ys), rows = [];
       for (let y = lo; y <= hi; y++) rows.push({ l: y, v: pubs.filter((p) => +p.year === y).length });
-      cards.push(`<figure class="chart"><figcaption>${esc(t("charts.pubs"))}</figcaption>${barChart(rows, "b1")}<p class="muted small">${esc(t("charts.note"))}</p></figure>`);
+      cards.push(`<figure class="chart"><figcaption>${esc(t("charts.pubs"))}</figcaption>${barChart(rows, "b1", t("charts.pubs"))}<p class="muted small">${esc(t("charts.note"))}</p></figure>`);
     }
     const useOa = oa && oa.byYear && oa.byYear.length && /openalex/i.test((data.metrics && data.metrics.chartSource) || "OpenAlex");
     const cy = (useOa ? oa.byYear : [...(data.citationsByYear || [])]).filter((r) => +r.year).sort((a, b) => a.year - b.year);
     if (cy.length) {
       const src = useOa ? "OpenAlex" : data.metrics && data.metrics.chartSource;
       const asOf = useOa ? oa.updated : data.metrics && data.metrics.asOf;
-      cards.push(`<figure class="chart"><figcaption>${esc(t("charts.cites"))}</figcaption>${barChart(cy.map((r) => ({ l: +r.year, v: +r.cites || 0 })), "b2")}` +
+      cards.push(`<figure class="chart"><figcaption>${esc(t("charts.cites"))}</figcaption>${barChart(cy.map((r) => ({ l: +r.year, v: +r.cites || 0 })), "b2", t("charts.cites"))}` +
         `${src ? `<p class="muted small">${esc(t("charts.source"))}: ${esc(src)}${asOf ? ` · ${esc(t("asOf"))} ${fmtDate(asOf)}` : ""}</p>` : ""}</figure>`);
     }
     if (box) box.innerHTML = cards.length ? `<div class="charts">${cards.join("")}</div><div class="more-row" style="margin:-8px 0 26px">${moreBtn("citations.html", t("cit.link"))}</div>` : "";
@@ -417,7 +417,7 @@
       if (!list.length) return "";
       const collapsible = list.length > 12;
       const collapsed = collapsible && !openGroups.has(g);
-      return `<div class="cert-group${collapsed ? " collapsed" : ""}"><h3><i class="${icon}"></i>${esc(t("certs." + g))}<span class="n">${kuNum(list.length)}</span></h3>
+      return `<div class="cert-group${collapsed ? " collapsed" : ""}"><h2 class="cg-h"><i class="${icon}"></i>${esc(t("certs." + g))}<span class="n">${kuNum(list.length)}</span></h2>
         <div class="cert-grid">${list.map(certCard).join("")}</div>
         ${collapsible ? `<button class="btn more" data-group="${g}">${esc(t(collapsed ? "certs.showAll" : "certs.showLess"))}</button>` : ""}</div>`;
     }).join("");
@@ -535,10 +535,10 @@
   }
 
   applyStatic();
-  fetch("data/openalex.json?v=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j) => {
+  fetch("data/openalex.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((j) => {
     if (!j) return; oa = j; if (data) { renderHero(); renderCharts(); renderPubTabs(); renderPubFilters(); renderPubs(); renderHomePreviews(); document.dispatchEvent(new CustomEvent("site:oa")); }
   }).catch(() => {});
-  fetch("data/content.json?v=" + Date.now(), { cache: "no-store" })
+  fetch("data/content.json", { cache: "no-cache" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((d) => { data = d; renderAll(); goatcounter(); })
     .catch((err) => { const el = $("main"); if (el) el.insertAdjacentHTML("afterbegin", `<p class="wrap empty">Could not load data/content.json (${esc(err.message)}).</p>`); });

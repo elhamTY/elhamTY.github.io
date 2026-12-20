@@ -139,8 +139,8 @@ ${meta.map(([k, val]) => `<meta name="${k}" content="${esc(val)}">`).join("\n")}
 <script src="../assets/theme.js?v=${esc(opts.version || "1")}"></script>
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/vendor/fonts.css">
-<link rel="stylesheet" href="../assets/vendor/academicons/css/academicons.min.css">
-<link rel="stylesheet" href="../assets/vendor/fa/css/all.min.css">
+<link rel="stylesheet" href="../assets/vendor/academicons/css/ai-site.min.css?v=${esc(v)}">
+<link rel="stylesheet" href="../assets/vendor/fa/css/fa-site.min.css?v=${esc(v)}">
 <link rel="stylesheet" href="../assets/style.css?v=${esc(v)}">
 <link rel="stylesheet" href="../assets/dark.css?v=${esc(v)}">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>

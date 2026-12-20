@@ -5,7 +5,7 @@ body[data-page="books"] main{background:#fbf7ef}
 .lib-filters{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
 .chips-row{display:flex;flex-wrap:wrap;gap:8px}
 .chip-btn{font:inherit;font-size:.88rem;border:1px solid #d8c6a6;background:#fffaf0;color:#5b3a22;border-radius:999px;padding:6px 13px;cursor:pointer}
-.chip-btn span{opacity:.7;font-size:.8rem}
+.chip-btn span{font-size:.8rem}
 .chip-btn.on{background:#6b4a2f;border-color:#6b4a2f;color:#fff}
 .lib-filters .search{max-width:340px}
 
@@ -121,3 +121,7 @@ html[dir=rtl] .nb-cover{transform:perspective(600px) rotateY(8deg)}
 .progress span{display:block;height:100%;background:linear-gradient(90deg,#b5555a,#d98a6a)}
 .progress.big{width:100%;margin:4px 0 2px}
 @media (max-width:760px){.lectern{padding:18px 14px 26px}.nb-cover,.nb-cover img,.nb-cover .gen-cover{width:92px}.progress{width:140px}}
+
+/* readable text on the light paper of the reading corner, in light and dark mode */
+.suggest .muted,.suggest .small{color:#6a5848}
+.suggest input,.suggest textarea,.suggest select{color:#2b2219;background:#fffdf8}
