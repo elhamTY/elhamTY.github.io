@@ -264,7 +264,7 @@
         { k: "language", t: "select", l: "Language", opts: [["", "—"], ["ku", "Kurdish"], ["tr", "Turkish"], ["en", "English"], ["ar", "Arabic"], ["fa", "Persian"], ["other", "Other / instrumental"]] },
         { k: "genre", t: "text", l: "Genre (optional)", list: ["Pop", "Classical", "Folk", "Jazz", "Rock", "Instrumental", "Soundtrack", "Traditional"] },
         { k: "link", t: "text", l: "YouTube or Spotify link", help: "e.g. https://www.youtube.com/watch?v=… or https://open.spotify.com/track/…" },
-        { k: "cover", t: "file", l: "Album cover (optional)", accept: "image/*" }, { k: "note", t: "i18n", area: true, l: "Why you love it (optional)" }] },
+        { k: "cover", t: "file", l: "Album cover (optional)", accept: "image/*", help: "Leave empty for a YouTube song: its video picture is used." }, { k: "note", t: "i18n", area: true, l: "Why you love it (optional)" }] },
     materials: { title: "Course materials", icon: "fa-solid fa-folder-open", folder: "files/materials",
       hint: "Slides, lecture notes, assignments and lab sheets for your students. Pick the course, then upload a file (PDF, PPTX, DOCX, ZIP…) or paste a link (e.g. Google Drive).",
       label: (x) => [txt(x.title), [courseName(x.course), x.type, x.date].filter(Boolean).join(" · ")],

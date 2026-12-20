@@ -12,11 +12,15 @@
     if (m) return { kind: "spotify", src: `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator`, h: m[1] === "track" ? 152 : 352 };
     return null;
   }
+  // a YouTube song without its own cover uses the video's thumbnail
+  const ytId = (link) => { const m = String(link || "").match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : ""; };
+  const coverOf = (s, S) => (s.cover && S.safeUrl(s.cover) ? s.cover : ytId(s.link) ? `https://i.ytimg.com/vi/${ytId(s.link)}/mqdefault.jpg` : "");
   const serviceName = (link) => /youtu/.test(link) ? "YouTube" : /spotify/.test(link) ? "Spotify" : /apple\.com/.test(link) ? "Apple Music" : /soundcloud/.test(link) ? "SoundCloud" : "";
 
   function turntable(song, S) {
     const t = S.t, esc = S.esc;
-    const label = song && song.cover && S.safeUrl(song.cover) ? `<img src="${esc(song.cover)}" alt="">` : `<span class="lbl-text">${song ? esc(song.title) : "♪"}</span>`;
+    const cov = song ? coverOf(song, S) : "";
+    const label = cov ? `<img src="${esc(cov)}" alt="">` : `<span class="lbl-text">${song ? esc(song.title) : "♪"}</span>`;
     return `<div class="deck${state.playing ? " playing" : ""}${song ? " loaded" : ""}">
       <div class="plinth-top">
         <div class="platter"><div class="vinyl"><div class="label">${label}</div><div class="spindle"></div></div></div>
@@ -50,10 +54,11 @@
     const t = S.t, esc = S.esc, k = S.kuNum;
     const songs = S.data.music || [];
     const song = songs[state.sel];
-    const genres = [...new Set(songs.map((s) => s.genre).filter(Boolean))];
-    const shown = songs.map((s, i) => ({ ...s, _i: i })).filter((s) => state.genre === "all" || s.genre === state.genre);
+    const groupOf = (s) => s.genre || (s.language ? t("books.lang." + s.language) : "");
+    const genres = [...new Set(songs.map(groupOf).filter(Boolean))];
+    const shown = songs.map((s, i) => ({ ...s, _i: i })).filter((s) => state.genre === "all" || groupOf(s) === state.genre);
     const sleeve = (s) => `<button class="sleeve${s._i === state.sel ? " on" : ""}" data-song="${s._i}" aria-label="${esc(s.title)} — ${esc(s.artist || "")}">
-        <span class="cover">${s.cover && S.safeUrl(s.cover) ? `<img src="${esc(s.cover)}" alt="" loading="lazy">` : `<span class="gen" style="--h:${(s.title || "").length * 37 % 360}"><i class="fa-solid fa-music"></i></span>`}<span class="disc"></span></span>
+        <span class="cover">${coverOf(s, S) ? `<img src="${esc(coverOf(s, S))}" alt="" loading="lazy">` : `<span class="gen" style="--h:${(s.title || "").length * 37 % 360}"><i class="fa-solid fa-music"></i></span>`}<span class="disc"></span></span>
         <span class="s-t">${esc(s.title)}</span><span class="s-a">${esc(s.artist || "")}</span></button>`;
     box.innerHTML = `<div class="music-room">
       <div class="player-col">${turntable(song, S)}${nowPlaying(song, S)}</div>

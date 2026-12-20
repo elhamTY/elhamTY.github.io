@@ -92,6 +92,7 @@ body[data-page="music"] main{background:#f8f4ef}
 .sleeve:focus-visible .cover{outline:3px solid #b5555a;outline-offset:3px}
 .sleeve.on .cover{box-shadow:0 0 0 3px #b5555a,0 8px 16px rgba(40,25,10,.25)}
 .s-t{font-weight:700;font-size:.9rem;line-height:1.25;margin-top:6px}
+.s-t,.s-a,.np h2,.np .artist{unicode-bidi:plaintext}
 .s-a{font-size:.8rem;color:#7a6650}
 .sleeve.ghost{cursor:default;opacity:.55}
 .sleeve.ghost .gen{background:linear-gradient(135deg,#cbbfae,#a99a86)}

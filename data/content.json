@@ -2410,7 +2410,128 @@
   }
  ],
  "art": [],
- "music": [],
+ "music": [
+  {
+   "title": "Bi Khabar · بی‌خبر",
+   "artist": "Reza Bahram",
+   "album": "",
+   "year": "",
+   "language": "fa",
+   "genre": "",
+   "link": "https://www.youtube.com/watch?v=_EdK1MMf80s",
+   "cover": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   }
+  },
+  {
+   "title": "Axo Kay De · ئاخۆ کەی دێ",
+   "artist": "Tepi Moseqai Dashty (تیپی مۆسیقای دەشتی)",
+   "album": "",
+   "year": "1990",
+   "language": "ku",
+   "genre": "",
+   "link": "https://www.youtube.com/watch?v=UeFNC2DYQ3w",
+   "cover": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   }
+  },
+  {
+   "title": "Min Melêkî Lanewazem · من مەلێکی لانەوازەم",
+   "artist": "Diyari Qaradaxi",
+   "album": "",
+   "year": "1997",
+   "language": "ku",
+   "genre": "",
+   "link": "https://www.youtube.com/watch?v=LU4IEVneXHY",
+   "cover": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   }
+  },
+  {
+   "title": "Ze Yade Man Nemiravad",
+   "artist": "Farhad",
+   "album": "",
+   "year": "",
+   "language": "fa",
+   "genre": "",
+   "link": "https://www.youtube.com/watch?v=ntU8dM3Aq4c",
+   "cover": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   }
+  },
+  {
+   "title": "Eshghe To Nemimirad",
+   "artist": "Aref",
+   "album": "",
+   "year": "",
+   "language": "fa",
+   "genre": "",
+   "link": "https://www.youtube.com/watch?v=RCevx_xpoi4",
+   "cover": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   }
+  },
+  {
+   "title": "Soltane Ghalbha",
+   "artist": "Aref",
+   "album": "",
+   "year": "",
+   "language": "fa",
+   "genre": "",
+   "link": "https://www.youtube.com/watch?v=N60ktsw8ZBs",
+   "cover": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   }
+  },
+  {
+   "title": "Brwa Bka · بڕوا بکە",
+   "artist": "Rozh Karim",
+   "album": "",
+   "year": "",
+   "language": "ku",
+   "genre": "",
+   "link": "https://www.youtube.com/watch?v=yPxQgpKpb4g",
+   "cover": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   }
+  },
+  {
+   "title": "Bo Ghariban · بۆ غەریبان",
+   "artist": "Azhdar Wahbi",
+   "album": "",
+   "year": "",
+   "language": "ku",
+   "genre": "",
+   "link": "https://www.youtube.com/watch?v=rCAW8Jvwi2M",
+   "cover": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   }
+  }
+ ],
  "coauthors": [
   {
    "name": "Murat Koklu",
