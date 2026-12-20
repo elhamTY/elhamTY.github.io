@@ -651,7 +651,12 @@
     "tr": "Noble Özel Enstitüsü, Erbil",
     "ku": "پەیمانگای تایبەتی نۆبڵ، هەولێر"
    },
-   "id": "c-it202"
+   "id": "c-it202",
+   "language": {
+    "en": "English + Kurdish",
+    "tr": "İngilizce + Kürtçe",
+    "ku": "ئینگلیزی + کوردی"
+   }
   },
   {
    "code": "NBL202",
@@ -681,7 +686,12 @@
     "tr": "Noble Özel Enstitüsü, Erbil",
     "ku": "پەیمانگای تایبەتی نۆبڵ، هەولێر"
    },
-   "id": "c-nbl202"
+   "id": "c-nbl202",
+   "language": {
+    "en": "English + Kurdish",
+    "tr": "İngilizce + Kürtçe",
+    "ku": "ئینگلیزی + کوردی"
+   }
   },
   {
    "code": "IT201",
@@ -711,7 +721,12 @@
     "tr": "Noble Özel Enstitüsü, Erbil",
     "ku": "پەیمانگای تایبەتی نۆبڵ، هەولێر"
    },
-   "id": "c-it201"
+   "id": "c-it201",
+   "language": {
+    "en": "English + Kurdish",
+    "tr": "İngilizce + Kürtçe",
+    "ku": "ئینگلیزی + کوردی"
+   }
   },
   {
    "code": "IT204",
@@ -741,7 +756,12 @@
     "tr": "Noble Özel Enstitüsü, Erbil",
     "ku": "پەیمانگای تایبەتی نۆبڵ، هەولێر"
    },
-   "id": "c-it204"
+   "id": "c-it204",
+   "language": {
+    "en": "English + Kurdish",
+    "tr": "İngilizce + Kürtçe",
+    "ku": "ئینگلیزی + کوردی"
+   }
   },
   {
    "code": "IT305",
@@ -771,7 +791,12 @@
     "tr": "Noble Özel Enstitüsü, Erbil",
     "ku": "پەیمانگای تایبەتی نۆبڵ، هەولێر"
    },
-   "id": "c-it305"
+   "id": "c-it305",
+   "language": {
+    "en": "English + Kurdish",
+    "tr": "İngilizce + Kürtçe",
+    "ku": "ئینگلیزی + کوردی"
+   }
   },
   {
    "code": "IT401",
@@ -801,7 +826,12 @@
     "tr": "Noble Özel Enstitüsü, Erbil",
     "ku": "پەیمانگای تایبەتی نۆبڵ، هەولێر"
    },
-   "id": "c-it401"
+   "id": "c-it401",
+   "language": {
+    "en": "English + Kurdish",
+    "tr": "İngilizce + Kürtçe",
+    "ku": "ئینگلیزی + کوردی"
+   }
   },
   {
    "code": "IT402",
@@ -831,7 +861,12 @@
     "tr": "Noble Özel Enstitüsü, Erbil",
     "ku": "پەیمانگای تایبەتی نۆبڵ، هەولێر"
    },
-   "id": "c-it402"
+   "id": "c-it402",
+   "language": {
+    "en": "English + Kurdish",
+    "tr": "İngilizce + Kürtçe",
+    "ku": "ئینگلیزی + کوردی"
+   }
   },
   {
    "code": "NBL431",
@@ -861,7 +896,12 @@
     "tr": "Noble Özel Enstitüsü, Erbil",
     "ku": "پەیمانگای تایبەتی نۆبڵ، هەولێر"
    },
-   "id": "c-nbl431"
+   "id": "c-nbl431",
+   "language": {
+    "en": "English + Kurdish",
+    "tr": "İngilizce + Kürtçe",
+    "ku": "ئینگلیزی + کوردی"
+   }
   },
   {
    "code": "NBL432",
@@ -891,7 +931,12 @@
     "tr": "Noble Özel Enstitüsü, Erbil",
     "ku": "پەیمانگای تایبەتی نۆبڵ، هەولێر"
    },
-   "id": "c-nbl432"
+   "id": "c-nbl432",
+   "language": {
+    "en": "English + Kurdish",
+    "tr": "İngilizce + Kürtçe",
+    "ku": "ئینگلیزی + کوردی"
+   }
   },
   {
    "code": "",
@@ -921,7 +966,12 @@
     "tr": "Lübnan Fransız Üniversitesi, Erbil",
     "ku": "زانکۆی لوبنانی فەرەنسی، هەولێر"
    },
-   "id": "c-lfu-crypto"
+   "id": "c-lfu-crypto",
+   "language": {
+    "en": "English + Kurdish",
+    "tr": "İngilizce + Kürtçe",
+    "ku": "ئینگلیزی + کوردی"
+   }
   },
   {
    "code": "",
@@ -951,7 +1001,12 @@
     "tr": "Lübnan Fransız Üniversitesi, Erbil",
     "ku": "زانکۆی لوبنانی فەرەنسی، هەولێر"
    },
-   "id": "c-lfu-msoffice"
+   "id": "c-lfu-msoffice",
+   "language": {
+    "en": "English + Kurdish",
+    "tr": "İngilizce + Kürtçe",
+    "ku": "ئینگلیزی + کوردی"
+   }
   },
   {
    "code": "LFU112CS",
@@ -981,7 +1036,12 @@
     "tr": "Lübnan Fransız Üniversitesi, Erbil",
     "ku": "زانکۆی لوبنانی فەرەنسی، هەولێر"
    },
-   "id": "c-lfu112cs"
+   "id": "c-lfu112cs",
+   "language": {
+    "en": "English + Kurdish",
+    "tr": "İngilizce + Kürtçe",
+    "ku": "ئینگلیزی + کوردی"
+   }
   }
  ],
  "projects": [
