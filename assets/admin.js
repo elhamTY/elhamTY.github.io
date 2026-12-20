@@ -128,7 +128,6 @@
 
   // ------------------------------------------------------------------ paper pages (Google Scholar) + sitemap
   const PAGE_V = "20261220b";
-  const STATIC_PAGES = ["", "?lang=en", "?lang=tr", "?lang=ku", "publications.html", "citations.html", "projects.html", "teaching.html", "experience.html", "certificates.html", "coauthors.html", "books.html", "art.html", "music.html", "travel.html", "cv.html"];
   async function putText(p, text, message) {
     const f = await getFile(p);
     if (f && f.content && textFromB64(f.content) === text) return false;
@@ -141,7 +140,7 @@
   }
   async function writeSitemap() {
     if (!window.PaperPage) return;
-    const urls = STATIC_PAGES.concat(data.publications.filter(window.PaperPage.hasPage).map(window.PaperPage.fileName));
+    const urls = window.PaperPage.STATIC_PAGES.concat(data.publications.filter(window.PaperPage.hasPage).map(window.PaperPage.fileName));
     const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       urls.map((u) => `  <url><loc>https://elhamty.github.io/${u}</loc><lastmod>${today()}</lastmod></url>\n`).join("") + "</urlset>\n";
     const f = await getFile("sitemap.xml");
@@ -278,6 +277,22 @@
       fields: [{ k: "title", t: "i18n", l: "Project / thesis title", req: true }, { k: "program", t: "text", l: "Programme", help: "e.g. TÜBİTAK 2209-A, MSc thesis, Graduation project" },
         { k: "role", t: "i18n", l: "Your role", help: "e.g. Advisor | Danışman | ڕاوێژکار" }, { k: "student", t: "text", l: "Student (optional)" }, { k: "period", t: "text", l: "Period", help: "e.g. 2026–2027" },
         { k: "status", t: "select", l: "Status", opts: [["ongoing", "Ongoing"], ["evaluation", "Application under evaluation"], ["completed", "Completed"]] }] },
+    students: { title: "For students: page text", icon: "fa-solid fa-user-graduate", single: true,
+      hint: "The text on the “For students” page. Fill in what you like; empty parts show “Will be added soon”. In the bigger boxes, start a line with “-” for a bullet list or “1.” for numbered steps; leave an empty line between paragraphs.",
+      fields: [{ k: "intro", t: "i18n", area: true, l: "Welcome text (top of the page)", help: "e.g. who you are looking for and what kind of research you do with students" },
+        { k: "lookFor", t: "i18n", area: true, l: "What I look for in students", help: "e.g. - Basic Python\n- Interest in image processing\n- Curiosity and regular work" },
+        { k: "apply", t: "i18n", area: true, l: "How to apply", help: "e.g. 1. Read the topics\n2. Send me an email with your CV and transcript\n3. We meet to talk about the project" },
+        { k: "officeHours", t: "i18n", area: true, l: "Office hours", help: "e.g. Tuesday 14:00–16:00, Thursday 10:00–12:00" },
+        { k: "room", t: "text", l: "Office / room (optional)", help: "e.g. Engineering Faculty, Room B-214" },
+        { k: "booking", t: "text", l: "Booking link (optional)", help: "A Google Calendar / Calendly link where students can pick a meeting time" }] },
+    studentTopics: { title: "For students: topics", icon: "fa-solid fa-lightbulb",
+      hint: "Project and thesis topics you offer. They appear as cards on the “For students” page. Set the status to “Taken” when a student starts it.",
+      label: (x) => [txt(x.title), [x.level, x.status].filter(Boolean).join(" · ")],
+      fields: [{ k: "title", t: "i18n", l: "Topic title", req: true },
+        { k: "level", t: "select", l: "For", opts: [["undergrad", "Undergraduate project"], ["2209a", "TÜBİTAK 2209-A"], ["msc", "MSc thesis"], ["phd", "PhD thesis"], ["intern", "Internship"], ["any", "Any level"]] },
+        { k: "status", t: "select", l: "Status", opts: [["open", "Open"], ["taken", "Taken"], ["soon", "Soon"]] },
+        { k: "desc", t: "i18n", area: true, l: "Short description" }, { k: "skills", t: "text", l: "Useful skills (optional)", help: "e.g. Python, PyTorch, OpenCV" },
+        { k: "link", t: "text", l: "Link for details (optional)" }] },
     datasets: { title: "Datasets", icon: "fa-solid fa-database", hint: "Public datasets you created (Mendeley Data, Zenodo, Kaggle…). Until you add one, the Datasets section shows a “will be shared here” note.",
       label: (x) => [txt(x.name), x.doi || x.link || ""],
       fields: [{ k: "name", t: "i18n", l: "Dataset name", req: true }, { k: "desc", t: "i18n", area: true, l: "Short description" }, { k: "doi", t: "text", l: "Dataset DOI", help: "e.g. 10.17632/xxxxxxxxxx.1" },
@@ -301,10 +316,10 @@
     const mk = (key, title, ic, n) => h("button", { class: current === key ? "on" : "", onclick: () => { current = key; editing = null; filter = ""; render(); } }, icon(ic), title, n != null ? h("span", { class: "n" }, n) : null);
     side.append(mk("news", S.news.title, S.news.icon, data.news.length), mk("certificates", S.certificates.title, S.certificates.icon, data.certificates.length),
       mk("publications", S.publications.title, S.publications.icon, data.publications.length), h("hr"));
-    ["coauthors", "books", "art", "music", "travels", "teaching", "materials", "supervision", "projects", "datasets", "software", "experience", "education", "service", "research", "languages", "ids", "citationMetrics", "citationsByYear"].forEach((k) => side.append(mk(k, S[k].title, S[k].icon, (data[k] || []).length)));
+    ["coauthors", "books", "art", "music", "travels", "teaching", "materials", "supervision", "studentTopics", "students", "projects", "datasets", "software", "experience", "education", "service", "research", "languages", "ids", "citationMetrics", "citationsByYear"].forEach((k) => side.append(mk(k, S[k].title, S[k].icon, S[k].single ? null : (data[k] || []).length)));
     side.append(h("hr"), mk("profile", "Profile, photo & contact", "fa-solid fa-user", null), mk("settings", "Connection settings", "fa-solid fa-gear", null));
   }
-  function render() { sidebar(); const m = $main(); m.replaceChildren(); if (!data || current === "settings") return renderConnect(m); if (current === "profile") return renderProfile(m); editing ? renderForm(m) : renderList(m); }
+  function render() { sidebar(); const m = $main(); m.replaceChildren(); if (!data || current === "settings") return renderConnect(m); if (current === "profile") return renderProfile(m); if (S[current] && S[current].single) return renderSingle(m); editing ? renderForm(m) : renderList(m); }
 
   function flash(m, kind, text) { const d = h("div", { class: "msg " + kind }, text); m.prepend(d); if (kind === "ok") setTimeout(() => d.remove(), 9000); return d; }
   let pendingMsg = null;
@@ -483,6 +498,31 @@
       }, "Saved. The live site updates in about a minute (refresh the page to see it).");
       save.disabled = false;
       if (ok) { editing = null; render(); }
+    });
+  }
+
+  // One block of text (not a list), e.g. the "For students" page.
+  function renderSingle(m) {
+    const s = S[current], key = current, files = {};
+    const obj = data[key] && typeof data[key] === "object" && !Array.isArray(data[key]) ? data[key] : {};
+    m.append(h("h2", {}, s.title), h("p", { class: "hint" }, s.hint || " "));
+    if (pendingMsg) { flash(m, pendingMsg[0], pendingMsg[1]); pendingMsg = null; }
+    const prev = editing; editing = { index: 0, item: obj };
+    const form = h("form", { class: "card", onsubmit: (e) => e.preventDefault() });
+    s.fields.forEach((f) => form.append(h("label", { class: "f" }, h("span", {}, f.l), fieldControl(f, obj, files), f.help ? h("small", { style: "white-space:pre-line" }, f.help.replace(/\\n/g, "\n")) : null)));
+    editing = prev;
+    const save = h("button", { class: "btn primary", type: "button" }, icon("fa-solid fa-floppy-disk"), "Save");
+    form.append(save); m.append(form);
+    save.addEventListener("click", async () => {
+      save.disabled = true;
+      const ok = await withBusy(m, async () => {
+        const item = collect(form, obj);
+        for (const [k, p] of Object.entries(files.__remove || {})) { await deleteFile(p, "Delete " + p); item[k] = ""; }
+        for (const f of s.fields.filter((f) => f.t === "file")) { const file = files[f.k]; if (file) item[f.k] = await uploadFile(file, s.folder || "files/uploads", key + "-" + today()); }
+        data[key] = item;
+        await saveContent("Update " + key);
+      }, "Saved. The live site updates in about a minute.");
+      save.disabled = false; if (ok) render();
     });
   }
 

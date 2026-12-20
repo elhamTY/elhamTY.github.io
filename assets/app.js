@@ -50,18 +50,20 @@
     document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t(el.dataset.t)));
     document.querySelectorAll(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
     const nav = $(".nav");
-    const PAGES = ["publications", "citations", "coauthors", "projects", "teaching", "experience", "certificates"];
-    const PERSONAL = [["books", "fa-solid fa-book"], ["art", "fa-solid fa-palette"], ["music", "fa-solid fa-record-vinyl"], ["travel", "fa-solid fa-earth-europe"]];
     const q = new URLSearchParams(location.search).has("lang") ? "?lang=" + lang : "";
-    const link = (k) => {
-      const href = PAGES.includes(k) || PERSONAL.some(([p]) => p === k) ? `${k}.html${q}` : (HOME ? `#${k}` : `index.html${q}#${k}`);
-      return `<a href="${href}"${k === PAGE ? ' class="active" aria-current="page"' : ""}>${esc(t("nav." + k))}</a>`;
+    const cur = (k) => (k === PAGE ? ' class="active" aria-current="page"' : "");
+    const link = (k) => `<a href="${["about", "contact"].includes(k) ? (HOME ? `#${k}` : `index.html${q}#${k}`) : `${k}.html${q}`}"${cur(k)}>${esc(t("nav." + k))}</a>`;
+    const group = (label, items) => {
+      const on = items.some(([k]) => k === PAGE);
+      return `<div class="nav-dd"><span class="dd-head" aria-hidden="true">${esc(label)}</span><button class="dd-btn${on ? " active" : ""}" aria-expanded="false" aria-haspopup="true">${esc(label)} <i class="fa-solid fa-chevron-down" style="font-size:.7em"></i></button>
+        <div class="dd-menu">${items.map(([k, ic, lab]) => `<a href="${k}.html${q}"${cur(k)}><i class="${ic}"></i>${esc(lab || t("dd." + k) || t("nav." + k))}</a>`).join("")}</div></div>`;
     };
-    const onPersonal = PERSONAL.some(([p]) => p === PAGE);
-    nav.innerHTML = ["about", ...PAGES].map(link).join("") +
-      `<div class="nav-dd"><button class="dd-btn${onPersonal ? " active" : ""}" aria-expanded="false" aria-haspopup="true">${esc(t("personal"))} <i class="fa-solid fa-chevron-down" style="font-size:.7em"></i></button>
-        <div class="dd-menu">${PERSONAL.map(([k, ic]) => `<a href="${k}.html${q}"${k === PAGE ? ' class="active" aria-current="page"' : ""}><i class="${ic}"></i>${esc(t("nav." + k))}</a>`).join("")}</div></div>` +
-      link("contact");
+    const has = (k) => !["demos", "talks"].includes(k);
+    const RESEARCH = [["citations", "fa-solid fa-chart-pie"], ["coauthors", "fa-solid fa-circle-nodes"], ["projects", "fa-solid fa-diagram-project"], ["demos", "fa-solid fa-flask-vial"], ["talks", "fa-solid fa-microphone-lines"]].filter(([k]) => has(k));
+    const TEACH = [["teaching", "fa-solid fa-chalkboard-user"], ["students", "fa-solid fa-user-graduate"]].filter(([k]) => has(k));
+    const PERSONAL = [["books", "fa-solid fa-book", t("nav.books")], ["art", "fa-solid fa-palette", t("nav.art")], ["music", "fa-solid fa-record-vinyl", t("nav.music")], ["travel", "fa-solid fa-earth-europe", t("nav.travel")]];
+    nav.innerHTML = link("about") + link("publications") + group(t("navGroup.research"), RESEARCH) + group(t("navGroup.teaching"), TEACH) +
+      link("experience") + link("certificates") + group(t("personal"), PERSONAL) + link("contact");
     if (bind("pubSearch")) bind("pubSearch").placeholder = t("pubs.search");
     if (!HOME) document.title = `${t("pages." + PAGE)} – ${(data && data.profile.name) || "Elham Tahsin Yasin"}`;
     const hasLang = new URLSearchParams(location.search).has("lang");

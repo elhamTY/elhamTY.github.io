@@ -150,6 +150,10 @@ ${meta.map(([k, val]) => `<meta name="${k}" content="${esc(val)}">`).join("\n")}
 `;
   }
 
-  const api = { page, bibtex, ris, apa, fileName, hasPage, parseDetails, authorsOf };
+  // Every page of the site, for sitemap.xml (paper pages are added to it automatically).
+  const STATIC_PAGES = ["", "?lang=en", "?lang=tr", "?lang=ku", "publications.html", "citations.html", "coauthors.html", "projects.html", "demos.html", "talks.html",
+    "teaching.html", "students.html", "experience.html", "certificates.html", "books.html", "art.html", "music.html", "travel.html", "cv.html"];
+
+  const api = { STATIC_PAGES, page, bibtex, ris, apa, fileName, hasPage, parseDetails, authorsOf };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.PaperPage = api;
 })(typeof window !== "undefined" ? window : this);
