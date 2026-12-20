@@ -1,0 +1,66 @@
+name: Weekly link check
+
+# Every Sunday (09:23 Istanbul time) all web links on the site (DOIs, profiles, course links…) and all
+# uploaded files are checked. If something is broken, an issue called “Broken links report” is opened in
+# this repository (GitHub e-mails you about it). When everything works again, the issue is closed.
+on:
+  schedule:
+    - cron: "23 6 * * 0"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/links.yml", ".github/scripts/localfiles.mjs"]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check uploaded files
+        id: local
+        run: node .github/scripts/localfiles.mjs
+
+      - name: Check web links
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # 403/429/999: publishers and LinkedIn often refuse robots although the page is fine.
+          args: >-
+            --no-progress --scheme https --scheme http
+            --accept "200..=299,403,429,999"
+            --max-concurrency 6 --timeout 30 --max-retries 2
+            --exclude "linkedin\.com" --exclude "gc\.zgo\.at" --exclude "goatcounter\.com"
+            --exclude "abacus\.jasoncameron\.dev" --exclude "countapi\." --exclude "api\.openalex\.org"
+            --exclude "nominatim\.openstreetmap\.org" --exclude "tile\.openstreetmap\.org" --exclude "formsubmit\.co"
+            --exclude "i\.ytimg\.com" --exclude "api\.github\.com" --exclude "hf\.space"
+            data/content.json "*.html" "paper/*.html"
+          output: lychee/out.md
+          fail: false
+
+      - name: Open or update the report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BROKEN: ${{ steps.lychee.outputs.exit_code != '0' || steps.local.outputs.missing != '0' }}
+        run: |
+          n=$(gh issue list --state open --search "Broken links report in:title" --json number --jq '.[0].number // empty')
+          if [ "$BROKEN" = "true" ]; then
+            {
+              echo "The weekly check found links or files on https://elhamty.github.io that do not work."
+              echo "Fix them in the admin page (edit the item and correct or remove the link)."
+              echo
+              cat local.md
+              echo
+              [ -f lychee/out.md ] && cat lychee/out.md
+            } | head -c 60000 > report.md
+            if [ -n "$n" ]; then gh issue comment "$n" --body-file report.md; else gh issue create --title "Broken links report" --body-file report.md; fi
+          elif [ -n "$n" ]; then
+            gh issue close "$n" --comment "All links and files work again. ✔"
+          else
+            echo "All links and files work."
+          fi
