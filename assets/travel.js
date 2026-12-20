@@ -47,7 +47,7 @@
       <h2 class="mt">${esc(t("travel.byCountry"))}</h2>
       <div class="countries">${Object.entries(countries).sort((a, b) => b[1].length - a[1].length || countryName(a[1][0], S.lang).localeCompare(countryName(b[1][0], S.lang))).map(([cc, list]) =>
         `<div class="country"><h3><span class="fl">${flag(list[0].countryCode)}</span>${esc(countryName(list[0], S.lang))} <span class="muted small">${esc(k(list.length))}</span></h3>
-        <div class="city-chips">${list.map((p) => `<button class="city" data-city="${all.indexOf(p)}"><i class="dot" style="background:${TYPES[p.type] || TYPES.visited}"></i>${esc(p.city)}${p.when ? `<small>${esc(whenText(p.when, S))}</small>` : ""}</button>`).join("")}</div></div>`).join("")}</div>`;
+        <div class="city-chips">${[...list].sort((a, b) => String(b.when || "").localeCompare(String(a.when || ""))).map((p) => `<button class="city" data-city="${all.indexOf(p)}"><i class="dot" style="background:${TYPES[p.type] || TYPES.visited}"></i>${esc(p.city)}${p.when ? `<small>${esc(whenText(p.when, S))}</small>` : ""}</button>`).join("")}</div></div>`).join("")}</div>`;
     drawMap(places, all, S);
   }
 
@@ -76,7 +76,7 @@
       markers[i] = L.marker([+p.lat, +p.lng], { icon, title: p.city, alt: p.city }).bindPopup(popup(p, S)).addTo(layer);
     });
     const pts = places.map((p) => [+p.lat, +p.lng]);
-    if (pts.length > 1) map.fitBounds(pts, { padding: [40, 40], maxZoom: 6 });
+    if (pts.length > 1) map.fitBounds(pts, { paddingTopLeft: [70, 90], paddingBottomRight: [110, 60], maxZoom: 6 });
     else if (pts.length === 1) map.setView(pts[0], 6);
     el.addEventListener("click", () => map.scrollWheelZoom.enable(), { once: true });
   }
