@@ -31,11 +31,12 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           # 403/429/999: publishers and LinkedIn often refuse robots although the page is fine.
+          # Scopus and YÖK Akademik are skipped: they send robots to a login page or are very slow abroad.
           args: >-
             --no-progress --scheme https --scheme http
             --accept "200..=299,403,429,999"
-            --max-concurrency 6 --timeout 30 --max-retries 2
-            --exclude "linkedin\.com" --exclude "gc\.zgo\.at" --exclude "goatcounter\.com"
+            --max-concurrency 6 --timeout 60 --max-retries 3 --retry-wait-time 10
+            --exclude "linkedin\.com" --exclude "scopus\.com" --exclude "akademik\.yok\.gov\.tr" --exclude "gc\.zgo\.at" --exclude "goatcounter\.com"
             --exclude "abacus\.jasoncameron\.dev" --exclude "countapi\." --exclude "api\.openalex\.org"
             --exclude "nominatim\.openstreetmap\.org" --exclude "tile\.openstreetmap\.org" --exclude "formsubmit\.co"
             --exclude "i\.ytimg\.com" --exclude "api\.github\.com" --exclude "hf\.space"
