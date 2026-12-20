@@ -76,6 +76,8 @@
       ${sec(t("experience"), rows(data.experience || [], (e) => `<div class="row"><div class="when">${esc(span(e.start, e.end))}</div><div><b>${esc(tr(e.role))}</b>${esc(tr(e.org))}${e.place ? ", " + esc(tr(e.place)) : ""}<div class="s">${esc(tr(e.desc))}</div></div></div>`))}
       ${sec(t("nav.publications"), metricLine + groups + revHtml)}
       ${sec(t("projects"), rows(data.projects || [], (x) => `<div class="row"><div class="when">${esc(x.period || "")}</div><div><b>${esc(tr(x.title))}</b><div class="s">${esc([tr(x.funder), x.number, tr(x.role)].filter(Boolean).join(" · "))}</div></div></div>`))}
+      ${sec(t("tk.talks"), (data.talks || []).length ? rows([...data.talks].sort((a, b) => String(b.date || "").localeCompare(String(a.date || ""))), (x) => `<div class="row"><div class="when">${esc(kuNum(String(x.date || "").slice(0, 7)))}</div><div><b>${esc(tr(x.title))}</b><div class="s">${esc([t("tk.type." + (x.type || "other")), x.event, x.place].filter(Boolean).join(" · "))}</div></div></div>`) : "")}
+      ${sec(t("tk.grants"), (data.grants || []).length ? `<ul class="flat">${rows(data.grants, (g) => `<li><b>${esc(tr(g.title))}</b>${g.funder ? " — " + esc(g.funder) : ""}${g.year ? ` (${esc(kuNum(g.year))})` : ""}</li>`)}</ul>` : "")}
       ${sec(t("supervision.title"), rows(data.supervision || [], (x) => `<div class="row"><div class="when">${esc(kuNum(x.period || ""))}</div><div><b>${esc(tr(x.title))}</b><div class="s">${esc([x.program, tr(x.role), x.status ? t("supervision." + x.status) : ""].filter(Boolean).join(" · "))}</div></div></div>`))}
       ${sec(t("teaching"), (data.teaching || []).length ? `<ul class="flat">${rows(data.teaching, (c) => `<li><b>${esc(tr(c.name))}</b>${c.code ? ` (${esc(c.code)})` : ""} — ${esc([tr(c.department), tr(c.org), tr(c.semester), tr(c.language)].filter(Boolean).join(", "))}</li>`)}</ul>` : "")}
       ${sec(t("software"), (data.software || []).length ? `<ul class="flat">${rows(data.software, (s) => `<li><b>${esc(tr(s.name))}</b> — ${esc(tr(s.desc))}</li>`)}</ul>` : "")}
@@ -85,6 +87,7 @@
       ${sec(t("languages"), (data.languages || []).length ? `<ul class="flat">${rows(data.languages, (l) => `<li><b>${esc(tr(l.name))}</b> — ${esc(tr(l.level))}${l.cert ? " · " + esc(l.cert) : ""}</li>`)}</ul>` : "")}
       ${sec(t("skills"), (data.skills || []).length ? `<p style="margin:0">${esc(data.skills.join(" · "))}</p>` : "")}
       <div class="foot">${esc(t("cv.generated"))} https://elhamty.github.io · ${esc(t("updated"))}: ${esc(kuNum((data.meta && data.meta.updated) || ""))}</div>`;
+    document.body.dataset.ready = lang;
   }
 
   document.addEventListener("click", (e) => {
@@ -94,6 +97,9 @@
     try { localStorage.setItem("lang", lang); history.replaceState(null, "", "?lang=" + lang); } catch (_) {}
     render();
   });
+  const pdfLink = () => { const a = document.querySelector("[data-pdf]"); if (a) a.href = `files/cv/Elham-Tahsin-Yasin-CV-${lang.toUpperCase()}.pdf`; };
+  document.addEventListener("click", () => setTimeout(pdfLink, 0));
+  pdfLink();
   render();
   fetch("data/content.json?v=" + Date.now(), { cache: "no-store" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })

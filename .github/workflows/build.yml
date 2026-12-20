@@ -1,0 +1,46 @@
+name: Build CV PDF
+
+# Whenever your content changes (for example after saving in the admin page), the CV is printed
+# again to PDF in English, Turkish and Kurdish, so “Download CV” is always up to date.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/content.json"
+      - "cv.html"
+      - "assets/cv.js"
+      - "assets/i18n*.js"
+      - "img/photo*"
+      - ".github/workflows/build.yml"
+      - ".github/scripts/build.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-bot
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the browser driver
+        run: npm install --no-save --no-package-lock playwright-core@1.49.1
+      - name: Build
+        run: |
+          python3 -m http.server 8000 >/dev/null 2>&1 &
+          sleep 2
+          node .github/scripts/build.mjs http://localhost:8000
+      - name: Save
+        run: |
+          git add -A files/cv
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git config user.name "site-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild CV PDF"
+          git pull --rebase -q origin main
+          git push -q origin HEAD:main

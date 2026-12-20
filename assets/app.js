@@ -78,7 +78,8 @@
     linkedin: "fa-brands fa-linkedin", academia: "ai ai-academia", university: "fa-solid fa-building-columns", yok: "fa-solid fa-graduation-cap",
     pubmed: "ai ai-pubmed", openalex: "fa-solid fa-book-open", trdizin: "fa-solid fa-book", dergipark: "fa-solid fa-newspaper", other: "fa-solid fa-link" };
 
-  const cvHref = () => (data.profile.cv && safeUrl(data.profile.cv) ? data.profile.cv : "cv.html?lang=" + lang);
+  // Your own uploaded CV wins; otherwise the PDF that the GitHub Action builds from this site's content.
+  const cvHref = () => (data.profile.cv && safeUrl(data.profile.cv) ? data.profile.cv : `files/cv/Elham-Tahsin-Yasin-CV-${lang.toUpperCase()}.pdf`);
 
   function renderHero() {
     const p = data.profile;

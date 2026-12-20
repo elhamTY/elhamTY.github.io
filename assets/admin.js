@@ -129,7 +129,7 @@
   }
 
   // ------------------------------------------------------------------ paper pages (Google Scholar) + sitemap
-  const PAGE_V = "20261220n";
+  const PAGE_V = "20261220o";
   async function putText(p, text, message) {
     const f = await getFile(p);
     if (f && f.content && textFromB64(f.content) === text) return false;
@@ -602,13 +602,13 @@
     const p = data.profile, files = {};
     m.append(h("h2", {}, "Profile, photo & contact"), h("p", { class: "hint" }, "Name, title, biography, photo, CV, contact details and research keywords."));
     if (pendingMsg) { flash(m, pendingMsg[0], pendingMsg[1]); pendingMsg = null; }
-    const F = [{ k: "photo", t: "file", l: "Profile photo (square JPG/PNG)", accept: "image/*" }, { k: "cv", t: "file", l: "CV (PDF)", accept: ".pdf" },
+    const F = [{ k: "photo", t: "file", l: "Profile photo (square JPG/PNG)", accept: "image/*" }, { k: "cv", t: "file", l: "Your own CV PDF (optional)", accept: ".pdf", help: "Leave empty: the site builds the CV PDF by itself (English, Turkish, Kurdish) a few minutes after every change. Upload a file only if you want visitors to get your own CV instead." },
       { k: "name", t: "text", l: "Name (Latin letters)" }, { k: "nameKu", t: "text", l: "Name in Kurdish" }, { k: "prefix", t: "i18n", l: "Prefix" }, { k: "title", t: "i18n", l: "Academic title" },
       { k: "department", t: "i18n", l: "Department" }, { k: "faculty", t: "i18n", l: "Faculty" }, { k: "university", t: "i18n", l: "University" }, { k: "location", t: "i18n", l: "City, country" },
       { k: "bio", t: "i18n", area: true, l: "Biography" }, { k: "email", t: "text", l: "Email 1" }, { k: "email2", t: "text", l: "Email 2" }, { k: "phone", t: "text", l: "Office phone" }, { k: "office", t: "textarea", l: "Postal address" }];
     const prev = editing; editing = { index: 0, item: p };
     const form = h("form", { class: "card", onsubmit: (e) => e.preventDefault() });
-    F.forEach((f) => form.append(h("label", { class: "f" }, h("span", {}, f.l), fieldControl(f, p, files))));
+    F.forEach((f) => form.append(h("label", { class: "f" }, h("span", {}, f.l), fieldControl(f, p, files), f.help ? h("small", {}, f.help) : null)));
     const kw = h("textarea", { style: "min-height:150px" }); kw.value = (p.keywords || []).map((k) => [k.en, k.tr, k.ku].join(" | ")).join("\n");
     form.append(h("label", { class: "f" }, h("span", {}, "Research keywords"), kw, h("small", {}, "One per line: English | Türkçe | کوردی")));
     const hi = h("input", { type: "text", value: (data.metrics && data.metrics.hIndex) || "" });
