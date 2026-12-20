@@ -3336,6 +3336,102 @@
     "ku": ""
    },
    "photo": ""
+  },
+  {
+   "city": "Tehran",
+   "country": "Iran",
+   "countryCode": "IR",
+   "lat": 35.6892,
+   "lng": 51.389,
+   "type": "visited",
+   "when": "",
+   "also": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": ""
+  },
+  {
+   "city": "Sanandaj (Sine)",
+   "country": "Iran",
+   "countryCode": "IR",
+   "lat": 35.3219,
+   "lng": 46.9862,
+   "type": "visited",
+   "when": "",
+   "also": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": ""
+  },
+  {
+   "city": "Marivan",
+   "country": "Iran",
+   "countryCode": "IR",
+   "lat": 35.5183,
+   "lng": 46.1764,
+   "type": "visited",
+   "when": "",
+   "also": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": ""
+  },
+  {
+   "city": "Paveh (Pawa)",
+   "country": "Iran",
+   "countryCode": "IR",
+   "lat": 35.0434,
+   "lng": 46.3565,
+   "type": "visited",
+   "when": "",
+   "also": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": ""
+  },
+  {
+   "city": "Uraman Takht (Hewraman)",
+   "country": "Iran",
+   "countryCode": "IR",
+   "lat": 35.2464,
+   "lng": 46.2575,
+   "type": "visited",
+   "when": "",
+   "also": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": ""
+  },
+  {
+   "city": "Bandar-e Anzali",
+   "country": "Iran",
+   "countryCode": "IR",
+   "lat": 37.4727,
+   "lng": 49.4622,
+   "type": "visited",
+   "when": "",
+   "also": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "photo": ""
   }
  ]
 }
