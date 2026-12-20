@@ -117,7 +117,7 @@
   }
   async function uploadFile(file, folder, baseName) {
     if (["img/books", "img/music", "img/people"].includes(folder)) file = await shrinkImage(file, 600);
-    if (folder === "img/places") file = await shrinkImage(file, 1200);
+    if (folder === "img/places" || folder === "img/demos") file = await shrinkImage(file, 1200);
     if (folder === "img/art") file = await shrinkImage(file, 1800);
     const ext = (file.name.match(/\.[a-z0-9]+$/i) || [".bin"])[0].toLowerCase();
     let name = slug(baseName) + ext, p = folder + "/" + name, n = 2;
@@ -310,6 +310,17 @@
       fields: [{ k: "title", t: "i18n", l: "Grant / scholarship", req: true }, { k: "funder", t: "text", l: "Given by", help: "e.g. TÜBİTAK, YTB, Erasmus+" },
         { k: "year", t: "text", l: "Year or period" }, { k: "role", t: "i18n", l: "Your role (optional)", help: "e.g. Recipient | Principal investigator" },
         { k: "link", t: "text", l: "Link (optional)" }, { k: "note", t: "i18n", l: "Note (optional)" }] },
+    demos: { title: "Model demos", icon: "fa-solid fa-flask-vial", folder: "img/demos",
+      hint: "Interactive demos of your models (for example a Hugging Face Space with Gradio). Paste the Space address, e.g. https://huggingface.co/spaces/elhamty/dental-implant-yolo — visitors press “Try it” and use it inside your site. Set the status to “Coming soon” while you are still building it.",
+      label: (x) => [txt(x.title), [x.status === "soon" ? "coming soon" : "live", x.space].filter(Boolean).join(" · ")],
+      fields: [{ k: "title", t: "i18n", l: "Demo title", req: true, help: "e.g. Dental implant classifier (YOLO11)" },
+        { k: "status", t: "select", l: "Status", opts: [["live", "Live"], ["soon", "Coming soon"]] },
+        { k: "space", t: "text", l: "Hugging Face Space link (or other demo link)", help: "https://huggingface.co/spaces/USER/NAME — also works with *.hf.space, *.gradio.live and *.streamlit.app" },
+        { k: "image", t: "file", l: "Picture for the card (optional)", accept: "image/*", help: "e.g. an example image with the model’s prediction drawn on it" },
+        { k: "desc", t: "i18n", area: true, l: "What it does / how to use it", help: "e.g. Upload a panoramic radiograph; the model marks each implant and names its brand." },
+        { k: "tags", t: "text", l: "Tags (optional)", help: "Separate with commas, e.g. YOLO11, Dental, Object detection" },
+        { k: "paper", t: "select", l: "Related paper (optional)", opts: () => [["", "—"]].concat((data.publications || []).filter((p) => p.id && p.status !== "review").map((p) => [p.id, p.year + " · " + String(p.title).slice(0, 90)])) },
+        { k: "github", t: "text", l: "Code link (optional)", help: "GitHub repository" }, { k: "dataset", t: "text", l: "Dataset link (optional)" }] },
     datasets: { title: "Datasets", icon: "fa-solid fa-database", hint: "Public datasets you created (Mendeley Data, Zenodo, Kaggle…). Until you add one, the Datasets section shows a “will be shared here” note.",
       label: (x) => [txt(x.name), x.doi || x.link || ""],
       fields: [{ k: "name", t: "i18n", l: "Dataset name", req: true }, { k: "desc", t: "i18n", area: true, l: "Short description" }, { k: "doi", t: "text", l: "Dataset DOI", help: "e.g. 10.17632/xxxxxxxxxx.1" },
@@ -333,7 +344,7 @@
     const mk = (key, title, ic, n) => h("button", { class: current === key ? "on" : "", onclick: () => { current = key; editing = null; filter = ""; render(); } }, icon(ic), title, n != null ? h("span", { class: "n" }, n) : null);
     side.append(mk("news", S.news.title, S.news.icon, data.news.length), mk("certificates", S.certificates.title, S.certificates.icon, data.certificates.length),
       mk("publications", S.publications.title, S.publications.icon, data.publications.length), h("hr"));
-    ["coauthors", "books", "art", "music", "travels", "teaching", "materials", "supervision", "studentTopics", "students", "projects", "datasets", "talks", "grants", "software", "experience", "education", "service", "research", "languages", "ids", "citationMetrics", "citationsByYear"].forEach((k) => side.append(mk(k, S[k].title, S[k].icon, S[k].single ? null : (data[k] || []).length)));
+    ["coauthors", "books", "art", "music", "travels", "teaching", "materials", "supervision", "studentTopics", "students", "projects", "datasets", "demos", "talks", "grants", "software", "experience", "education", "service", "research", "languages", "ids", "citationMetrics", "citationsByYear"].forEach((k) => side.append(mk(k, S[k].title, S[k].icon, S[k].single ? null : (data[k] || []).length)));
     side.append(h("hr"), mk("profile", "Profile, photo & contact", "fa-solid fa-user", null), mk("settings", "Connection settings", "fa-solid fa-gear", null));
   }
   function render() { sidebar(); const m = $main(); m.replaceChildren(); if (!data || current === "settings") return renderConnect(m); if (current === "profile") return renderProfile(m); if (S[current] && S[current].single) return renderSingle(m); editing ? renderForm(m) : renderList(m); }
@@ -504,7 +515,7 @@
         if (current === "certificates" || current === "publications") { if (!item.title) item.title = ""; }
         const arr = data[current];
         if (isNew) {
-          if (["news", "publications", "certificates", "teaching", "materials", "supervision", "datasets", "books", "art", "music", "talks", "grants"].includes(current)) arr.unshift(item); else arr.push(item);
+          if (["news", "publications", "certificates", "teaching", "materials", "supervision", "datasets", "books", "art", "music", "talks", "grants", "demos"].includes(current)) arr.unshift(item); else arr.push(item);
         } else arr[editing.index] = item;
         if (announce && announce.checked) data.news.unshift(makeNews(current, item));
         await saveContent((isNew ? "Add to " : "Update ") + current + ": " + (txt(item.title) || txt(item.name) || txt(item.text) || "").slice(0, 60));

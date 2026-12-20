@@ -5,7 +5,9 @@
     en: {
       navGroup: { research: "Research", teaching: "Teaching" },
       dd: { teaching: "Courses & materials", students: "For students", citations: "Citation analysis", coauthors: "Co-authors", projects: "Projects & datasets", demos: "Model demos", talks: "Talks & awards" },
-      pages: { students: "For students", studentsSub: "Project and thesis topics, what I look for, how to apply and office hours", talks: "Talks & awards", talksSub: "Invited talks, conference presentations, posters, grants and honours" },
+      pages: { students: "For students", studentsSub: "Project and thesis topics, what I look for, how to apply and office hours", talks: "Talks & awards", talksSub: "Invited talks, conference presentations, posters, grants and honours", demos: "Model demos", demosSub: "Try my deep learning models in your browser: upload an image and see the prediction" },
+      dm: { soon: "Interactive demos of my models will appear here soon. You will be able to upload an image and see the model’s prediction.", try: "Try it", open: "Open in a new tab", code: "Code", paper: "Paper", dataset: "Dataset", close: "Close",
+        wake: "The demo runs on Hugging Face Spaces. If it is asleep, it may take up to a minute to start.", live: "Live", soonBadge: "Coming soon", note: "These demos are for research and education only. They are not medical devices and must not be used for diagnosis." },
       tk: { talks: "Talks & presentations", soon: "My talks and conference presentations will be listed here, with slides where possible.",
         type: { invited: "Invited talk", keynote: "Keynote", oral: "Oral presentation", poster: "Poster", seminar: "Seminar", workshop: "Workshop / tutorial", panel: "Panel", other: "Talk" },
         slides: "Slides", video: "Video", paper: "Paper", event: "Event page", grants: "Grants & scholarships", grantsSoon: "Grants and scholarships will be listed here.",
@@ -22,7 +24,9 @@
     tr: {
       navGroup: { research: "Araştırma", teaching: "Eğitim" },
       dd: { teaching: "Dersler ve materyaller", students: "Öğrenciler için", citations: "Atıf analizi", coauthors: "Ortak yazarlar", projects: "Projeler ve veri setleri", demos: "Model demoları", talks: "Sunumlar ve ödüller" },
-      pages: { students: "Öğrenciler için", studentsSub: "Proje ve tez konuları, öğrencilerde aradıklarım, başvuru ve görüşme saatleri", talks: "Sunumlar ve ödüller", talksSub: "Davetli konuşmalar, kongre sunumları, posterler, destekler ve ödüller" },
+      pages: { students: "Öğrenciler için", studentsSub: "Proje ve tez konuları, öğrencilerde aradıklarım, başvuru ve görüşme saatleri", talks: "Sunumlar ve ödüller", talksSub: "Davetli konuşmalar, kongre sunumları, posterler, destekler ve ödüller", demos: "Model demoları", demosSub: "Derin öğrenme modellerimi tarayıcınızda deneyin: bir görüntü yükleyin ve tahmini görün" },
+      dm: { soon: "Modellerimin etkileşimli demoları yakında burada olacak. Bir görüntü yükleyip modelin tahminini görebileceksiniz.", try: "Dene", open: "Yeni sekmede aç", code: "Kod", paper: "Makale", dataset: "Veri seti", close: "Kapat",
+        wake: "Demo Hugging Face Spaces üzerinde çalışır. Uyku modundaysa açılması bir dakikayı bulabilir.", live: "Çalışıyor", soonBadge: "Yakında", note: "Bu demolar yalnızca araştırma ve eğitim amaçlıdır. Tıbbi cihaz değildir ve tanı için kullanılamaz." },
       tk: { talks: "Konuşmalar ve sunumlar", soon: "Konuşmalarım ve kongre sunumlarım, mümkün olduğunca slaytlarıyla birlikte burada listelenecektir.",
         type: { invited: "Davetli konuşma", keynote: "Açılış konuşması", oral: "Sözlü sunum", poster: "Poster", seminar: "Seminer", workshop: "Atölye / eğitim", panel: "Panel", other: "Konuşma" },
         slides: "Slaytlar", video: "Video", paper: "Makale", event: "Etkinlik sayfası", grants: "Destekler ve burslar", grantsSoon: "Destekler ve burslar burada listelenecektir.",
@@ -39,7 +43,9 @@
     ku: {
       navGroup: { research: "توێژینەوە", teaching: "وانەوتنەوە" },
       dd: { teaching: "وانە و کەرەستەکان", students: "بۆ خوێندکاران", citations: "شیکاری ئاماژەپێدان", coauthors: "هاوبەشە نووسەران", projects: "پرۆژە و داتاسێتەکان", demos: "تاقیکردنەوەی مۆدێلەکان", talks: "وتار و خەڵاتەکان" },
-      pages: { students: "بۆ خوێندکاران", studentsSub: "بابەتی پرۆژە و نامە، ئەوەی لە خوێندکاردا بەدوایدا دەگەڕێم، چۆنیەتی پێشکەشکردن و کاتەکانی چاوپێکەوتن", talks: "وتار و خەڵاتەکان", talksSub: "وتاری بانگهێشتکراو، پێشکەشکردن لە کۆنفرانس، پۆستەر، پاڵپشتی و خەڵاتەکان" },
+      pages: { students: "بۆ خوێندکاران", studentsSub: "بابەتی پرۆژە و نامە، ئەوەی لە خوێندکاردا بەدوایدا دەگەڕێم، چۆنیەتی پێشکەشکردن و کاتەکانی چاوپێکەوتن", talks: "وتار و خەڵاتەکان", talksSub: "وتاری بانگهێشتکراو، پێشکەشکردن لە کۆنفرانس، پۆستەر، پاڵپشتی و خەڵاتەکان", demos: "تاقیکردنەوەی مۆدێلەکان", demosSub: "مۆدێلەکانی فێربوونی قووڵم لە وێبگەڕەکەتدا تاقی بکەرەوە: وێنەیەک باربکە و پێشبینییەکە ببینە" },
+      dm: { soon: "تاقیکردنەوەی کارلێکەری مۆدێلەکانم بەم زووانە لێرە دەبن. دەتوانیت وێنەیەک باربکەیت و پێشبینی مۆدێلەکە ببینیت.", try: "تاقیکردنەوە", open: "لە تابێکی نوێدا بیکەرەوە", code: "کۆد", paper: "توێژینەوە", dataset: "داتاسێت", close: "داخستن",
+        wake: "تاقیکردنەوەکە لەسەر Hugging Face Spaces کار دەکات. ئەگەر خەوتبێت، لەوانەیە تا خولەکێک بخایەنێت بۆ دەستپێکردن.", live: "چالاکە", soonBadge: "بەم زووانە", note: "ئەم تاقیکردنەوانە تەنها بۆ توێژینەوە و فێرکارین. ئامێری پزیشکی نین و بۆ دەستنیشانکردنی نەخۆشی بەکارنایەن." },
       tk: { talks: "وتار و پێشکەشکردنەکان", soon: "وتار و پێشکەشکردنەکانم لە کۆنفرانسەکاندا لێرە دادەنرێن، لەگەڵ سلایدەکانیان ئەگەر بکرێت.",
         type: { invited: "وتاری بانگهێشتکراو", keynote: "وتاری سەرەکی", oral: "پێشکەشکردنی زارەکی", poster: "پۆستەر", seminar: "سیمینار", workshop: "وۆرکشۆپ / خول", panel: "پانێڵ", other: "وتار" },
         slides: "سلاید", video: "ڤیدیۆ", paper: "توێژینەوە", event: "پەڕەی چالاکی", grants: "پاڵپشتی و بورسەکان", grantsSoon: "پاڵپشتی و بورسەکان لێرە دادەنرێن.",

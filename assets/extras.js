@@ -132,7 +132,66 @@
     box.innerHTML = html;
   }
 
-  const R = { students, talks };
+  // ------------------------------------------------------------------ model demos
+  // Hugging Face Space page -> its embeddable address (https://owner-name.hf.space).
+  function embedUrl(u) {
+    u = String(u || "").trim();
+    let m = u.match(/^https?:\/\/huggingface\.co\/spaces\/([^/?#]+)\/([^/?#]+)/i);
+    if (m) return `https://${(m[1] + "-" + m[2]).toLowerCase().replace(/[._]/g, "-")}.hf.space`;
+    if (/^https:\/\/[a-z0-9-]+\.hf\.space(\/|$)/i.test(u) || /^https:\/\/[a-z0-9]+\.gradio\.live(\/|$)/i.test(u)) return u;
+    if (/^https:\/\/[a-z0-9-]+\.streamlit\.app(\/|$)/i.test(u)) return u + (u.includes("?") ? "&" : "?") + "embed=true";
+    return "";
+  }
+  function demos() {
+    const box = bind("demos"); if (!box) return;
+    const { data, t, tr, esc, safeUrl } = S();
+    const list = data.demos || [];
+    let html = `<p class="demo-note"><i class="fa-solid fa-circle-info"></i> ${esc(t("dm.note"))}</p>`;
+    if (!list.length) { box.innerHTML = html + soon(t("dm.soon"), "fa-solid fa-flask-vial"); return; }
+    html += `<div class="demo-grid">` + list.map((x, i) => {
+      const live = x.status !== "soon" && safeUrl(x.space);
+      const emb = live ? embedUrl(x.space) : "";
+      const paper = x.paper && (data.publications || []).find((p) => p.id === x.paper);
+      const acts = [];
+      if (emb) acts.push(`<button class="btn primary" data-demo="${i}"><i class="fa-solid fa-play"></i>${esc(t("dm.try"))}</button>`);
+      if (live) acts.push(`<a class="btn${emb ? "" : " primary"}" href="${esc(x.space)}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>${esc(t("dm.open"))}</a>`);
+      if (safeUrl(x.github)) acts.push(`<a class="btn" href="${esc(x.github)}" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>${esc(t("dm.code"))}</a>`);
+      if (paper && window.PaperPage && window.PaperPage.hasPage(paper)) acts.push(`<a class="btn" href="${esc(window.PaperPage.fileName(paper))}"><i class="fa-solid fa-file-lines"></i>${esc(t("dm.paper"))}</a>`);
+      if (safeUrl(x.dataset)) acts.push(`<a class="btn" href="${esc(x.dataset)}" target="_blank" rel="noopener"><i class="fa-solid fa-database"></i>${esc(t("dm.dataset"))}</a>`);
+      const tags = String(x.tags || "").split(/[,;]/).map((s) => s.trim()).filter(Boolean);
+      const img = safeUrl(x.image);
+      return `<article class="demo">
+        <div class="demo-img">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : `<i class="fa-solid fa-brain"></i>`}
+          <span class="badge ${live ? "oa" : "rev"}">${esc(live ? t("dm.live") : t("dm.soonBadge"))}</span></div>
+        <div class="demo-body"><h3>${esc(tr(x.title))}</h3>
+          ${tags.length ? `<div class="chips">${tags.map((g) => `<span class="chip">${esc(g)}</span>`).join("")}</div>` : ""}
+          ${tr(x.desc) ? `<div class="prose small">${prose(tr(x.desc))}</div>` : ""}
+          ${acts.length ? `<div class="pub-actions demo-acts">${acts.join("")}</div>` : ""}</div></article>`;
+    }).join("") + `</div>`;
+    box.innerHTML = html;
+  }
+  function openDemo(i) {
+    const { data, t, tr, esc } = S();
+    const x = (data.demos || [])[i]; if (!x) return;
+    const src = embedUrl(x.space); if (!src) return;
+    closeDemo();
+    const wrap = document.createElement("div");
+    wrap.className = "demo-modal"; wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-modal", "true"); wrap.setAttribute("aria-label", tr(x.title));
+    wrap.innerHTML = `<div class="demo-box"><div class="demo-head"><b>${esc(tr(x.title))}</b><span class="muted small">${esc(t("dm.wake"))}</span>
+        <a class="btn" href="${esc(x.space)}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>${esc(t("dm.open"))}</span></a>
+        <button class="btn" data-demo-close aria-label="${esc(t("dm.close"))}"><i class="fa-solid fa-xmark"></i></button></div>
+      <iframe src="${esc(src)}" title="${esc(tr(x.title))}" allow="clipboard-write; camera; microphone" loading="eager"></iframe></div>`;
+    document.body.appendChild(wrap); document.body.classList.add("modal-open");
+    wrap.querySelector("[data-demo-close]").focus();
+  }
+  function closeDemo() { const m = document.querySelector(".demo-modal"); if (m) { m.remove(); document.body.classList.remove("modal-open"); } }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-demo]"); if (b) { openDemo(+b.dataset.demo); return; }
+    if (e.target.closest("[data-demo-close]") || e.target.classList.contains("demo-modal")) closeDemo();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDemo(); });
+
+  const R = { students, talks, demos };
   window.EXTRAS = { prose, soon, R };
   document.addEventListener("site:render", () => { if (R[PAGE]) R[PAGE](); });
 })();
