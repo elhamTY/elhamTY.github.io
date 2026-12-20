@@ -917,9 +917,9 @@
     "ku": "قۆناغی ٣"
    },
    "org": {
-    "en": "Noble Private Institute, Erbil",
-    "tr": "Noble Özel Enstitüsü, Erbil",
-    "ku": "پەیمانگای تایبەتی نۆبڵ، هەولێر"
+    "en": "Lebanese French University, Erbil",
+    "tr": "Lübnan Fransız Üniversitesi, Erbil",
+    "ku": "زانکۆی لوبنانی فەرەنسی، هەولێر"
    },
    "id": "c-lfu-crypto"
   },
@@ -947,9 +947,9 @@
     "ku": "قۆناغی ٢"
    },
    "org": {
-    "en": "Noble Private Institute, Erbil",
-    "tr": "Noble Özel Enstitüsü, Erbil",
-    "ku": "پەیمانگای تایبەتی نۆبڵ، هەولێر"
+    "en": "Lebanese French University, Erbil",
+    "tr": "Lübnan Fransız Üniversitesi, Erbil",
+    "ku": "زانکۆی لوبنانی فەرەنسی، هەولێر"
    },
    "id": "c-lfu-msoffice"
   },
@@ -977,9 +977,9 @@
     "ku": "قۆناغی ١"
    },
    "org": {
-    "en": "Noble Private Institute, Erbil",
-    "tr": "Noble Özel Enstitüsü, Erbil",
-    "ku": "پەیمانگای تایبەتی نۆبڵ، هەولێر"
+    "en": "Lebanese French University, Erbil",
+    "tr": "Lübnan Fransız Üniversitesi, Erbil",
+    "ku": "زانکۆی لوبنانی فەرەنسی، هەولێر"
    },
    "id": "c-lfu112cs"
   }
@@ -2012,7 +2012,7 @@
    "title": "Best Faculty Award (Information Technology) – International Research & Academic Awards 2022",
    "issuer": "Ranbal Research Institute (RBRI) & Bentham Science",
    "file": "files/certificates/2022-best-faculty-award-information-technology.pdf",
-   "note": ""
+   "note": "While at Noble Private Institute, Erbil"
   },
   {
    "id": "c-fdp-rit2022",
@@ -2021,7 +2021,7 @@
    "title": "Online FDP “Emerging Applications in Image Processing” (5 days, 1–5 Mar 2022)",
    "issuer": "Rajalakshmi Institute of Technology, Chennai, India",
    "file": "files/certificates/2022-fdp-emerging-applications-image-processing.pdf",
-   "note": ""
+   "note": "While at Noble Private Institute, Erbil"
   },
   {
    "id": "c1",
