@@ -74,6 +74,24 @@
     return s;
   }
 
+  const paras = (s) => String(s || "").replace(/\r/g, "").split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean).map((x) => `<p>${esc(x).replace(/\n/g, "<br>")}</p>`).join("");
+  const sumOf = (p) => (p.summary && typeof p.summary === "object" ? p.summary : { en: p.summary || "" });
+  const gaOf = (p) => (p.graphical && /^img\//.test(p.graphical) ? p.graphical : "");
+  function gaHtml(p) {
+    const g = gaOf(p); if (!g) return "";
+    return `<figure class="ga"><a href="../${esc(g)}" target="_blank" rel="noopener"><img src="../${esc(g)}" alt="Graphical abstract: ${esc(p.title)}" loading="lazy"></a><figcaption>Graphical abstract</figcaption></figure>`;
+  }
+  // Plain-language summary: English shown, Turkish and Kurdish (if written) folded below it.
+  function summaryHtml(p) {
+    const s = sumOf(p); if (!s.en && !s.tr && !s.ku) return "";
+    const first = s.en ? "en" : s.tr ? "tr" : "ku";
+    const LBL = { en: ["In plain English", "en", "ltr"], tr: ["Türkçe özet (sade dille)", "tr", "ltr"], ku: ["کورتە بە زمانی سادە (کوردی)", "ckb", "rtl"] };
+    const others = ["en", "tr", "ku"].filter((l) => l !== first && s[l]);
+    return `<section class="plain-sum"><h2 class="mt"><i class="fa-regular fa-lightbulb"></i> ${first === "en" ? "In plain words" : esc(LBL[first][0])}</h2>
+    <div class="card plain-card" lang="${LBL[first][1]}" dir="${LBL[first][2]}">${paras(s[first])}</div>
+    ${others.map((l) => `<details class="metrics-box plain-more"><summary>${esc(LBL[l][0])}</summary><div lang="${LBL[l][1]}" dir="${LBL[l][2]}" class="plain-txt">${paras(s[l])}</div></details>`).join("")}</section>`;
+  }
+
   function page(p, opts) {
     opts = opts || {};
     const d = parseDetails(p.details), au = authorsOf(p);
@@ -95,10 +113,11 @@
     if (pdf) meta.push(["citation_pdf_url", pdf]);
     meta.push(["citation_abstract_html_url", url]);
     const typeName = { article: "Journal article", conference: "Conference paper", chapter: "Book chapter", thesis: "Thesis", patent: "Patent" }[p.type] || "Publication";
-    const desc = `${typeName} (${p.year}) by ${au.join(", ")}${p.venue ? ". " + p.venue : ""}.`;
+    const desc = sumOf(p).en ? String(sumOf(p).en).replace(/\s+/g, " ").slice(0, 280) : `${typeName} (${p.year}) by ${au.join(", ")}${p.venue ? ". " + p.venue : ""}.`;
     const authorsHtml = au.map((a) => /^Elham(\s+T\.)?(\s+Tahsin)?\s+Yasin$/i.test(a) ? `<strong>${esc(a)}</strong>` : esc(a)).join(", ");
     const ld = { "@context": "https://schema.org", "@type": p.type === "thesis" ? "Thesis" : p.type === "chapter" ? "Chapter" : "ScholarlyArticle", headline: p.title, name: p.title,
-      author: au.map((a) => ({ "@type": "Person", name: a })), datePublished: String(p.year), isPartOf: p.venue || undefined, url, sameAs: p.doi ? "https://doi.org/" + p.doi : undefined, license: p.license || undefined };
+      author: au.map((a) => ({ "@type": "Person", name: a })), datePublished: String(p.year), isPartOf: p.venue || undefined, url, sameAs: p.doi ? "https://doi.org/" + p.doi : undefined, license: p.license || undefined,
+      description: sumOf(p).en || undefined, image: gaOf(p) ? SITE + gaOf(p) : undefined };
     const v = opts.version || "1";
     return `<!DOCTYPE html>
 <html lang="en">
@@ -113,6 +132,7 @@ ${meta.map(([k, val]) => `<meta name="${k}" content="${esc(val)}">`).join("\n")}
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:type" content="article">
+${gaOf(p) ? `<meta property="og:image" content="${SITE + esc(gaOf(p))}">\n<meta name="twitter:card" content="summary_large_image">` : ""}
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/vendor/fonts.css">
 <link rel="stylesheet" href="../assets/vendor/academicons/css/academicons.min.css">
@@ -139,6 +159,8 @@ ${meta.map(([k, val]) => `<meta name="${k}" content="${esc(val)}">`).join("\n")}
     <a class="btn" href="data:application/x-bibtex;charset=utf-8,${encodeURIComponent(bibtex(p))}" download="${esc(p.id)}.bib"><i class="fa-solid fa-file-code"></i>BibTeX</a>
     <a class="btn" href="data:application/x-research-info-systems;charset=utf-8,${encodeURIComponent(ris(p))}" download="${esc(p.id)}.ris"><i class="fa-solid fa-file-export"></i>RIS (EndNote, Zotero, Mendeley)</a>
   </div>
+  ${gaHtml(p)}
+  ${summaryHtml(p)}
   <h2 class="mt">How to cite</h2>
   <div class="card cite-box"><p>${esc(apa(p))}</p></div>
   <details class="metrics-box"><summary><i class="fa-solid fa-code"></i> BibTeX</summary><pre class="bib">${esc(bibtex(p))}</pre></details>

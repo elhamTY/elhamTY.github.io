@@ -4,6 +4,7 @@
   const X = {
     en: {
       navGroup: { research: "Research", teaching: "Teaching" },
+      pubs: { ga: "Graphical abstract", plain: "Plain-language summary" },
       dd: { teaching: "Courses & materials", students: "For students", citations: "Citation analysis", coauthors: "Co-authors", projects: "Projects & datasets", demos: "Model demos", talks: "Talks & awards" },
       pages: { students: "For students", studentsSub: "Project and thesis topics, what I look for, how to apply and office hours", talks: "Talks & awards", talksSub: "Invited talks, conference presentations, posters, grants and honours", demos: "Model demos", demosSub: "Try my deep learning models in your browser: upload an image and see the prediction" },
       dm: { soon: "Interactive demos of my models will appear here soon. You will be able to upload an image and see the model’s prediction.", try: "Try it", open: "Open in a new tab", code: "Code", paper: "Paper", dataset: "Dataset", close: "Close",
@@ -23,6 +24,7 @@
     },
     tr: {
       navGroup: { research: "Araştırma", teaching: "Eğitim" },
+      pubs: { ga: "Grafik özet", plain: "Sade dilde özet" },
       dd: { teaching: "Dersler ve materyaller", students: "Öğrenciler için", citations: "Atıf analizi", coauthors: "Ortak yazarlar", projects: "Projeler ve veri setleri", demos: "Model demoları", talks: "Sunumlar ve ödüller" },
       pages: { students: "Öğrenciler için", studentsSub: "Proje ve tez konuları, öğrencilerde aradıklarım, başvuru ve görüşme saatleri", talks: "Sunumlar ve ödüller", talksSub: "Davetli konuşmalar, kongre sunumları, posterler, destekler ve ödüller", demos: "Model demoları", demosSub: "Derin öğrenme modellerimi tarayıcınızda deneyin: bir görüntü yükleyin ve tahmini görün" },
       dm: { soon: "Modellerimin etkileşimli demoları yakında burada olacak. Bir görüntü yükleyip modelin tahminini görebileceksiniz.", try: "Dene", open: "Yeni sekmede aç", code: "Kod", paper: "Makale", dataset: "Veri seti", close: "Kapat",
@@ -42,6 +44,7 @@
     },
     ku: {
       navGroup: { research: "توێژینەوە", teaching: "وانەوتنەوە" },
+      pubs: { ga: "پوختەی وێنەیی", plain: "پوختە بە زمانی سادە" },
       dd: { teaching: "وانە و کەرەستەکان", students: "بۆ خوێندکاران", citations: "شیکاری ئاماژەپێدان", coauthors: "هاوبەشە نووسەران", projects: "پرۆژە و داتاسێتەکان", demos: "تاقیکردنەوەی مۆدێلەکان", talks: "وتار و خەڵاتەکان" },
       pages: { students: "بۆ خوێندکاران", studentsSub: "بابەتی پرۆژە و نامە، ئەوەی لە خوێندکاردا بەدوایدا دەگەڕێم، چۆنیەتی پێشکەشکردن و کاتەکانی چاوپێکەوتن", talks: "وتار و خەڵاتەکان", talksSub: "وتاری بانگهێشتکراو، پێشکەشکردن لە کۆنفرانس، پۆستەر، پاڵپشتی و خەڵاتەکان", demos: "تاقیکردنەوەی مۆدێلەکان", demosSub: "مۆدێلەکانی فێربوونی قووڵم لە وێبگەڕەکەتدا تاقی بکەرەوە: وێنەیەک باربکە و پێشبینییەکە ببینە" },
       dm: { soon: "تاقیکردنەوەی کارلێکەری مۆدێلەکانم بەم زووانە لێرە دەبن. دەتوانیت وێنەیەک باربکەیت و پێشبینی مۆدێلەکە ببینیت.", try: "تاقیکردنەوە", open: "لە تابێکی نوێدا بیکەرەوە", code: "کۆد", paper: "توێژینەوە", dataset: "داتاسێت", close: "داخستن",

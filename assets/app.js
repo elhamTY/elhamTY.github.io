@@ -186,6 +186,12 @@
       const badges = [];
       if (p.status === "review") badges.push(`<span class="badge rev">${esc(t("pubs.underReview"))}</span>`);
       if (p.index) badges.push(`<span class="badge${/Q1/.test(p.index) ? " q1" : ""}">${esc(p.index)}</span>`);
+      if (p.status !== "review" && window.PaperPage) {
+        const pp = esc(window.PaperPage.fileName(p));
+        if (p.graphical) badges.push(`<a class="badge ga-b" href="${pp}"><i class="fa-regular fa-image"></i> ${esc(t("pubs.ga"))}</a>`);
+        const sm = p.summary && typeof p.summary === "object" ? (p.summary.en || p.summary.tr || p.summary.ku) : p.summary;
+        if (sm) badges.push(`<a class="badge ga-b" href="${pp}"><i class="fa-regular fa-lightbulb"></i> ${esc(t("pubs.plain"))}</a>`);
+      }
       if (p.license || p.file) badges.push(`<span class="badge oa"><i class="fa-solid fa-lock-open"></i> ${esc(t("pubs.openAccess"))}${p.license ? " · " + esc(p.license) : ""}</span>`);
       const acts = [];
       if (p.file && safeUrl(p.file)) acts.push(`<a class="btn primary" href="${esc(p.file)}" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i>${esc(t("pubs.pdf"))}</a>`);

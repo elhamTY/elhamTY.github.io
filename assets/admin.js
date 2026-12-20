@@ -118,7 +118,7 @@
   async function uploadFile(file, folder, baseName) {
     if (["img/books", "img/music", "img/people"].includes(folder)) file = await shrinkImage(file, 600);
     if (folder === "img/places" || folder === "img/demos") file = await shrinkImage(file, 1200);
-    if (folder === "img/art") file = await shrinkImage(file, 1800);
+    if (folder === "img/art" || folder === "img/abstracts") file = await shrinkImage(file, 1800);
     const ext = (file.name.match(/\.[a-z0-9]+$/i) || [".bin"])[0].toLowerCase();
     let name = slug(baseName) + ext, p = folder + "/" + name, n = 2;
     while (await getFile(p)) { name = slug(baseName) + "-" + n++ + ext; p = folder + "/" + name; }
@@ -127,7 +127,7 @@
   }
 
   // ------------------------------------------------------------------ paper pages (Google Scholar) + sitemap
-  const PAGE_V = "20261220b";
+  const PAGE_V = "20261220m";
   async function putText(p, text, message) {
     const f = await getFile(p);
     if (f && f.content && textFromB64(f.content) === text) return false;
@@ -171,7 +171,9 @@
         { k: "authors", t: "textarea", l: "Authors", help: "As printed, e.g. Elham Tahsin Yasin, Murat Koklu" }, { k: "venue", t: "text", l: "Journal / conference / publisher" },
         { k: "details", t: "text", l: "Volume, issue, pages", help: "e.g. 26(3), 120–135" }, { k: "doi", t: "text", l: "DOI", help: "Only the DOI, e.g. 10.1007/s00521-026-12513-1" },
         { k: "url", t: "text", l: "Other link (optional)" }, { k: "index", t: "text", l: "Index", list: IDX }, { k: "license", t: "text", l: "Open-access licence", list: LIC, help: "Leave empty for subscription articles." },
-        { k: "file", t: "file", l: "Full-text PDF", accept: ".pdf", gate: true }] },
+        { k: "file", t: "file", l: "Full-text PDF", accept: ".pdf", gate: true },
+        { k: "summary", t: "i18n", area: true, l: "Plain-language summary (optional)", help: "2–4 sentences for non-specialists: the problem, what you did, what you found and why it matters. Shown on the paper’s own page. Leave an empty line between paragraphs." },
+        { k: "graphical", t: "file", l: "Graphical abstract (optional)", accept: "image/*", folder: "img/abstracts", help: "PNG or JPG, landscape works best (e.g. 1600 × 900). Shown on the paper’s page and used as the preview picture when the paper is shared." }] },
     projects: { title: "Research projects", icon: "fa-solid fa-diagram-project", label: (x) => [txt(x.title), [x.funder, x.period].filter(Boolean).join(" · ")],
       fields: [{ k: "title", t: "i18n", l: "Project title", req: true }, { k: "funder", t: "text", l: "Funder", help: "e.g. TÜBİTAK 2209-A, BAP" }, { k: "number", t: "text", l: "Project number" },
         { k: "period", t: "text", l: "Period" }, { k: "role", t: "i18n", l: "Your role" }, { k: "status", t: "select", l: "Status", opts: [["ongoing", "Ongoing"], ["completed", "Completed"]] },
@@ -508,7 +510,7 @@
           const file = files[f.k]; if (!file) continue;
           if (file.size > 25 * 1024 * 1024) throw new Error("The file is larger than 25 MB. Please compress it first.");
           const base = (item.year || (item.date || today()).slice(0, 4)) + "-" + (txt(item.title) || txt(item.text) || file.name.replace(/\.[^.]+$/, ""));
-          item[f.k] = await uploadFile(file, current === "materials" ? s.folder + "/" + slug(item.course || "general") : (s.folder || "files/uploads"), base);
+          item[f.k] = await uploadFile(file, f.folder || (current === "materials" ? s.folder + "/" + slug(item.course || "general") : (s.folder || "files/uploads")), f.folder === "img/abstracts" ? "ga-" + (item.id || base) : base);
         }
         if (!item.id && (current === "publications" || current === "certificates")) item.id = (current[0]) + Date.now().toString(36);
         if (!item.id && current === "teaching") item.id = "c-" + Date.now().toString(36);

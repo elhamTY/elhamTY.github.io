@@ -252,6 +252,18 @@ html[dir=rtl] .flip{transform:scaleX(-1)}
 pre.bib{white-space:pre-wrap;word-break:break-word;font-size:.8rem;background:var(--bg-2);padding:12px;border-radius:8px}
 .paper-page .paper-nav{display:flex!important;position:static;flex-direction:row;background:none;border:0;padding:0}
 @media (max-width:760px){.paper-page .paper-nav a{padding:6px 6px;font-size:.82rem}.paper-page .brand-name{display:none}}
+/* graphical abstract + plain-language summary */
+.ga{margin:22px 0 6px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:10px;box-shadow:var(--shadow)}
+.ga img{display:block;max-width:100%;max-height:78vh;margin:0 auto;border-radius:8px}
+.ga figcaption{font-size:.82rem;color:var(--muted);text-align:center;margin-top:6px}
+.plain-sum h2 i{color:var(--accent);margin-inline-end:4px}
+.plain-card{font-size:1.04rem;color:var(--ink-2);border-inline-start:4px solid var(--navy)}
+.plain-card p,.plain-txt p{margin:0 0 .7em}.plain-card p:last-child,.plain-txt p:last-child{margin:0}
+.plain-more{margin-top:10px}
+.plain-txt{padding:0 0 14px;color:var(--ink-2)}
+.plain-txt[dir=rtl]{font-family:Calibri,Carlito,"Noto Sans Arabic",sans-serif}
+.badge.ga-b{background:#eef3fb;color:#2c4f7c;border-color:#d3def0}
+a.badge:hover{text-decoration:none;filter:brightness(.97)}
 /* citations page */
 .cit-cards{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:10px}
 .cit-cards .stat b{font-size:1.7rem}
