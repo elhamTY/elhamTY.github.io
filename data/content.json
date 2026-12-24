@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated": "2026-12-20",
+  "updated": "2026-12-24",
   "siteTitle": "Dr. Elham Tahsin Yasin – Academic Profile"
  },
  "profile": {
@@ -175,6 +175,15 @@
   "chartSource": "OpenAlex"
  },
  "news": [
+  {
+   "date": "2026-12-24",
+   "link": "",
+   "text": {
+    "en": "New publication in Van Yüzüncü Yıl University Academic Data Management System: Haar dalgacık dönüşümü ve RC4 algoritmasına dayalı görüntü şifreleme",
+    "tr": "Van Yüzüncü Yıl University Academic Data Management System yayınında yeni çalışma: Haar dalgacık dönüşümü ve RC4 algoritmasına dayalı görüntü şifreleme",
+    "ku": "بڵاوکراوەیەکی نوێ لە Van Yüzüncü Yıl University Academic Data Management System: Haar dalgacık dönüşümü ve RC4 algoritmasına dayalı görüntü şifreleme"
+   }
+  },
   {
    "date": "2026-12-19",
    "text": {
@@ -1148,6 +1157,25 @@
   }
  ],
  "publications": [
+  {
+   "status": "published",
+   "type": "thesis",
+   "year": 2017,
+   "title": "Haar dalgacık dönüşümü ve RC4 algoritmasına dayalı görüntü şifreleme",
+   "authors": "Elham Tahsin Yasin",
+   "venue": "Van Yüzüncü Yıl University Academic Data Management System",
+   "doi": "",
+   "details": "",
+   "url": "",
+   "index": "",
+   "license": "",
+   "summary": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "id": "pmy1z5pan"
+  },
   {
    "id": "p1",
    "type": "article",
