@@ -2831,6 +2831,28 @@
  ],
  "books": [
   {
+   "title": "سێشەممان لە گەڵ مۆری",
+   "subtitle": "",
+   "author": "میچ ئەڵبۆم",
+   "translator": "Kurdish",
+   "status": "read",
+   "started": "",
+   "progress": "",
+   "language": "en",
+   "category": "novel",
+   "finished": "",
+   "pages": "",
+   "rating": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "link": "https://rabari.org/wp-admin/admin-post.php?action=rabri_public_download&post_id=3494&disposition=attachment",
+   "color": "",
+   "cover": "img/books/2026-3.jpg"
+  },
+  {
    "title": "گێلە پیاو",
    "subtitle": "",
    "author": "عەزیز نەسین",
