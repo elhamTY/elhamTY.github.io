@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "siteTitle": "Dr. Elham Tahsin Yasin – Academic Profile"
  },
  "profile": {
@@ -2830,6 +2830,28 @@
   }
  ],
  "books": [
+  {
+   "title": "چێشتی مجێور",
+   "subtitle": "",
+   "author": "مامۆستا ھەژار موکریان (عەبدولڕەحمان شەرەفکەندی)",
+   "translator": "",
+   "status": "read",
+   "started": "",
+   "progress": "",
+   "language": "ku",
+   "category": "novel",
+   "finished": "2026-12-30",
+   "pages": -3,
+   "rating": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": "چێشتی مجێور ژیننامەی خۆنووسی مامۆستا ھەژار موکریان (عەبدولڕەحمان شەرەفکەندی) یە کە تێیدا باسی سەرگوزشتەکانی ژیانی خۆی دەکات"
+   },
+   "link": "https://youtu.be/ZDPxd2nm0tI",
+   "color": "",
+   "cover": "img/books/2026.jpg"
+  },
   {
    "title": "The Art of a Quiet Mind with Positive Psychology",
    "subtitle": "",
