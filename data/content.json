@@ -2831,6 +2831,28 @@
  ],
  "books": [
   {
+   "title": "گێلە پیاو",
+   "subtitle": "",
+   "author": "عەزیز نەسین",
+   "translator": "Kurdish",
+   "status": "read",
+   "started": "",
+   "progress": "",
+   "language": "fa",
+   "category": "novel",
+   "finished": "",
+   "pages": "",
+   "rating": "4",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "link": "",
+   "color": "",
+   "cover": "img/books/2026-2.jpg"
+  },
+  {
    "title": "چێشتی مجێور",
    "subtitle": "",
    "author": "مامۆستا ھەژار موکریان (عەبدولڕەحمان شەرەفکەندی)",
