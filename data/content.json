@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated": "2026-12-30",
+  "updated": "2027-01-01",
   "siteTitle": "Dr. Elham Tahsin Yasin – Academic Profile"
  },
  "profile": {
@@ -2830,6 +2830,28 @@
   }
  ],
  "books": [
+  {
+   "title": "تکه‌هایی از یک کل منسجم",
+   "subtitle": "",
+   "author": "پونه مقیمی",
+   "translator": "",
+   "status": "read",
+   "started": "",
+   "progress": "",
+   "language": "en",
+   "category": "novel",
+   "finished": "",
+   "pages": 360,
+   "rating": "",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": "کتابی در حوزه روان‌شناسی کاربردی، خودشناسی و روابط انسانی نوشته پونه مقیمی است که توسط نشر بینش نو منتشر شده است"
+   },
+   "link": "",
+   "color": "cream",
+   "cover": "img/books/2027.jpg"
+  },
   {
    "title": "سێشەممان لە گەڵ مۆری",
    "subtitle": "",
