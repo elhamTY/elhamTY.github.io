@@ -3019,8 +3019,11 @@
     "ku": ""
    },
    "link": "",
-   "color": "burgundy",
-   "status": "read"
+   "color": "olive",
+   "status": "read",
+   "translator": "",
+   "started": "",
+   "progress": ""
   }
  ],
  "art": [],
