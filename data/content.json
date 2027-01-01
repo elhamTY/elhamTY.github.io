@@ -2831,28 +2831,6 @@
  ],
  "books": [
   {
-   "title": "مغازه‌ی خودکشی",
-   "subtitle": "The Suicide Shop",
-   "author": "Jean Teulé",
-   "translator": "",
-   "status": "read",
-   "started": "",
-   "progress": "",
-   "language": "fa",
-   "category": "novel",
-   "finished": "",
-   "pages": "",
-   "rating": "",
-   "note": {
-    "en": "The story takes place in a bleak, polluted, near-apocalyptic future city where severe climate change has left the population deeply depressed and hopeless.",
-    "tr": "",
-    "ku": ""
-   },
-   "link": "",
-   "color": "cream",
-   "cover": "img/books/2027-3.jpg"
-  },
-  {
    "title": "چشم‌هایش",
    "subtitle": "Her Eyes (Chashmhayash)",
    "author": "Bozorg Alavi",
@@ -2904,7 +2882,7 @@
    "status": "read",
    "started": "",
    "progress": "",
-   "language": "en",
+   "language": "ku",
    "category": "novel",
    "finished": "",
    "pages": "",
@@ -3050,6 +3028,21 @@
  ],
  "art": [],
  "music": [
+  {
+   "title": "Chetor Delet Omad - چطور دلت اومد",
+   "artist": "مرتضی پاشایی - Morteza Pashaei",
+   "album": "",
+   "year": "",
+   "language": "fa",
+   "genre": "",
+   "link": "https://youtu.be/FA0Dp_3MQDk?si=-UoOzIBOU_pCnjRC",
+   "note": {
+    "en": "",
+    "tr": "",
+    "ku": ""
+   },
+   "cover": "img/music/2027-chetor-delet-omad.jpg"
+  },
   {
    "title": "Bi Khabar · بی‌خبر",
    "artist": "Reza Bahram",
