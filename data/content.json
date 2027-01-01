@@ -2831,6 +2831,28 @@
  ],
  "books": [
   {
+   "title": "مغازه‌ی خودکشی",
+   "subtitle": "The Suicide Shop",
+   "author": "Jean Teulé",
+   "translator": "",
+   "status": "read",
+   "started": "",
+   "progress": "",
+   "language": "fa",
+   "category": "novel",
+   "finished": "",
+   "pages": "",
+   "rating": "",
+   "note": {
+    "en": "The story takes place in a bleak, polluted, near-apocalyptic future city where severe climate change has left the population deeply depressed and hopeless.",
+    "tr": "",
+    "ku": ""
+   },
+   "link": "",
+   "color": "cream",
+   "cover": "img/books/2027-3.jpg"
+  },
+  {
    "title": "چشم‌هایش",
    "subtitle": "Her Eyes (Chashmhayash)",
    "author": "Bozorg Alavi",
@@ -2882,7 +2904,7 @@
    "status": "read",
    "started": "",
    "progress": "",
-   "language": "ku",
+   "language": "en",
    "category": "novel",
    "finished": "",
    "pages": "",
